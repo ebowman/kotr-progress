@@ -1,0 +1,116 @@
+:root {
+  --bg: #ffffff;
+  --panel: #f7f6f4;
+  --text: #1c1b1a;
+  --soft: #55524e;
+  --grid: #dedbd6;
+  --now: #c2410c;
+  --before: #6b6f76;
+  --on-now: #ffffff;
+  --heat0: #e6e3de;
+  --heat1: #f6c7a5;
+  --heat2: #ee9a63;
+  --heat3: #c2410c;
+  --heat4: #7c2a08;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141312;
+    --panel: #1f1d1b;
+    --text: #f1eeea;
+    --soft: #bdb8b1;
+    --grid: #3a3733;
+    --now: #fb923c;
+    --before: #a3a8b0;
+    --on-now: #1c1005;
+    --heat0: #302d2a;
+    --heat1: #6b3414;
+    --heat2: #a84d17;
+    --heat3: #ea7a2a;
+    --heat4: #fdba74;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+[hidden] { display: none !important; }
+#svg-ns { position: absolute; }
+h1 { margin: 0; font-size: clamp(1.4rem, 5vw, 2.2rem); line-height: 1.2; }
+h2 { margin: 0 0 4px; font-size: 1.05rem; }
+p { margin: 4px 0; }
+a { color: var(--now); }
+
+#sample-banner {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 3px dashed var(--now);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 700;
+}
+
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.subtitle, .note, footer { color: var(--soft); }
+.countdown { font-size: 1.15rem; font-weight: 600; }
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--now);
+  color: var(--on-now);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.tiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.tile, .panel { min-width: 0; padding: 12px; border-radius: 10px; background: var(--panel); }
+.tile { flex: 1 1 180px; }
+.value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+.note { font-size: 0.9rem; }
+main > .panel, main > .grid { margin-bottom: 16px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.9rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i:not(.swatch) { display: inline-block; width: 26px; border-top: 3px solid var(--now); }
+.legend i.before:not(.swatch) { border-top: 2px dashed var(--before); }
+
+svg.chart { display: block; width: 100%; height: auto; margin-top: 6px; }
+.chart text { fill: var(--soft); font-size: 12px; }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line.now { stroke: var(--now); stroke-width: 2.5; }
+.chart .line.before { stroke: var(--before); stroke-width: 2; stroke-dasharray: 6 5; }
+.chart .marker { stroke: var(--text); stroke-width: 1; stroke-dasharray: 2 3; }
+.chart .marker.median.now { stroke: var(--now); stroke-width: 2; stroke-dasharray: none; }
+.chart .marker.median.before { stroke: var(--before); stroke-width: 2; stroke-dasharray: 6 5; }
+.chart .dot.now { fill: var(--now); }
+.chart .dot.before { fill: var(--before); }
+.chart .ride { fill: var(--now); fill-opacity: 0.45; }
+.chart text.label { fill: var(--text); font-weight: 600; }
+
+.heat-scroll { overflow-x: auto; }
+svg.heat { margin-top: 6px; }
+.heat text { fill: var(--soft); font-size: 11px; }
+.heat .h0, .swatch.h0 { fill: var(--heat0); background: var(--heat0); }
+.heat .h1, .swatch.h1 { fill: var(--heat1); background: var(--heat1); }
+.heat .h2, .swatch.h2 { fill: var(--heat2); background: var(--heat2); }
+.heat .h3, .swatch.h3 { fill: var(--heat3); background: var(--heat3); }
+.heat .h4, .swatch.h4 { fill: var(--heat4); background: var(--heat4); }
+.heat .future { fill: none; stroke: var(--grid); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+
+footer { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 12px 0; font-size: 0.9rem; }

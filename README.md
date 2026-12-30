@@ -144,6 +144,18 @@ Build the data file (needs `INTERVALS_API_KEY` and `INTERVALS_ATHLETE_ID`):
 `--today YYYY-MM-DD` overrides the current date. On failure the command exits
 non-zero and leaves an existing file as it was.
 
+## Preview locally
+
+Synthetic data only, marked on the page as sample data (`page.sample`, a flag
+the real build never sets):
+
+```bash
+.venv/bin/python -m kotr_progress.sample --out site/data/progress.json
+python3 -m http.server 8765 --directory site
+```
+
+Then open port 8765 on localhost.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).

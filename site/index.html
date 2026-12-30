@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Training progress</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- app.js reads the SVG namespace from this element. -->
+  <svg id="svg-ns" width="0" height="0" aria-hidden="true" focusable="false"></svg>
+  <p id="message" role="status">Loading training data…</p>
+  <noscript><p>This page needs JavaScript to draw its charts.</p></noscript>
+  <div id="page" hidden>
+    <p id="sample-banner" hidden>Sample data — not real training numbers</p>
+    <header id="header"></header>
+    <main id="main"></main>
+    <footer id="footer"></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
