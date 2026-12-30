@@ -67,6 +67,14 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pages/data"
           cp data/progress.json "$RUNNER_TEMP/pages/data/progress.json"
 
+      - name: Pass the data file to the record job
+        uses: actions/upload-artifact@v7
+        with:
+          name: progress-data
+          path: data/progress.json
+          if-no-files-found: error
+          retention-days: 7
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/pages
@@ -84,3 +92,35 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  record:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: progress-data
+          path: ${{ runner.temp }}/progress-data
+
+      - name: Commit the data file if it changed
+        run: |
+          mkdir -p data
+          cp "$RUNNER_TEMP/progress-data/progress.json" data/progress.json
+          git add -- data/progress.json
+          if git diff --cached --quiet; then
+            echo "data/progress.json is unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: daily update"
+          if ! git push; then
+            echo "::error::Could not push data/progress.json (see the git output above; the branch may have moved). The page is already deployed; the next run will commit again."
+            exit 1
+          fi

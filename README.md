@@ -39,9 +39,15 @@ Data from Garmin
 The GitHub Actions workflow `.github/workflows/update.yml` runs once a day. It
 runs the tests, reads the Intervals.icu API with the key held in the repository
 secrets, builds `data/progress.json`, runs the privacy check and deploys `site/`
-plus that file to GitHub Pages. The data is only deployed, never committed or
-pushed. If any step fails, nothing is deployed and the previous page stays
-live.
+plus that file to GitHub Pages. If the tests, build or privacy check fail,
+nothing is deployed or committed and the previous page stays live.
+
+After a successful deploy, `data/progress.json` is committed to the default
+branch if it changed, which is normally every day. GitHub disables scheduled
+workflows in public repositories after 60 days without repository activity, so
+these commits keep the daily update running; they also give a history of the
+published figures. Nothing else is committed. If the push is rejected, the run
+fails but the page has already been updated.
 
 The published page is <https://ebowman.github.io/kotr-progress/>.
 
