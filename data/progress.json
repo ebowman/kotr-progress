@@ -1,0 +1,7541 @@
+{
+ "schema_version": 1,
+ "generated_date": "2026-12-30",
+ "page": {
+  "title": "Eric Bowman · King of the Road 2027",
+  "subtitle": "Raising funds for MCF / Doctors Without Borders",
+  "fundraising_url": "https://donate.justgiving.com/page/eric-bowman-kotr27",
+  "repo_url": "https://github.com/ebowman/kotr-progress"
+ },
+ "seasons": [
+  {
+   "label": "KOTR27",
+   "event_date": "2027-05-21",
+   "first_date": "2026-12-01",
+   "totals": {
+    "km": 665.3,
+    "minutes": 1435,
+    "kj": 13811,
+    "climb_m": 2347,
+    "sessions": 25
+   },
+   "longest_ride": {
+    "km": 55.0,
+    "date": "2026-12-19",
+    "name": "Howth - North Strand"
+   },
+   "biggest_climb_day": {
+    "climb_m": 625,
+    "date": "2026-12-27"
+   },
+   "duplicates_dropped": 0,
+   "skipped_strava": 0,
+   "rejected": 0,
+   "ef_qualifying_count": 5,
+   "ef_rides": [
+    {
+     "date": "2026-12-06",
+     "ef": 0.94,
+     "minutes": 40,
+     "avg_power": 121,
+     "avg_hr": 128,
+     "name": "Active Recovery - 40"
+    },
+    {
+     "date": "2026-12-07",
+     "ef": 1.21,
+     "minutes": 45,
+     "avg_power": 179,
+     "avg_hr": 151,
+     "name": "SMART - Lucy in the Sky with Diamonds - 45"
+    },
+    {
+     "date": "2026-12-14",
+     "ef": 1.25,
+     "minutes": 45,
+     "avg_power": 154,
+     "avg_hr": 126,
+     "name": "SMART - Rolling In the Deep - 45"
+    },
+    {
+     "date": "2026-12-24",
+     "ef": 1.3,
+     "minutes": 45,
+     "avg_power": 156,
+     "avg_hr": 123,
+     "name": "SMART - Lucy in the Sky with Diamonds - 45"
+    },
+    {
+     "date": "2026-12-28",
+     "ef": 1.31,
+     "minutes": 75,
+     "avg_power": 154,
+     "avg_hr": 120,
+     "name": "Z2 Back-to-Back - 75min"
+    }
+   ],
+   "cadence": {
+    "bins": [
+     {
+      "rpm": 40,
+      "seconds": 246
+     },
+     {
+      "rpm": 45,
+      "seconds": 316
+     },
+     {
+      "rpm": 50,
+      "seconds": 394
+     },
+     {
+      "rpm": 55,
+      "seconds": 749
+     },
+     {
+      "rpm": 60,
+      "seconds": 1389
+     },
+     {
+      "rpm": 65,
+      "seconds": 3458
+     },
+     {
+      "rpm": 70,
+      "seconds": 8166
+     },
+     {
+      "rpm": 75,
+      "seconds": 18275
+     },
+     {
+      "rpm": 80,
+      "seconds": 18030
+     },
+     {
+      "rpm": 85,
+      "seconds": 12847
+     },
+     {
+      "rpm": 90,
+      "seconds": 7927
+     },
+     {
+      "rpm": 95,
+      "seconds": 3991
+     },
+     {
+      "rpm": 100,
+      "seconds": 1772
+     },
+     {
+      "rpm": 105,
+      "seconds": 953
+     },
+     {
+      "rpm": 110,
+      "seconds": 465
+     },
+     {
+      "rpm": 115,
+      "seconds": 201
+     },
+     {
+      "rpm": 120,
+      "seconds": 38
+     },
+     {
+      "rpm": 125,
+      "seconds": 13
+     }
+    ],
+    "median_rpm": 81.8,
+    "total_seconds": 79230,
+    "rides_without_cadence": 2,
+    "rides_failed": 0,
+    "monthly": [
+     {
+      "month": "2026-12",
+      "median_rpm": 81.8,
+      "seconds": 79230
+     }
+    ],
+    "rolling": [
+     {
+      "date": "2026-12-01",
+      "median_rpm": 88.7
+     },
+     {
+      "date": "2026-12-04",
+      "median_rpm": 86.0
+     },
+     {
+      "date": "2026-12-06",
+      "median_rpm": 90.1
+     },
+     {
+      "date": "2026-12-07",
+      "median_rpm": 91.2
+     },
+     {
+      "date": "2026-12-08",
+      "median_rpm": 89.0
+     },
+     {
+      "date": "2026-12-09",
+      "median_rpm": 86.3
+     },
+     {
+      "date": "2026-12-12",
+      "median_rpm": 84.8
+     },
+     {
+      "date": "2026-12-13",
+      "median_rpm": 82.0
+     },
+     {
+      "date": "2026-12-14",
+      "median_rpm": 81.6
+     },
+     {
+      "date": "2026-12-15",
+      "median_rpm": 81.8
+     },
+     {
+      "date": "2026-12-16",
+      "median_rpm": 80.3
+     },
+     {
+      "date": "2026-12-19",
+      "median_rpm": 79.2
+     },
+     {
+      "date": "2026-12-20",
+      "median_rpm": 79.2
+     },
+     {
+      "date": "2026-12-21",
+      "median_rpm": 79.8
+     },
+     {
+      "date": "2026-12-22",
+      "median_rpm": 80.2
+     },
+     {
+      "date": "2026-12-24",
+      "median_rpm": 80.6
+     },
+     {
+      "date": "2026-12-26",
+      "median_rpm": 80.4
+     },
+     {
+      "date": "2026-12-27",
+      "median_rpm": 80.3
+     },
+     {
+      "date": "2026-12-28",
+      "median_rpm": 81.0
+     },
+     {
+      "date": "2026-12-29",
+      "median_rpm": 81.1
+     },
+     {
+      "date": "2026-12-30",
+      "median_rpm": 81.6
+     }
+    ]
+   },
+   "cadence_same_point": null,
+   "power_bests": {
+    "rides": [
+     {
+      "date": "2026-12-01",
+      "best_5min": 181,
+      "best_20min": 170,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-04",
+      "best_5min": 246,
+      "best_20min": 219,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-06",
+      "best_5min": 121,
+      "best_20min": 121,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-07",
+      "best_5min": 190,
+      "best_20min": 189,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-08",
+      "best_5min": 225,
+      "best_20min": 218,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-09",
+      "best_5min": 202,
+      "best_20min": 202,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-12",
+      "best_5min": 240,
+      "best_20min": 193,
+      "best_60min": 157
+     },
+     {
+      "date": "2026-12-13",
+      "best_5min": 221,
+      "best_20min": 171,
+      "best_60min": 142
+     },
+     {
+      "date": "2026-12-13",
+      "best_5min": 262,
+      "best_20min": 177,
+      "best_60min": 138
+     },
+     {
+      "date": "2026-12-14",
+      "best_5min": 170,
+      "best_20min": 161,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-15",
+      "best_5min": 230,
+      "best_20min": 209,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-16",
+      "best_5min": 217,
+      "best_20min": 190,
+      "best_60min": 184
+     },
+     {
+      "date": "2026-12-19",
+      "best_5min": 249,
+      "best_20min": 170,
+      "best_60min": 152
+     },
+     {
+      "date": "2026-12-20",
+      "best_5min": 246,
+      "best_20min": 226,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-21",
+      "best_5min": 224,
+      "best_20min": 201,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-22",
+      "best_5min": 228,
+      "best_20min": 205,
+      "best_60min": 173
+     },
+     {
+      "date": "2026-12-24",
+      "best_5min": 166,
+      "best_20min": 165,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-26",
+      "best_5min": 271,
+      "best_20min": 220,
+      "best_60min": 184
+     },
+     {
+      "date": "2026-12-27",
+      "best_5min": 283,
+      "best_20min": 220,
+      "best_60min": 196
+     },
+     {
+      "date": "2026-12-27",
+      "best_5min": 122,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2026-12-28",
+      "best_5min": 164,
+      "best_20min": 164,
+      "best_60min": 162
+     },
+     {
+      "date": "2026-12-29",
+      "best_5min": 193,
+      "best_20min": 177,
+      "best_60min": 167
+     },
+     {
+      "date": "2026-12-30",
+      "best_5min": 213,
+      "best_20min": 194,
+      "best_60min": 178
+     }
+    ],
+    "rolling": [
+     {
+      "days_to_event": -171,
+      "date": "2026-12-01",
+      "best_5min_42d": 181,
+      "best_20min_42d": 170,
+      "best_60min_42d": null
+     },
+     {
+      "days_to_event": -170,
+      "date": "2026-12-02",
+      "best_5min_42d": 181,
+      "best_20min_42d": 170,
+      "best_60min_42d": null
+     },
+     {
+      "days_to_event": -169,
+      "date": "2026-12-03",
+      "best_5min_42d": 181,
+      "best_20min_42d": 170,
+      "best_60min_42d": null
+     },
+     {
+      "days_to_event": -168,
+      "date": "2026-12-04",
+      "best_5min_42d": 246,
+      "best_20min_42d": 219,
+      "best_60min_42d": null
+     },
+     {
+      "days_to_event": -167,
+      "date": "2026-12-05",
+      "best_5min_42d": 246,
+      "best_20min_42d": 219,
+      "best_60min_42d": null
+     },
+     {
+      "days_to_event": -166,
+      "date": "2026-12-06",
+      "best_5min_42d": 246,
+      "best_20min_42d": 219,
+      "best_60min_42d": null
+     },
+     {
+      "days_to_event": -165,
+      "date": "2026-12-07",
+      "best_5min_42d": 246,
+      "best_20min_42d": 219,
+      "best_60min_42d": null
+     },
+     {
+      "days_to_event": -164,
+      "date": "2026-12-08",
+      "best_5min_42d": 246,
+      "best_20min_42d": 219,
+      "best_60min_42d": null
+     },
+     {
+      "days_to_event": -163,
+      "date": "2026-12-09",
+      "best_5min_42d": 246,
+      "best_20min_42d": 219,
+      "best_60min_42d": null
+     },
+     {
+      "days_to_event": -162,
+      "date": "2026-12-10",
+      "best_5min_42d": 246,
+      "best_20min_42d": 219,
+      "best_60min_42d": null
+     },
+     {
+      "days_to_event": -161,
+      "date": "2026-12-11",
+      "best_5min_42d": 246,
+      "best_20min_42d": 219,
+      "best_60min_42d": null
+     },
+     {
+      "days_to_event": -160,
+      "date": "2026-12-12",
+      "best_5min_42d": 246,
+      "best_20min_42d": 219,
+      "best_60min_42d": 157
+     },
+     {
+      "days_to_event": -159,
+      "date": "2026-12-13",
+      "best_5min_42d": 262,
+      "best_20min_42d": 219,
+      "best_60min_42d": 157
+     },
+     {
+      "days_to_event": -158,
+      "date": "2026-12-14",
+      "best_5min_42d": 262,
+      "best_20min_42d": 219,
+      "best_60min_42d": 157
+     },
+     {
+      "days_to_event": -157,
+      "date": "2026-12-15",
+      "best_5min_42d": 262,
+      "best_20min_42d": 219,
+      "best_60min_42d": 157
+     },
+     {
+      "days_to_event": -156,
+      "date": "2026-12-16",
+      "best_5min_42d": 262,
+      "best_20min_42d": 219,
+      "best_60min_42d": 184
+     },
+     {
+      "days_to_event": -155,
+      "date": "2026-12-17",
+      "best_5min_42d": 262,
+      "best_20min_42d": 219,
+      "best_60min_42d": 184
+     },
+     {
+      "days_to_event": -154,
+      "date": "2026-12-18",
+      "best_5min_42d": 262,
+      "best_20min_42d": 219,
+      "best_60min_42d": 184
+     },
+     {
+      "days_to_event": -153,
+      "date": "2026-12-19",
+      "best_5min_42d": 262,
+      "best_20min_42d": 219,
+      "best_60min_42d": 184
+     },
+     {
+      "days_to_event": -152,
+      "date": "2026-12-20",
+      "best_5min_42d": 262,
+      "best_20min_42d": 226,
+      "best_60min_42d": 184
+     },
+     {
+      "days_to_event": -151,
+      "date": "2026-12-21",
+      "best_5min_42d": 262,
+      "best_20min_42d": 226,
+      "best_60min_42d": 184
+     },
+     {
+      "days_to_event": -150,
+      "date": "2026-12-22",
+      "best_5min_42d": 262,
+      "best_20min_42d": 226,
+      "best_60min_42d": 184
+     },
+     {
+      "days_to_event": -149,
+      "date": "2026-12-23",
+      "best_5min_42d": 262,
+      "best_20min_42d": 226,
+      "best_60min_42d": 184
+     },
+     {
+      "days_to_event": -148,
+      "date": "2026-12-24",
+      "best_5min_42d": 262,
+      "best_20min_42d": 226,
+      "best_60min_42d": 184
+     },
+     {
+      "days_to_event": -147,
+      "date": "2026-12-25",
+      "best_5min_42d": 262,
+      "best_20min_42d": 226,
+      "best_60min_42d": 184
+     },
+     {
+      "days_to_event": -146,
+      "date": "2026-12-26",
+      "best_5min_42d": 271,
+      "best_20min_42d": 226,
+      "best_60min_42d": 184
+     },
+     {
+      "days_to_event": -145,
+      "date": "2026-12-27",
+      "best_5min_42d": 283,
+      "best_20min_42d": 226,
+      "best_60min_42d": 196
+     },
+     {
+      "days_to_event": -144,
+      "date": "2026-12-28",
+      "best_5min_42d": 283,
+      "best_20min_42d": 226,
+      "best_60min_42d": 196
+     },
+     {
+      "days_to_event": -143,
+      "date": "2026-12-29",
+      "best_5min_42d": 283,
+      "best_20min_42d": 226,
+      "best_60min_42d": 196
+     },
+     {
+      "days_to_event": -142,
+      "date": "2026-12-30",
+      "best_5min_42d": 283,
+      "best_20min_42d": 226,
+      "best_60min_42d": 196
+     }
+    ]
+   },
+   "rows": [
+    {
+     "days_to_event": -171,
+     "date": "2026-12-01",
+     "km": 23.7,
+     "minutes": 46,
+     "kj": 436,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 23.7,
+     "cum_minutes": 46,
+     "cum_kj": 436,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 23.7,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 18
+    },
+    {
+     "days_to_event": -170,
+     "date": "2026-12-02",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 23.7,
+     "cum_minutes": 46,
+     "cum_kj": 436,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 23.7,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 17
+    },
+    {
+     "days_to_event": -169,
+     "date": "2026-12-03",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 23.7,
+     "cum_minutes": 46,
+     "cum_kj": 436,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 23.7,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 17
+    },
+    {
+     "days_to_event": -168,
+     "date": "2026-12-04",
+     "km": 16.7,
+     "minutes": 30,
+     "kj": 352,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 40.4,
+     "cum_minutes": 76,
+     "cum_kj": 788,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 23.7,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 17
+    },
+    {
+     "days_to_event": -167,
+     "date": "2026-12-05",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 40.4,
+     "cum_minutes": 76,
+     "cum_kj": 788,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 23.7,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 17
+    },
+    {
+     "days_to_event": -166,
+     "date": "2026-12-06",
+     "km": 18.7,
+     "minutes": 40,
+     "kj": 290,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 59.1,
+     "cum_minutes": 116,
+     "cum_kj": 1078,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 23.7,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": 0.94,
+     "ef_rolling_28d": null,
+     "fitness": 17
+    },
+    {
+     "days_to_event": -165,
+     "date": "2026-12-07",
+     "km": 24.4,
+     "minutes": 45,
+     "kj": 483,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 83.5,
+     "cum_minutes": 161,
+     "cum_kj": 1561,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 24.4,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": 1.21,
+     "ef_rolling_28d": null,
+     "fitness": 17
+    },
+    {
+     "days_to_event": -164,
+     "date": "2026-12-08",
+     "km": 18.6,
+     "minutes": 33,
+     "kj": 396,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 102.1,
+     "cum_minutes": 194,
+     "cum_kj": 1957,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 24.4,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 18
+    },
+    {
+     "days_to_event": -163,
+     "date": "2026-12-09",
+     "km": 25.1,
+     "minutes": 46,
+     "kj": 507,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 127.2,
+     "cum_minutes": 240,
+     "cum_kj": 2463,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 25.1,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 19
+    },
+    {
+     "days_to_event": -162,
+     "date": "2026-12-10",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 127.2,
+     "cum_minutes": 240,
+     "cum_kj": 2463,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 25.1,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 18
+    },
+    {
+     "days_to_event": -161,
+     "date": "2026-12-11",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 127.2,
+     "cum_minutes": 240,
+     "cum_kj": 2463,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 25.1,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 18
+    },
+    {
+     "days_to_event": -160,
+     "date": "2026-12-12",
+     "km": 46.1,
+     "minutes": 124,
+     "kj": 745,
+     "climb_m": 353,
+     "sessions": 3,
+     "cum_km": 173.2,
+     "cum_minutes": 364,
+     "cum_kj": 3209,
+     "cum_climb_m": 353,
+     "longest_ride_km_so_far": 30.3,
+     "biggest_climb_day_m_so_far": 353,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 20
+    },
+    {
+     "days_to_event": -159,
+     "date": "2026-12-13",
+     "km": 65.8,
+     "minutes": 171,
+     "kj": 1444,
+     "climb_m": 369,
+     "sessions": 2,
+     "cum_km": 239.0,
+     "cum_minutes": 535,
+     "cum_kj": 4653,
+     "cum_climb_m": 722,
+     "longest_ride_km_so_far": 33.4,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 24
+    },
+    {
+     "days_to_event": -158,
+     "date": "2026-12-14",
+     "km": 23.1,
+     "minutes": 45,
+     "kj": 416,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 262.1,
+     "cum_minutes": 580,
+     "cum_kj": 5069,
+     "cum_climb_m": 722,
+     "longest_ride_km_so_far": 33.4,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": 1.25,
+     "ef_rolling_28d": 1.13,
+     "fitness": 24
+    },
+    {
+     "days_to_event": -157,
+     "date": "2026-12-15",
+     "km": 16.2,
+     "minutes": 30,
+     "kj": 329,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 278.3,
+     "cum_minutes": 610,
+     "cum_kj": 5397,
+     "cum_climb_m": 722,
+     "longest_ride_km_so_far": 33.4,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": null,
+     "ef_rolling_28d": 1.13,
+     "fitness": 24
+    },
+    {
+     "days_to_event": -156,
+     "date": "2026-12-16",
+     "km": 49.8,
+     "minutes": 94,
+     "kj": 952,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 328.0,
+     "cum_minutes": 704,
+     "cum_kj": 6349,
+     "cum_climb_m": 722,
+     "longest_ride_km_so_far": 49.8,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": null,
+     "ef_rolling_28d": 1.13,
+     "fitness": 26
+    },
+    {
+     "days_to_event": -155,
+     "date": "2026-12-17",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 328.0,
+     "cum_minutes": 704,
+     "cum_kj": 6349,
+     "cum_climb_m": 722,
+     "longest_ride_km_so_far": 49.8,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": null,
+     "ef_rolling_28d": 1.13,
+     "fitness": 25
+    },
+    {
+     "days_to_event": -154,
+     "date": "2026-12-18",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 328.0,
+     "cum_minutes": 704,
+     "cum_kj": 6349,
+     "cum_climb_m": 722,
+     "longest_ride_km_so_far": 49.8,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": null,
+     "ef_rolling_28d": 1.13,
+     "fitness": 24
+    },
+    {
+     "days_to_event": -153,
+     "date": "2026-12-19",
+     "km": 55.0,
+     "minutes": 137,
+     "kj": 1257,
+     "climb_m": 282,
+     "sessions": 1,
+     "cum_km": 383.1,
+     "cum_minutes": 840,
+     "cum_kj": 7606,
+     "cum_climb_m": 1004,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": null,
+     "ef_rolling_28d": 1.13,
+     "fitness": 27
+    },
+    {
+     "days_to_event": -152,
+     "date": "2026-12-20",
+     "km": 13.0,
+     "minutes": 35,
+     "kj": 444,
+     "climb_m": 300,
+     "sessions": 1,
+     "cum_km": 396.0,
+     "cum_minutes": 875,
+     "cum_kj": 8050,
+     "cum_climb_m": 1304,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": null,
+     "ef_rolling_28d": 1.13,
+     "fitness": 28
+    },
+    {
+     "days_to_event": -151,
+     "date": "2026-12-21",
+     "km": 32.5,
+     "minutes": 60,
+     "kj": 646,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 428.5,
+     "cum_minutes": 936,
+     "cum_kj": 8696,
+     "cum_climb_m": 1304,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": null,
+     "ef_rolling_28d": 1.13,
+     "fitness": 28
+    },
+    {
+     "days_to_event": -150,
+     "date": "2026-12-22",
+     "km": 34.3,
+     "minutes": 65,
+     "kj": 656,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 462.8,
+     "cum_minutes": 1001,
+     "cum_kj": 9352,
+     "cum_climb_m": 1304,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": null,
+     "ef_rolling_28d": 1.13,
+     "fitness": 29
+    },
+    {
+     "days_to_event": -149,
+     "date": "2026-12-23",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 462.8,
+     "cum_minutes": 1001,
+     "cum_kj": 9352,
+     "cum_climb_m": 1304,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": null,
+     "ef_rolling_28d": 1.13,
+     "fitness": 29
+    },
+    {
+     "days_to_event": -148,
+     "date": "2026-12-24",
+     "km": 23.2,
+     "minutes": 45,
+     "kj": 422,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 486.0,
+     "cum_minutes": 1046,
+     "cum_kj": 9773,
+     "cum_climb_m": 1304,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": 1.3,
+     "ef_rolling_28d": 1.17,
+     "fitness": 29
+    },
+    {
+     "days_to_event": -147,
+     "date": "2026-12-25",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 486.0,
+     "cum_minutes": 1046,
+     "cum_kj": 9773,
+     "cum_climb_m": 1304,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 369,
+     "ef": null,
+     "ef_rolling_28d": 1.17,
+     "fitness": 28
+    },
+    {
+     "days_to_event": -146,
+     "date": "2026-12-26",
+     "km": 42.0,
+     "minutes": 109,
+     "kj": 1138,
+     "climb_m": 418,
+     "sessions": 1,
+     "cum_km": 528.0,
+     "cum_minutes": 1155,
+     "cum_kj": 10912,
+     "cum_climb_m": 1722,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 418,
+     "ef": null,
+     "ef_rolling_28d": 1.17,
+     "fitness": 31
+    },
+    {
+     "days_to_event": -145,
+     "date": "2026-12-27",
+     "km": 33.7,
+     "minutes": 82,
+     "kj": 946,
+     "climb_m": 625,
+     "sessions": 2,
+     "cum_km": 561.6,
+     "cum_minutes": 1237,
+     "cum_kj": 11858,
+     "cum_climb_m": 2347,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 625,
+     "ef": null,
+     "ef_rolling_28d": 1.17,
+     "fitness": 33
+    },
+    {
+     "days_to_event": -144,
+     "date": "2026-12-28",
+     "km": 38.6,
+     "minutes": 75,
+     "kj": 695,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 600.2,
+     "cum_minutes": 1313,
+     "cum_kj": 12552,
+     "cum_climb_m": 2347,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 625,
+     "ef": 1.31,
+     "ef_rolling_28d": 1.2,
+     "fitness": 33
+    },
+    {
+     "days_to_event": -143,
+     "date": "2026-12-29",
+     "km": 31.6,
+     "minutes": 60,
+     "kj": 600,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 631.8,
+     "cum_minutes": 1372,
+     "cum_kj": 13152,
+     "cum_climb_m": 2347,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 625,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 34
+    },
+    {
+     "days_to_event": -142,
+     "date": "2026-12-30",
+     "km": 33.5,
+     "minutes": 63,
+     "kj": 658,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 665.3,
+     "cum_minutes": 1435,
+     "cum_kj": 13811,
+     "cum_climb_m": 2347,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 625,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 34
+    }
+   ]
+  },
+  {
+   "label": "KOTR 2026",
+   "event_date": "2026-05-29",
+   "first_date": "2025-12-09",
+   "totals": {
+    "km": 5391.0,
+    "minutes": 13498,
+    "kj": 130270,
+    "climb_m": 22744,
+    "sessions": 174
+   },
+   "longest_ride": {
+    "km": 137.2,
+    "date": "2026-05-30",
+    "name": "KOTR26 Day 2 - Mont Ventoux"
+   },
+   "biggest_climb_day": {
+    "climb_m": 2213,
+    "date": "2026-05-30"
+   },
+   "duplicates_dropped": 0,
+   "skipped_strava": 8,
+   "rejected": 0,
+   "ef_qualifying_count": 34,
+   "ef_rides": [
+    {
+     "date": "2025-12-14",
+     "ef": 1.26,
+     "minutes": 141,
+     "avg_power": 152,
+     "avg_hr": 121,
+     "name": "ROUVY - Auto Generated Workout"
+    },
+    {
+     "date": "2025-12-22",
+     "ef": 0.99,
+     "minutes": 40,
+     "avg_power": 111,
+     "avg_hr": 112,
+     "name": "Active Recovery - 40 - Xert"
+    },
+    {
+     "date": "2025-12-23",
+     "ef": 1.33,
+     "minutes": 60,
+     "avg_power": 151,
+     "avg_hr": 114,
+     "name": "Back to Blue - 60 - Xert"
+    },
+    {
+     "date": "2025-12-28",
+     "ef": 1.2,
+     "minutes": 40,
+     "avg_power": 131,
+     "avg_hr": 109,
+     "name": "Active Recovery - 40 - Xert"
+    },
+    {
+     "date": "2026-01-02",
+     "ef": 1.23,
+     "minutes": 84,
+     "avg_power": 152,
+     "avg_hr": 129,
+     "name": "Cheung - Don't Look Back in Anger - Xert"
+    },
+    {
+     "date": "2026-01-05",
+     "ef": 1.35,
+     "minutes": 102,
+     "avg_power": 175,
+     "avg_hr": 133,
+     "name": "Auto Generated Workout - Xert"
+    },
+    {
+     "date": "2026-01-07",
+     "ef": 1.29,
+     "minutes": 75,
+     "avg_power": 152,
+     "avg_hr": 119,
+     "name": "Back to Blue - 75 - Xert"
+    },
+    {
+     "date": "2026-01-08",
+     "ef": 1.37,
+     "minutes": 72,
+     "avg_power": 160,
+     "avg_hr": 122,
+     "name": "It Takes Two 75% - Xert"
+    },
+    {
+     "date": "2026-01-09",
+     "ef": 0.98,
+     "minutes": 40,
+     "avg_power": 110,
+     "avg_hr": 112,
+     "name": "Active Recovery - 40 - Xert"
+    },
+    {
+     "date": "2026-01-18",
+     "ef": 1.29,
+     "minutes": 166,
+     "avg_power": 158,
+     "avg_hr": 124,
+     "name": "Moderate Pure Endurance Ride"
+    },
+    {
+     "date": "2026-01-21",
+     "ef": 1.21,
+     "minutes": 91,
+     "avg_power": 150,
+     "avg_hr": 125,
+     "name": "Auto Generated Workout - Xert"
+    },
+    {
+     "date": "2026-02-01",
+     "ef": 1.28,
+     "minutes": 206,
+     "avg_power": 173,
+     "avg_hr": 136,
+     "name": "Auto Generated Workout - Xert"
+    },
+    {
+     "date": "2026-02-02",
+     "ef": 0.85,
+     "minutes": 40,
+     "avg_power": 110,
+     "avg_hr": 129,
+     "name": "Active Recovery - 40 - Xert"
+    },
+    {
+     "date": "2026-02-05",
+     "ef": 1.24,
+     "minutes": 75,
+     "avg_power": 160,
+     "avg_hr": 131,
+     "name": "SMART - Lucy in the Sky with Diamonds - 75 - Xert"
+    },
+    {
+     "date": "2026-02-06",
+     "ef": 0.84,
+     "minutes": 40,
+     "avg_power": 110,
+     "avg_hr": 131,
+     "name": "Active Recovery - 40 - Xert"
+    },
+    {
+     "date": "2026-02-13",
+     "ef": 1.2,
+     "minutes": 84,
+     "avg_power": 154,
+     "avg_hr": 134,
+     "name": "Cheung - Don't Look Back in Anger"
+    },
+    {
+     "date": "2026-02-16",
+     "ef": 1.28,
+     "minutes": 43,
+     "avg_power": 154,
+     "avg_hr": 124,
+     "name": "Walk This Way - 90"
+    },
+    {
+     "date": "2026-02-16",
+     "ef": 1.15,
+     "minutes": 45,
+     "avg_power": 151,
+     "avg_hr": 133,
+     "name": "Back to Blue - 45"
+    },
+    {
+     "date": "2026-02-17",
+     "ef": 1.24,
+     "minutes": 90,
+     "avg_power": 151,
+     "avg_hr": 125,
+     "name": "Iris - 90"
+    },
+    {
+     "date": "2026-02-19",
+     "ef": 1.22,
+     "minutes": 90,
+     "avg_power": 150,
+     "avg_hr": 125,
+     "name": "Steady As She Goes"
+    },
+    {
+     "date": "2026-02-20",
+     "ef": 1.21,
+     "minutes": 90,
+     "avg_power": 150,
+     "avg_hr": 126,
+     "name": "Steady As She Goes"
+    },
+    {
+     "date": "2026-02-23",
+     "ef": 1.25,
+     "minutes": 75,
+     "avg_power": 163,
+     "avg_hr": 134,
+     "name": "SMART - Lucy in the Sky with Diamonds - 75"
+    },
+    {
+     "date": "2026-02-28",
+     "ef": 1.3,
+     "minutes": 185,
+     "avg_power": 173,
+     "avg_hr": 138,
+     "name": "ROUVY - Mont Ventoux from Bedoin | France"
+    },
+    {
+     "date": "2026-03-08",
+     "ef": 1.35,
+     "minutes": 215,
+     "avg_power": 177,
+     "avg_hr": 133,
+     "name": "Moderate Pure Endurance Ride"
+    },
+    {
+     "date": "2026-03-13",
+     "ef": 1.24,
+     "minutes": 75,
+     "avg_power": 164,
+     "avg_hr": 135,
+     "name": "SMART - Lucy in the Sky with Diamonds - 75"
+    },
+    {
+     "date": "2026-03-17",
+     "ef": 1.22,
+     "minutes": 90,
+     "avg_power": 153,
+     "avg_hr": 127,
+     "name": "Steady As She Goes"
+    },
+    {
+     "date": "2026-03-18",
+     "ef": 1.28,
+     "minutes": 84,
+     "avg_power": 157,
+     "avg_hr": 128,
+     "name": "Cheung - Don't Look Back in Anger"
+    },
+    {
+     "date": "2026-03-25",
+     "ef": 1.26,
+     "minutes": 90,
+     "avg_power": 154,
+     "avg_hr": 124,
+     "name": "Steady As She Goes"
+    },
+    {
+     "date": "2026-03-27",
+     "ef": 1.38,
+     "minutes": 93,
+     "avg_power": 153,
+     "avg_hr": 112,
+     "name": "Steady As She Goes"
+    },
+    {
+     "date": "2026-03-30",
+     "ef": 0.99,
+     "minutes": 40,
+     "avg_power": 114,
+     "avg_hr": 115,
+     "name": "Active Recovery - 40"
+    },
+    {
+     "date": "2026-03-31",
+     "ef": 1.28,
+     "minutes": 84,
+     "avg_power": 160,
+     "avg_hr": 130,
+     "name": "Cheung - Don't Look Back in Anger"
+    },
+    {
+     "date": "2026-04-14",
+     "ef": 1.26,
+     "minutes": 90,
+     "avg_power": 154,
+     "avg_hr": 125,
+     "name": "Coastal Denmark"
+    },
+    {
+     "date": "2026-04-30",
+     "ef": 0.91,
+     "minutes": 40,
+     "avg_power": 115,
+     "avg_hr": 127,
+     "name": "Active Recovery - 40 (High Cadence Version)"
+    },
+    {
+     "date": "2026-05-15",
+     "ef": 1.22,
+     "minutes": 45,
+     "avg_power": 155,
+     "avg_hr": 133,
+     "name": "Friday Openers - 45min"
+    }
+   ],
+   "cadence": {
+    "bins": [
+     {
+      "rpm": 40,
+      "seconds": 3477
+     },
+     {
+      "rpm": 45,
+      "seconds": 5523
+     },
+     {
+      "rpm": 50,
+      "seconds": 8568
+     },
+     {
+      "rpm": 55,
+      "seconds": 21218
+     },
+     {
+      "rpm": 60,
+      "seconds": 47155
+     },
+     {
+      "rpm": 65,
+      "seconds": 78250
+     },
+     {
+      "rpm": 70,
+      "seconds": 81377
+     },
+     {
+      "rpm": 75,
+      "seconds": 110058
+     },
+     {
+      "rpm": 80,
+      "seconds": 157442
+     },
+     {
+      "rpm": 85,
+      "seconds": 107592
+     },
+     {
+      "rpm": 90,
+      "seconds": 59944
+     },
+     {
+      "rpm": 95,
+      "seconds": 27755
+     },
+     {
+      "rpm": 100,
+      "seconds": 14712
+     },
+     {
+      "rpm": 105,
+      "seconds": 5368
+     },
+     {
+      "rpm": 110,
+      "seconds": 1984
+     },
+     {
+      "rpm": 115,
+      "seconds": 670
+     },
+     {
+      "rpm": 120,
+      "seconds": 488
+     },
+     {
+      "rpm": 125,
+      "seconds": 228
+     }
+    ],
+    "median_rpm": 80.3,
+    "total_seconds": 731809,
+    "rides_without_cadence": 14,
+    "rides_failed": 0,
+    "monthly": [
+     {
+      "month": "2025-12",
+      "median_rpm": 84.2,
+      "seconds": 87133
+     },
+     {
+      "month": "2026-01",
+      "median_rpm": 81.9,
+      "seconds": 99566
+     },
+     {
+      "month": "2026-02",
+      "median_rpm": 78.9,
+      "seconds": 128494
+     },
+     {
+      "month": "2026-03",
+      "median_rpm": 75.1,
+      "seconds": 131765
+     },
+     {
+      "month": "2026-04",
+      "median_rpm": 73.6,
+      "seconds": 106716
+     },
+     {
+      "month": "2026-05",
+      "median_rpm": 82.9,
+      "seconds": 178135
+     }
+    ],
+    "rolling": [
+     {
+      "date": "2025-12-09",
+      "median_rpm": 82.6
+     },
+     {
+      "date": "2025-12-10",
+      "median_rpm": 83.6
+     },
+     {
+      "date": "2025-12-11",
+      "median_rpm": 84.7
+     },
+     {
+      "date": "2025-12-13",
+      "median_rpm": 84.4
+     },
+     {
+      "date": "2025-12-14",
+      "median_rpm": 86.6
+     },
+     {
+      "date": "2025-12-15",
+      "median_rpm": 86.2
+     },
+     {
+      "date": "2025-12-16",
+      "median_rpm": 86.2
+     },
+     {
+      "date": "2025-12-17",
+      "median_rpm": 86.2
+     },
+     {
+      "date": "2025-12-18",
+      "median_rpm": 86.8
+     },
+     {
+      "date": "2025-12-19",
+      "median_rpm": 86.5
+     },
+     {
+      "date": "2025-12-20",
+      "median_rpm": 86.3
+     },
+     {
+      "date": "2025-12-21",
+      "median_rpm": 85.6
+     },
+     {
+      "date": "2025-12-22",
+      "median_rpm": 86.0
+     },
+     {
+      "date": "2025-12-23",
+      "median_rpm": 86.0
+     },
+     {
+      "date": "2025-12-24",
+      "median_rpm": 86.0
+     },
+     {
+      "date": "2025-12-26",
+      "median_rpm": 85.7
+     },
+     {
+      "date": "2025-12-27",
+      "median_rpm": 85.2
+     },
+     {
+      "date": "2025-12-28",
+      "median_rpm": 84.9
+     },
+     {
+      "date": "2025-12-29",
+      "median_rpm": 84.4
+     },
+     {
+      "date": "2025-12-30",
+      "median_rpm": 84.1
+     },
+     {
+      "date": "2025-12-31",
+      "median_rpm": 84.2
+     },
+     {
+      "date": "2026-01-01",
+      "median_rpm": 84.3
+     },
+     {
+      "date": "2026-01-02",
+      "median_rpm": 84.6
+     },
+     {
+      "date": "2026-01-03",
+      "median_rpm": 84.6
+     },
+     {
+      "date": "2026-01-04",
+      "median_rpm": 84.8
+     },
+     {
+      "date": "2026-01-05",
+      "median_rpm": 84.3
+     },
+     {
+      "date": "2026-01-06",
+      "median_rpm": 84.6
+     },
+     {
+      "date": "2026-01-07",
+      "median_rpm": 84.2
+     },
+     {
+      "date": "2026-01-08",
+      "median_rpm": 84.0
+     },
+     {
+      "date": "2026-01-09",
+      "median_rpm": 84.1
+     },
+     {
+      "date": "2026-01-10",
+      "median_rpm": 84.3
+     },
+     {
+      "date": "2026-01-11",
+      "median_rpm": 83.7
+     },
+     {
+      "date": "2026-01-12",
+      "median_rpm": 83.7
+     },
+     {
+      "date": "2026-01-14",
+      "median_rpm": 83.7
+     },
+     {
+      "date": "2026-01-15",
+      "median_rpm": 83.5
+     },
+     {
+      "date": "2026-01-16",
+      "median_rpm": 83.6
+     },
+     {
+      "date": "2026-01-17",
+      "median_rpm": 83.4
+     },
+     {
+      "date": "2026-01-18",
+      "median_rpm": 82.8
+     },
+     {
+      "date": "2026-01-19",
+      "median_rpm": 82.6
+     },
+     {
+      "date": "2026-01-20",
+      "median_rpm": 82.4
+     },
+     {
+      "date": "2026-01-21",
+      "median_rpm": 82.3
+     },
+     {
+      "date": "2026-01-24",
+      "median_rpm": 81.8
+     },
+     {
+      "date": "2026-01-25",
+      "median_rpm": 81.8
+     },
+     {
+      "date": "2026-01-31",
+      "median_rpm": 80.9
+     },
+     {
+      "date": "2026-02-01",
+      "median_rpm": 80.3
+     },
+     {
+      "date": "2026-02-02",
+      "median_rpm": 80.8
+     },
+     {
+      "date": "2026-02-03",
+      "median_rpm": 80.6
+     },
+     {
+      "date": "2026-02-04",
+      "median_rpm": 80.7
+     },
+     {
+      "date": "2026-02-05",
+      "median_rpm": 80.8
+     },
+     {
+      "date": "2026-02-06",
+      "median_rpm": 80.9
+     },
+     {
+      "date": "2026-02-07",
+      "median_rpm": 80.9
+     },
+     {
+      "date": "2026-02-08",
+      "median_rpm": 79.7
+     },
+     {
+      "date": "2026-02-09",
+      "median_rpm": 79.8
+     },
+     {
+      "date": "2026-02-10",
+      "median_rpm": 80.4
+     },
+     {
+      "date": "2026-02-11",
+      "median_rpm": 80.0
+     },
+     {
+      "date": "2026-02-12",
+      "median_rpm": 79.8
+     },
+     {
+      "date": "2026-02-13",
+      "median_rpm": 80.0
+     },
+     {
+      "date": "2026-02-14",
+      "median_rpm": 79.9
+     },
+     {
+      "date": "2026-02-15",
+      "median_rpm": 80.4
+     },
+     {
+      "date": "2026-02-16",
+      "median_rpm": 80.8
+     },
+     {
+      "date": "2026-02-17",
+      "median_rpm": 80.6
+     },
+     {
+      "date": "2026-02-18",
+      "median_rpm": 80.4
+     },
+     {
+      "date": "2026-02-19",
+      "median_rpm": 79.9
+     },
+     {
+      "date": "2026-02-20",
+      "median_rpm": 79.7
+     },
+     {
+      "date": "2026-02-21",
+      "median_rpm": 80.2
+     },
+     {
+      "date": "2026-02-22",
+      "median_rpm": 80.3
+     },
+     {
+      "date": "2026-02-23",
+      "median_rpm": 80.3
+     },
+     {
+      "date": "2026-02-28",
+      "median_rpm": 78.9
+     },
+     {
+      "date": "2026-03-01",
+      "median_rpm": 78.8
+     },
+     {
+      "date": "2026-03-02",
+      "median_rpm": 78.4
+     },
+     {
+      "date": "2026-03-04",
+      "median_rpm": 78.0
+     },
+     {
+      "date": "2026-03-05",
+      "median_rpm": 77.9
+     },
+     {
+      "date": "2026-03-07",
+      "median_rpm": 76.8
+     },
+     {
+      "date": "2026-03-08",
+      "median_rpm": 76.8
+     },
+     {
+      "date": "2026-03-13",
+      "median_rpm": 75.4
+     },
+     {
+      "date": "2026-03-14",
+      "median_rpm": 74.5
+     },
+     {
+      "date": "2026-03-15",
+      "median_rpm": 74.6
+     },
+     {
+      "date": "2026-03-16",
+      "median_rpm": 74.1
+     },
+     {
+      "date": "2026-03-17",
+      "median_rpm": 74.5
+     },
+     {
+      "date": "2026-03-18",
+      "median_rpm": 74.8
+     },
+     {
+      "date": "2026-03-19",
+      "median_rpm": 75.4
+     },
+     {
+      "date": "2026-03-20",
+      "median_rpm": 75.4
+     },
+     {
+      "date": "2026-03-21",
+      "median_rpm": 75.7
+     },
+     {
+      "date": "2026-03-22",
+      "median_rpm": 74.5
+     },
+     {
+      "date": "2026-03-23",
+      "median_rpm": 74.4
+     },
+     {
+      "date": "2026-03-24",
+      "median_rpm": 74.7
+     },
+     {
+      "date": "2026-03-25",
+      "median_rpm": 75.3
+     },
+     {
+      "date": "2026-03-27",
+      "median_rpm": 74.9
+     },
+     {
+      "date": "2026-03-28",
+      "median_rpm": 75.3
+     },
+     {
+      "date": "2026-03-29",
+      "median_rpm": 74.2
+     },
+     {
+      "date": "2026-03-30",
+      "median_rpm": 74.4
+     },
+     {
+      "date": "2026-03-31",
+      "median_rpm": 75.0
+     },
+     {
+      "date": "2026-04-03",
+      "median_rpm": 74.1
+     },
+     {
+      "date": "2026-04-04",
+      "median_rpm": 74.0
+     },
+     {
+      "date": "2026-04-05",
+      "median_rpm": 73.6
+     },
+     {
+      "date": "2026-04-06",
+      "median_rpm": 72.6
+     },
+     {
+      "date": "2026-04-07",
+      "median_rpm": 72.7
+     },
+     {
+      "date": "2026-04-09",
+      "median_rpm": 72.6
+     },
+     {
+      "date": "2026-04-10",
+      "median_rpm": 72.0
+     },
+     {
+      "date": "2026-04-11",
+      "median_rpm": 72.8
+     },
+     {
+      "date": "2026-04-12",
+      "median_rpm": 73.0
+     },
+     {
+      "date": "2026-04-13",
+      "median_rpm": 72.7
+     },
+     {
+      "date": "2026-04-14",
+      "median_rpm": 72.7
+     },
+     {
+      "date": "2026-04-15",
+      "median_rpm": 71.9
+     },
+     {
+      "date": "2026-04-16",
+      "median_rpm": 71.7
+     },
+     {
+      "date": "2026-04-18",
+      "median_rpm": 71.2
+     },
+     {
+      "date": "2026-04-19",
+      "median_rpm": 72.1
+     },
+     {
+      "date": "2026-04-20",
+      "median_rpm": 71.8
+     },
+     {
+      "date": "2026-04-21",
+      "median_rpm": 71.3
+     },
+     {
+      "date": "2026-04-23",
+      "median_rpm": 70.6
+     },
+     {
+      "date": "2026-04-25",
+      "median_rpm": 70.5
+     },
+     {
+      "date": "2026-04-26",
+      "median_rpm": 72.8
+     },
+     {
+      "date": "2026-04-27",
+      "median_rpm": 72.6
+     },
+     {
+      "date": "2026-04-28",
+      "median_rpm": 72.5
+     },
+     {
+      "date": "2026-04-29",
+      "median_rpm": 73.1
+     },
+     {
+      "date": "2026-04-30",
+      "median_rpm": 73.6
+     },
+     {
+      "date": "2026-05-01",
+      "median_rpm": 76.3
+     },
+     {
+      "date": "2026-05-02",
+      "median_rpm": 77.5
+     },
+     {
+      "date": "2026-05-03",
+      "median_rpm": 78.9
+     },
+     {
+      "date": "2026-05-04",
+      "median_rpm": 80.7
+     },
+     {
+      "date": "2026-05-05",
+      "median_rpm": 81.5
+     },
+     {
+      "date": "2026-05-06",
+      "median_rpm": 81.7
+     },
+     {
+      "date": "2026-05-07",
+      "median_rpm": 82.3
+     },
+     {
+      "date": "2026-05-08",
+      "median_rpm": 82.6
+     },
+     {
+      "date": "2026-05-09",
+      "median_rpm": 83.0
+     },
+     {
+      "date": "2026-05-10",
+      "median_rpm": 83.1
+     },
+     {
+      "date": "2026-05-12",
+      "median_rpm": 83.0
+     },
+     {
+      "date": "2026-05-13",
+      "median_rpm": 83.8
+     },
+     {
+      "date": "2026-05-14",
+      "median_rpm": 84.1
+     },
+     {
+      "date": "2026-05-15",
+      "median_rpm": 84.3
+     },
+     {
+      "date": "2026-05-16",
+      "median_rpm": 84.2
+     },
+     {
+      "date": "2026-05-17",
+      "median_rpm": 84.7
+     },
+     {
+      "date": "2026-05-18",
+      "median_rpm": 84.6
+     },
+     {
+      "date": "2026-05-19",
+      "median_rpm": 84.2
+     },
+     {
+      "date": "2026-05-22",
+      "median_rpm": 84.0
+     },
+     {
+      "date": "2026-05-23",
+      "median_rpm": 84.5
+     },
+     {
+      "date": "2026-05-24",
+      "median_rpm": 84.4
+     },
+     {
+      "date": "2026-05-25",
+      "median_rpm": 84.3
+     },
+     {
+      "date": "2026-05-28",
+      "median_rpm": 83.7
+     },
+     {
+      "date": "2026-05-29",
+      "median_rpm": 83.2
+     },
+     {
+      "date": "2026-05-30",
+      "median_rpm": 82.3
+     },
+     {
+      "date": "2026-05-31",
+      "median_rpm": 82.5
+     }
+    ]
+   },
+   "cadence_same_point": {
+    "bins": [
+     {
+      "rpm": 40,
+      "seconds": 86
+     },
+     {
+      "rpm": 45,
+      "seconds": 285
+     },
+     {
+      "rpm": 50,
+      "seconds": 327
+     },
+     {
+      "rpm": 55,
+      "seconds": 595
+     },
+     {
+      "rpm": 60,
+      "seconds": 1047
+     },
+     {
+      "rpm": 65,
+      "seconds": 2793
+     },
+     {
+      "rpm": 70,
+      "seconds": 5943
+     },
+     {
+      "rpm": 75,
+      "seconds": 18475
+     },
+     {
+      "rpm": 80,
+      "seconds": 34833
+     },
+     {
+      "rpm": 85,
+      "seconds": 28700
+     },
+     {
+      "rpm": 90,
+      "seconds": 13824
+     },
+     {
+      "rpm": 95,
+      "seconds": 5898
+     },
+     {
+      "rpm": 100,
+      "seconds": 3329
+     },
+     {
+      "rpm": 105,
+      "seconds": 509
+     },
+     {
+      "rpm": 110,
+      "seconds": 101
+     },
+     {
+      "rpm": 115,
+      "seconds": 113
+     },
+     {
+      "rpm": 120,
+      "seconds": 170
+     },
+     {
+      "rpm": 125,
+      "seconds": 102
+     }
+    ],
+    "median_rpm": 84.2,
+    "total_seconds": 117130
+   },
+   "power_bests": {
+    "rides": [
+     {
+      "date": "2025-12-09",
+      "best_5min": 257,
+      "best_20min": 214,
+      "best_60min": 206
+     },
+     {
+      "date": "2025-12-10",
+      "best_5min": 214,
+      "best_20min": 203,
+      "best_60min": 200
+     },
+     {
+      "date": "2025-12-11",
+      "best_5min": 106,
+      "best_20min": 100,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-11",
+      "best_5min": 200,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-13",
+      "best_5min": 245,
+      "best_20min": 235,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-13",
+      "best_5min": 146,
+      "best_20min": 143,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-14",
+      "best_5min": 167,
+      "best_20min": 164,
+      "best_60min": 158
+     },
+     {
+      "date": "2025-12-15",
+      "best_5min": 261,
+      "best_20min": 246,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-15",
+      "best_5min": 143,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-16",
+      "best_5min": 267,
+      "best_20min": 220,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-17",
+      "best_5min": 222,
+      "best_20min": 208,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-18",
+      "best_5min": 122,
+      "best_20min": 121,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-19",
+      "best_5min": 241,
+      "best_20min": 216,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-20",
+      "best_5min": 224,
+      "best_20min": 190,
+      "best_60min": 172
+     },
+     {
+      "date": "2025-12-21",
+      "best_5min": 234,
+      "best_20min": 214,
+      "best_60min": 189
+     },
+     {
+      "date": "2025-12-22",
+      "best_5min": 112,
+      "best_20min": 112,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-23",
+      "best_5min": 165,
+      "best_20min": 159,
+      "best_60min": 151
+     },
+     {
+      "date": "2025-12-24",
+      "best_5min": 212,
+      "best_20min": 194,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-26",
+      "best_5min": 222,
+      "best_20min": 194,
+      "best_60min": 179
+     },
+     {
+      "date": "2025-12-27",
+      "best_5min": 240,
+      "best_20min": 215,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-27",
+      "best_5min": 112,
+      "best_20min": 111,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-28",
+      "best_5min": 136,
+      "best_20min": 134,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-29",
+      "best_5min": 182,
+      "best_20min": 175,
+      "best_60min": 161
+     },
+     {
+      "date": "2025-12-29",
+      "best_5min": 256,
+      "best_20min": 210,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-29",
+      "best_5min": 144,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2025-12-30",
+      "best_5min": 176,
+      "best_20min": 171,
+      "best_60min": 162
+     },
+     {
+      "date": "2025-12-31",
+      "best_5min": 220,
+      "best_20min": 193,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-01",
+      "best_5min": 195,
+      "best_20min": 179,
+      "best_60min": 169
+     },
+     {
+      "date": "2026-01-02",
+      "best_5min": 182,
+      "best_20min": 167,
+      "best_60min": 160
+     },
+     {
+      "date": "2026-01-03",
+      "best_5min": 274,
+      "best_20min": 215,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-04",
+      "best_5min": 111,
+      "best_20min": 111,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-05",
+      "best_5min": 192,
+      "best_20min": 189,
+      "best_60min": 182
+     },
+     {
+      "date": "2026-01-06",
+      "best_5min": 238,
+      "best_20min": 164,
+      "best_60min": 125
+     },
+     {
+      "date": "2026-01-07",
+      "best_5min": 164,
+      "best_20min": 158,
+      "best_60min": 157
+     },
+     {
+      "date": "2026-01-08",
+      "best_5min": 186,
+      "best_20min": 186,
+      "best_60min": 168
+     },
+     {
+      "date": "2026-01-09",
+      "best_5min": 111,
+      "best_20min": 111,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-10",
+      "best_5min": 111,
+      "best_20min": 110,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-11",
+      "best_5min": 279,
+      "best_20min": 231,
+      "best_60min": 199
+     },
+     {
+      "date": "2026-01-12",
+      "best_5min": 204,
+      "best_20min": 203,
+      "best_60min": 167
+     },
+     {
+      "date": "2026-01-14",
+      "best_5min": 191,
+      "best_20min": 177,
+      "best_60min": 167
+     },
+     {
+      "date": "2026-01-15",
+      "best_5min": 223,
+      "best_20min": 222,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-15",
+      "best_5min": 218,
+      "best_20min": 200,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-15",
+      "best_5min": 197,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-16",
+      "best_5min": 112,
+      "best_20min": 110,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-17",
+      "best_5min": 146,
+      "best_20min": 135,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-18",
+      "best_5min": 197,
+      "best_20min": 185,
+      "best_60min": 167
+     },
+     {
+      "date": "2026-01-19",
+      "best_5min": 183,
+      "best_20min": 167,
+      "best_60min": 161
+     },
+     {
+      "date": "2026-01-20",
+      "best_5min": 230,
+      "best_20min": 203,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-21",
+      "best_5min": 163,
+      "best_20min": 159,
+      "best_60min": 153
+     },
+     {
+      "date": "2026-01-24",
+      "best_5min": 219,
+      "best_20min": 200,
+      "best_60min": 197
+     },
+     {
+      "date": "2026-01-24",
+      "best_5min": 108,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-25",
+      "best_5min": 213,
+      "best_20min": 192,
+      "best_60min": null
+     },
+     {
+      "date": "2026-01-31",
+      "best_5min": 111,
+      "best_20min": 110,
+      "best_60min": null
+     },
+     {
+      "date": "2026-02-01",
+      "best_5min": 182,
+      "best_20min": 181,
+      "best_60min": 180
+     },
+     {
+      "date": "2026-02-02",
+      "best_5min": 112,
+      "best_20min": 111,
+      "best_60min": null
+     },
+     {
+      "date": "2026-02-03",
+      "best_5min": 238,
+      "best_20min": 202,
+      "best_60min": null
+     },
+     {
+      "date": "2026-02-04",
+      "best_5min": 216,
+      "best_20min": 192,
+      "best_60min": 184
+     },
+     {
+      "date": "2026-02-05",
+      "best_5min": 173,
+      "best_20min": 168,
+      "best_60min": 168
+     },
+     {
+      "date": "2026-02-06",
+      "best_5min": 111,
+      "best_20min": 110,
+      "best_60min": null
+     },
+     {
+      "date": "2026-02-07",
+      "best_5min": 111,
+      "best_20min": 111,
+      "best_60min": null
+     },
+     {
+      "date": "2026-02-08",
+      "best_5min": 221,
+      "best_20min": 205,
+      "best_60min": 194
+     },
+     {
+      "date": "2026-02-09",
+      "best_5min": 205,
+      "best_20min": 204,
+      "best_60min": 181
+     },
+     {
+      "date": "2026-02-10",
+      "best_5min": 188,
+      "best_20min": 164,
+      "best_60min": 159
+     },
+     {
+      "date": "2026-02-11",
+      "best_5min": 223,
+      "best_20min": 195,
+      "best_60min": 180
+     },
+     {
+      "date": "2026-02-12",
+      "best_5min": 219,
+      "best_20min": 204,
+      "best_60min": null
+     },
+     {
+      "date": "2026-02-13",
+      "best_5min": 185,
+      "best_20min": 168,
+      "best_60min": 162
+     },
+     {
+      "date": "2026-02-14",
+      "best_5min": 233,
+      "best_20min": 205,
+      "best_60min": 197
+     },
+     {
+      "date": "2026-02-15",
+      "best_5min": 257,
+      "best_20min": 234,
+      "best_60min": 209
+     },
+     {
+      "date": "2026-02-16",
+      "best_5min": 189,
+      "best_20min": 161,
+      "best_60min": null
+     },
+     {
+      "date": "2026-02-16",
+      "best_5min": 167,
+      "best_20min": 161,
+      "best_60min": null
+     },
+     {
+      "date": "2026-02-17",
+      "best_5min": 168,
+      "best_20min": 159,
+      "best_60min": 155
+     },
+     {
+      "date": "2026-02-18",
+      "best_5min": 220,
+      "best_20min": 212,
+      "best_60min": null
+     },
+     {
+      "date": "2026-02-19",
+      "best_5min": 164,
+      "best_20min": 155,
+      "best_60min": 154
+     },
+     {
+      "date": "2026-02-20",
+      "best_5min": 164,
+      "best_20min": 155,
+      "best_60min": 154
+     },
+     {
+      "date": "2026-02-21",
+      "best_5min": 240,
+      "best_20min": 230,
+      "best_60min": 216
+     },
+     {
+      "date": "2026-02-21",
+      "best_5min": 235,
+      "best_20min": 175,
+      "best_60min": null
+     },
+     {
+      "date": "2026-02-22",
+      "best_5min": 260,
+      "best_20min": 219,
+      "best_60min": 204
+     },
+     {
+      "date": "2026-02-22",
+      "best_5min": 188,
+      "best_20min": 139,
+      "best_60min": null
+     },
+     {
+      "date": "2026-02-23",
+      "best_5min": 176,
+      "best_20min": 171,
+      "best_60min": 171
+     },
+     {
+      "date": "2026-02-28",
+      "best_5min": 213,
+      "best_20min": 202,
+      "best_60min": 192
+     },
+     {
+      "date": "2026-02-28",
+      "best_5min": 222,
+      "best_20min": 192,
+      "best_60min": null
+     },
+     {
+      "date": "2026-03-01",
+      "best_5min": 240,
+      "best_20min": 233,
+      "best_60min": null
+     },
+     {
+      "date": "2026-03-02",
+      "best_5min": 224,
+      "best_20min": 196,
+      "best_60min": 177
+     },
+     {
+      "date": "2026-03-03",
+      "best_5min": 149,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2026-03-04",
+      "best_5min": 220,
+      "best_20min": 195,
+      "best_60min": 187
+     },
+     {
+      "date": "2026-03-05",
+      "best_5min": 193,
+      "best_20min": 152,
+      "best_60min": 138
+     },
+     {
+      "date": "2026-03-07",
+      "best_5min": 244,
+      "best_20min": 226,
+      "best_60min": 217
+     },
+     {
+      "date": "2026-03-08",
+      "best_5min": 189,
+      "best_20min": 189,
+      "best_60min": 188
+     },
+     {
+      "date": "2026-03-13",
+      "best_5min": 176,
+      "best_20min": 172,
+      "best_60min": 171
+     },
+     {
+      "date": "2026-03-14",
+      "best_5min": 221,
+      "best_20min": 212,
+      "best_60min": 205
+     },
+     {
+      "date": "2026-03-15",
+      "best_5min": 245,
+      "best_20min": 210,
+      "best_60min": 178
+     },
+     {
+      "date": "2026-03-16",
+      "best_5min": 229,
+      "best_20min": 228,
+      "best_60min": 202
+     },
+     {
+      "date": "2026-03-17",
+      "best_5min": 167,
+      "best_20min": 157,
+      "best_60min": 157
+     },
+     {
+      "date": "2026-03-18",
+      "best_5min": 187,
+      "best_20min": 172,
+      "best_60min": 166
+     },
+     {
+      "date": "2026-03-19",
+      "best_5min": 264,
+      "best_20min": 225,
+      "best_60min": null
+     },
+     {
+      "date": "2026-03-20",
+      "best_5min": 229,
+      "best_20min": 228,
+      "best_60min": 203
+     },
+     {
+      "date": "2026-03-21",
+      "best_5min": 291,
+      "best_20min": 224,
+      "best_60min": 212
+     },
+     {
+      "date": "2026-03-22",
+      "best_5min": 197,
+      "best_20min": 175,
+      "best_60min": 170
+     },
+     {
+      "date": "2026-03-23",
+      "best_5min": 128,
+      "best_20min": 125,
+      "best_60min": null
+     },
+     {
+      "date": "2026-03-24",
+      "best_5min": 230,
+      "best_20min": 229,
+      "best_60min": 203
+     },
+     {
+      "date": "2026-03-25",
+      "best_5min": 168,
+      "best_20min": 158,
+      "best_60min": 158
+     },
+     {
+      "date": "2026-03-27",
+      "best_5min": 168,
+      "best_20min": 158,
+      "best_60min": 158
+     },
+     {
+      "date": "2026-03-28",
+      "best_5min": 110,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2026-03-28",
+      "best_5min": 229,
+      "best_20min": 217,
+      "best_60min": 209
+     },
+     {
+      "date": "2026-03-29",
+      "best_5min": 248,
+      "best_20min": 225,
+      "best_60min": 203
+     },
+     {
+      "date": "2026-03-30",
+      "best_5min": 115,
+      "best_20min": 115,
+      "best_60min": null
+     },
+     {
+      "date": "2026-03-31",
+      "best_5min": 190,
+      "best_20min": 174,
+      "best_60min": 167
+     },
+     {
+      "date": "2026-04-01",
+      "best_5min": 211,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2026-04-03",
+      "best_5min": 258,
+      "best_20min": 230,
+      "best_60min": 196
+     },
+     {
+      "date": "2026-04-04",
+      "best_5min": 266,
+      "best_20min": 240,
+      "best_60min": 233
+     },
+     {
+      "date": "2026-04-04",
+      "best_5min": 108,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2026-04-05",
+      "best_5min": 275,
+      "best_20min": 240,
+      "best_60min": 218
+     },
+     {
+      "date": "2026-04-06",
+      "best_5min": 217,
+      "best_20min": 166,
+      "best_60min": 156
+     },
+     {
+      "date": "2026-04-07",
+      "best_5min": 116,
+      "best_20min": 115,
+      "best_60min": null
+     },
+     {
+      "date": "2026-04-09",
+      "best_5min": 238,
+      "best_20min": 211,
+      "best_60min": 191
+     },
+     {
+      "date": "2026-04-10",
+      "best_5min": 266,
+      "best_20min": 241,
+      "best_60min": null
+     },
+     {
+      "date": "2026-04-11",
+      "best_5min": 284,
+      "best_20min": 222,
+      "best_60min": 211
+     },
+     {
+      "date": "2026-04-12",
+      "best_5min": 291,
+      "best_20min": 266,
+      "best_60min": 217
+     },
+     {
+      "date": "2026-04-13",
+      "best_5min": 164,
+      "best_20min": 132,
+      "best_60min": null
+     },
+     {
+      "date": "2026-04-13",
+      "best_5min": 170,
+      "best_20min": 149,
+      "best_60min": null
+     },
+     {
+      "date": "2026-04-14",
+      "best_5min": 169,
+      "best_20min": 159,
+      "best_60min": 159
+     },
+     {
+      "date": "2026-04-15",
+      "best_5min": 214,
+      "best_20min": 165,
+      "best_60min": 138
+     },
+     {
+      "date": "2026-04-16",
+      "best_5min": 233,
+      "best_20min": 232,
+      "best_60min": 206
+     },
+     {
+      "date": "2026-04-18",
+      "best_5min": 297,
+      "best_20min": 207,
+      "best_60min": 178
+     },
+     {
+      "date": "2026-04-19",
+      "best_5min": 250,
+      "best_20min": 231,
+      "best_60min": 212
+     },
+     {
+      "date": "2026-04-20",
+      "best_5min": 230,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2026-04-21",
+      "best_5min": 224,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2026-04-23",
+      "best_5min": 203,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2026-04-25",
+      "best_5min": 270,
+      "best_20min": 228,
+      "best_60min": 191
+     },
+     {
+      "date": "2026-04-26",
+      "best_5min": 254,
+      "best_20min": 207,
+      "best_60min": 192
+     },
+     {
+      "date": "2026-04-27",
+      "best_5min": 115,
+      "best_20min": 106,
+      "best_60min": null
+     },
+     {
+      "date": "2026-04-28",
+      "best_5min": 199,
+      "best_20min": 181,
+      "best_60min": 155
+     },
+     {
+      "date": "2026-04-29",
+      "best_5min": 203,
+      "best_20min": 193,
+      "best_60min": 176
+     },
+     {
+      "date": "2026-04-30",
+      "best_5min": 116,
+      "best_20min": 116,
+      "best_60min": null
+     },
+     {
+      "date": "2026-05-01",
+      "best_5min": 236,
+      "best_20min": 198,
+      "best_60min": 185
+     },
+     {
+      "date": "2026-05-02",
+      "best_5min": 159,
+      "best_20min": 119,
+      "best_60min": null
+     },
+     {
+      "date": "2026-05-03",
+      "best_5min": 209,
+      "best_20min": 161,
+      "best_60min": 136
+     },
+     {
+      "date": "2026-05-03",
+      "best_5min": 249,
+      "best_20min": null,
+      "best_60min": null
+     },
+     {
+      "date": "2026-05-04",
+      "best_5min": 205,
+      "best_20min": 204,
+      "best_60min": 196
+     },
+     {
+      "date": "2026-05-05",
+      "best_5min": 251,
+      "best_20min": 220,
+      "best_60min": 183
+     },
+     {
+      "date": "2026-05-06",
+      "best_5min": 228,
+      "best_20min": 195,
+      "best_60min": 183
+     },
+     {
+      "date": "2026-05-07",
+      "best_5min": 232,
+      "best_20min": 203,
+      "best_60min": 197
+     },
+     {
+      "date": "2026-05-08",
+      "best_5min": 253,
+      "best_20min": 220,
+      "best_60min": 182
+     },
+     {
+      "date": "2026-05-09",
+      "best_5min": 273,
+      "best_20min": 239,
+      "best_60min": 217
+     },
+     {
+      "date": "2026-05-10",
+      "best_5min": 273,
+      "best_20min": 220,
+      "best_60min": 193
+     },
+     {
+      "date": "2026-05-12",
+      "best_5min": 240,
+      "best_20min": 212,
+      "best_60min": 202
+     },
+     {
+      "date": "2026-05-13",
+      "best_5min": 287,
+      "best_20min": 226,
+      "best_60min": 213
+     },
+     {
+      "date": "2026-05-14",
+      "best_5min": 227,
+      "best_20min": 211,
+      "best_60min": 207
+     },
+     {
+      "date": "2026-05-15",
+      "best_5min": 176,
+      "best_20min": 165,
+      "best_60min": null
+     },
+     {
+      "date": "2026-05-16",
+      "best_5min": 203,
+      "best_20min": 180,
+      "best_60min": 169
+     },
+     {
+      "date": "2026-05-16",
+      "best_5min": 222,
+      "best_20min": 212,
+      "best_60min": null
+     },
+     {
+      "date": "2026-05-17",
+      "best_5min": 117,
+      "best_20min": 117,
+      "best_60min": null
+     },
+     {
+      "date": "2026-05-18",
+      "best_5min": 263,
+      "best_20min": 216,
+      "best_60min": 202
+     },
+     {
+      "date": "2026-05-19",
+      "best_5min": 207,
+      "best_20min": 159,
+      "best_60min": 146
+     },
+     {
+      "date": "2026-05-22",
+      "best_5min": 216,
+      "best_20min": 199,
+      "best_60min": 180
+     },
+     {
+      "date": "2026-05-23",
+      "best_5min": 222,
+      "best_20min": 174,
+      "best_60min": 151
+     },
+     {
+      "date": "2026-05-24",
+      "best_5min": 206,
+      "best_20min": 177,
+      "best_60min": 149
+     },
+     {
+      "date": "2026-05-25",
+      "best_5min": 191,
+      "best_20min": 153,
+      "best_60min": 120
+     },
+     {
+      "date": "2026-05-28",
+      "best_5min": 205,
+      "best_20min": 146,
+      "best_60min": 107
+     },
+     {
+      "date": "2026-05-29",
+      "best_5min": 282,
+      "best_20min": 190,
+      "best_60min": 159
+     },
+     {
+      "date": "2026-05-30",
+      "best_5min": 245,
+      "best_20min": 217,
+      "best_60min": 199
+     },
+     {
+      "date": "2026-05-31",
+      "best_5min": 297,
+      "best_20min": 219,
+      "best_60min": 185
+     }
+    ],
+    "rolling": [
+     {
+      "days_to_event": -171,
+      "date": "2025-12-09",
+      "best_5min_42d": 257,
+      "best_20min_42d": 214,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -170,
+      "date": "2025-12-10",
+      "best_5min_42d": 257,
+      "best_20min_42d": 214,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -169,
+      "date": "2025-12-11",
+      "best_5min_42d": 257,
+      "best_20min_42d": 214,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -168,
+      "date": "2025-12-12",
+      "best_5min_42d": 257,
+      "best_20min_42d": 214,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -167,
+      "date": "2025-12-13",
+      "best_5min_42d": 257,
+      "best_20min_42d": 235,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -166,
+      "date": "2025-12-14",
+      "best_5min_42d": 257,
+      "best_20min_42d": 235,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -165,
+      "date": "2025-12-15",
+      "best_5min_42d": 261,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -164,
+      "date": "2025-12-16",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -163,
+      "date": "2025-12-17",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -162,
+      "date": "2025-12-18",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -161,
+      "date": "2025-12-19",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -160,
+      "date": "2025-12-20",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -159,
+      "date": "2025-12-21",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -158,
+      "date": "2025-12-22",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -157,
+      "date": "2025-12-23",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -156,
+      "date": "2025-12-24",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -155,
+      "date": "2025-12-25",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -154,
+      "date": "2025-12-26",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -153,
+      "date": "2025-12-27",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -152,
+      "date": "2025-12-28",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -151,
+      "date": "2025-12-29",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -150,
+      "date": "2025-12-30",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -149,
+      "date": "2025-12-31",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -148,
+      "date": "2026-01-01",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -147,
+      "date": "2026-01-02",
+      "best_5min_42d": 267,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -146,
+      "date": "2026-01-03",
+      "best_5min_42d": 274,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -145,
+      "date": "2026-01-04",
+      "best_5min_42d": 274,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -144,
+      "date": "2026-01-05",
+      "best_5min_42d": 274,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -143,
+      "date": "2026-01-06",
+      "best_5min_42d": 274,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -142,
+      "date": "2026-01-07",
+      "best_5min_42d": 274,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -141,
+      "date": "2026-01-08",
+      "best_5min_42d": 274,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -140,
+      "date": "2026-01-09",
+      "best_5min_42d": 274,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -139,
+      "date": "2026-01-10",
+      "best_5min_42d": 274,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -138,
+      "date": "2026-01-11",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -137,
+      "date": "2026-01-12",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -136,
+      "date": "2026-01-13",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -135,
+      "date": "2026-01-14",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -134,
+      "date": "2026-01-15",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -133,
+      "date": "2026-01-16",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -132,
+      "date": "2026-01-17",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -131,
+      "date": "2026-01-18",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -130,
+      "date": "2026-01-19",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 206
+     },
+     {
+      "days_to_event": -129,
+      "date": "2026-01-20",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 200
+     },
+     {
+      "days_to_event": -128,
+      "date": "2026-01-21",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -127,
+      "date": "2026-01-22",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -126,
+      "date": "2026-01-23",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -125,
+      "date": "2026-01-24",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -124,
+      "date": "2026-01-25",
+      "best_5min_42d": 279,
+      "best_20min_42d": 246,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -123,
+      "date": "2026-01-26",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -122,
+      "date": "2026-01-27",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -121,
+      "date": "2026-01-28",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -120,
+      "date": "2026-01-29",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -119,
+      "date": "2026-01-30",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -118,
+      "date": "2026-01-31",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -117,
+      "date": "2026-02-01",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -116,
+      "date": "2026-02-02",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -115,
+      "date": "2026-02-03",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -114,
+      "date": "2026-02-04",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -113,
+      "date": "2026-02-05",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -112,
+      "date": "2026-02-06",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -111,
+      "date": "2026-02-07",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -110,
+      "date": "2026-02-08",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -109,
+      "date": "2026-02-09",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -108,
+      "date": "2026-02-10",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -107,
+      "date": "2026-02-11",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -106,
+      "date": "2026-02-12",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -105,
+      "date": "2026-02-13",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -104,
+      "date": "2026-02-14",
+      "best_5min_42d": 279,
+      "best_20min_42d": 231,
+      "best_60min_42d": 199
+     },
+     {
+      "days_to_event": -103,
+      "date": "2026-02-15",
+      "best_5min_42d": 279,
+      "best_20min_42d": 234,
+      "best_60min_42d": 209
+     },
+     {
+      "days_to_event": -102,
+      "date": "2026-02-16",
+      "best_5min_42d": 279,
+      "best_20min_42d": 234,
+      "best_60min_42d": 209
+     },
+     {
+      "days_to_event": -101,
+      "date": "2026-02-17",
+      "best_5min_42d": 279,
+      "best_20min_42d": 234,
+      "best_60min_42d": 209
+     },
+     {
+      "days_to_event": -100,
+      "date": "2026-02-18",
+      "best_5min_42d": 279,
+      "best_20min_42d": 234,
+      "best_60min_42d": 209
+     },
+     {
+      "days_to_event": -99,
+      "date": "2026-02-19",
+      "best_5min_42d": 279,
+      "best_20min_42d": 234,
+      "best_60min_42d": 209
+     },
+     {
+      "days_to_event": -98,
+      "date": "2026-02-20",
+      "best_5min_42d": 279,
+      "best_20min_42d": 234,
+      "best_60min_42d": 209
+     },
+     {
+      "days_to_event": -97,
+      "date": "2026-02-21",
+      "best_5min_42d": 279,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -96,
+      "date": "2026-02-22",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -95,
+      "date": "2026-02-23",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -94,
+      "date": "2026-02-24",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -93,
+      "date": "2026-02-25",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -92,
+      "date": "2026-02-26",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -91,
+      "date": "2026-02-27",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -90,
+      "date": "2026-02-28",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -89,
+      "date": "2026-03-01",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -88,
+      "date": "2026-03-02",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -87,
+      "date": "2026-03-03",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -86,
+      "date": "2026-03-04",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -85,
+      "date": "2026-03-05",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -84,
+      "date": "2026-03-06",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 216
+     },
+     {
+      "days_to_event": -83,
+      "date": "2026-03-07",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -82,
+      "date": "2026-03-08",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -81,
+      "date": "2026-03-09",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -80,
+      "date": "2026-03-10",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -79,
+      "date": "2026-03-11",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -78,
+      "date": "2026-03-12",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -77,
+      "date": "2026-03-13",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -76,
+      "date": "2026-03-14",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -75,
+      "date": "2026-03-15",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -74,
+      "date": "2026-03-16",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -73,
+      "date": "2026-03-17",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -72,
+      "date": "2026-03-18",
+      "best_5min_42d": 260,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -71,
+      "date": "2026-03-19",
+      "best_5min_42d": 264,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -70,
+      "date": "2026-03-20",
+      "best_5min_42d": 264,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -69,
+      "date": "2026-03-21",
+      "best_5min_42d": 291,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -68,
+      "date": "2026-03-22",
+      "best_5min_42d": 291,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -67,
+      "date": "2026-03-23",
+      "best_5min_42d": 291,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -66,
+      "date": "2026-03-24",
+      "best_5min_42d": 291,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -65,
+      "date": "2026-03-25",
+      "best_5min_42d": 291,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -64,
+      "date": "2026-03-26",
+      "best_5min_42d": 291,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -63,
+      "date": "2026-03-27",
+      "best_5min_42d": 291,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -62,
+      "date": "2026-03-28",
+      "best_5min_42d": 291,
+      "best_20min_42d": 234,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -61,
+      "date": "2026-03-29",
+      "best_5min_42d": 291,
+      "best_20min_42d": 233,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -60,
+      "date": "2026-03-30",
+      "best_5min_42d": 291,
+      "best_20min_42d": 233,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -59,
+      "date": "2026-03-31",
+      "best_5min_42d": 291,
+      "best_20min_42d": 233,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -58,
+      "date": "2026-04-01",
+      "best_5min_42d": 291,
+      "best_20min_42d": 233,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -57,
+      "date": "2026-04-02",
+      "best_5min_42d": 291,
+      "best_20min_42d": 233,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -56,
+      "date": "2026-04-03",
+      "best_5min_42d": 291,
+      "best_20min_42d": 233,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -55,
+      "date": "2026-04-04",
+      "best_5min_42d": 291,
+      "best_20min_42d": 240,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -54,
+      "date": "2026-04-05",
+      "best_5min_42d": 291,
+      "best_20min_42d": 240,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -53,
+      "date": "2026-04-06",
+      "best_5min_42d": 291,
+      "best_20min_42d": 240,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -52,
+      "date": "2026-04-07",
+      "best_5min_42d": 291,
+      "best_20min_42d": 240,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -51,
+      "date": "2026-04-08",
+      "best_5min_42d": 291,
+      "best_20min_42d": 240,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -50,
+      "date": "2026-04-09",
+      "best_5min_42d": 291,
+      "best_20min_42d": 240,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -49,
+      "date": "2026-04-10",
+      "best_5min_42d": 291,
+      "best_20min_42d": 241,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -48,
+      "date": "2026-04-11",
+      "best_5min_42d": 291,
+      "best_20min_42d": 241,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -47,
+      "date": "2026-04-12",
+      "best_5min_42d": 291,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -46,
+      "date": "2026-04-13",
+      "best_5min_42d": 291,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -45,
+      "date": "2026-04-14",
+      "best_5min_42d": 291,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -44,
+      "date": "2026-04-15",
+      "best_5min_42d": 291,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -43,
+      "date": "2026-04-16",
+      "best_5min_42d": 291,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -42,
+      "date": "2026-04-17",
+      "best_5min_42d": 291,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -41,
+      "date": "2026-04-18",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -40,
+      "date": "2026-04-19",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -39,
+      "date": "2026-04-20",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -38,
+      "date": "2026-04-21",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -37,
+      "date": "2026-04-22",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -36,
+      "date": "2026-04-23",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -35,
+      "date": "2026-04-24",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -34,
+      "date": "2026-04-25",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -33,
+      "date": "2026-04-26",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -32,
+      "date": "2026-04-27",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -31,
+      "date": "2026-04-28",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -30,
+      "date": "2026-04-29",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -29,
+      "date": "2026-04-30",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -28,
+      "date": "2026-05-01",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -27,
+      "date": "2026-05-02",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -26,
+      "date": "2026-05-03",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -25,
+      "date": "2026-05-04",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -24,
+      "date": "2026-05-05",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -23,
+      "date": "2026-05-06",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -22,
+      "date": "2026-05-07",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -21,
+      "date": "2026-05-08",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -20,
+      "date": "2026-05-09",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -19,
+      "date": "2026-05-10",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -18,
+      "date": "2026-05-11",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -17,
+      "date": "2026-05-12",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -16,
+      "date": "2026-05-13",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -15,
+      "date": "2026-05-14",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -14,
+      "date": "2026-05-15",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 233
+     },
+     {
+      "days_to_event": -13,
+      "date": "2026-05-16",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 218
+     },
+     {
+      "days_to_event": -12,
+      "date": "2026-05-17",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -11,
+      "date": "2026-05-18",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -10,
+      "date": "2026-05-19",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -9,
+      "date": "2026-05-20",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -8,
+      "date": "2026-05-21",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -7,
+      "date": "2026-05-22",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -6,
+      "date": "2026-05-23",
+      "best_5min_42d": 297,
+      "best_20min_42d": 266,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -5,
+      "date": "2026-05-24",
+      "best_5min_42d": 297,
+      "best_20min_42d": 239,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -4,
+      "date": "2026-05-25",
+      "best_5min_42d": 297,
+      "best_20min_42d": 239,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -3,
+      "date": "2026-05-26",
+      "best_5min_42d": 297,
+      "best_20min_42d": 239,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -2,
+      "date": "2026-05-27",
+      "best_5min_42d": 297,
+      "best_20min_42d": 239,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": -1,
+      "date": "2026-05-28",
+      "best_5min_42d": 297,
+      "best_20min_42d": 239,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": 0,
+      "date": "2026-05-29",
+      "best_5min_42d": 297,
+      "best_20min_42d": 239,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": 1,
+      "date": "2026-05-30",
+      "best_5min_42d": 287,
+      "best_20min_42d": 239,
+      "best_60min_42d": 217
+     },
+     {
+      "days_to_event": 2,
+      "date": "2026-05-31",
+      "best_5min_42d": 297,
+      "best_20min_42d": 239,
+      "best_60min_42d": 217
+     }
+    ]
+   },
+   "rows": [
+    {
+     "days_to_event": -171,
+     "date": "2025-12-09",
+     "km": 41.6,
+     "minutes": 75,
+     "kj": 871,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 41.6,
+     "cum_minutes": 75,
+     "cum_kj": 871,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 41.6,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 37
+    },
+    {
+     "days_to_event": -170,
+     "date": "2025-12-10",
+     "km": 38.7,
+     "minutes": 69,
+     "kj": 791,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 80.3,
+     "cum_minutes": 144,
+     "cum_kj": 1662,
+     "cum_climb_m": 0,
+     "longest_ride_km_so_far": 41.6,
+     "biggest_climb_day_m_so_far": 0,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 38
+    },
+    {
+     "days_to_event": -169,
+     "date": "2025-12-11",
+     "km": 14.9,
+     "minutes": 39,
+     "kj": 265,
+     "climb_m": 116,
+     "sessions": 2,
+     "cum_km": 95.2,
+     "cum_minutes": 183,
+     "cum_kj": 1927,
+     "cum_climb_m": 116,
+     "longest_ride_km_so_far": 41.6,
+     "biggest_climb_day_m_so_far": 116,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 38
+    },
+    {
+     "days_to_event": -168,
+     "date": "2025-12-12",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 95.2,
+     "cum_minutes": 183,
+     "cum_kj": 1927,
+     "cum_climb_m": 116,
+     "longest_ride_km_so_far": 41.6,
+     "biggest_climb_day_m_so_far": 116,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 37
+    },
+    {
+     "days_to_event": -167,
+     "date": "2025-12-13",
+     "km": 42.2,
+     "minutes": 84,
+     "kj": 854,
+     "climb_m": 108,
+     "sessions": 2,
+     "cum_km": 137.5,
+     "cum_minutes": 267,
+     "cum_kj": 2781,
+     "cum_climb_m": 224,
+     "longest_ride_km_so_far": 41.6,
+     "biggest_climb_day_m_so_far": 116,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 38
+    },
+    {
+     "days_to_event": -166,
+     "date": "2025-12-14",
+     "km": 26.1,
+     "minutes": 141,
+     "kj": 1291,
+     "climb_m": 1314,
+     "sessions": 1,
+     "cum_km": 163.6,
+     "cum_minutes": 408,
+     "cum_kj": 4072,
+     "cum_climb_m": 1538,
+     "longest_ride_km_so_far": 41.6,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": 1.26,
+     "ef_rolling_28d": null,
+     "fitness": 39
+    },
+    {
+     "days_to_event": -165,
+     "date": "2025-12-15",
+     "km": 21.8,
+     "minutes": 44,
+     "kj": 591,
+     "climb_m": 204,
+     "sessions": 2,
+     "cum_km": 185.4,
+     "cum_minutes": 453,
+     "cum_kj": 4663,
+     "cum_climb_m": 1742,
+     "longest_ride_km_so_far": 41.6,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 40
+    },
+    {
+     "days_to_event": -164,
+     "date": "2025-12-16",
+     "km": 14.7,
+     "minutes": 27,
+     "kj": 306,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 200.0,
+     "cum_minutes": 480,
+     "cum_kj": 4969,
+     "cum_climb_m": 1742,
+     "longest_ride_km_so_far": 41.6,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 39
+    },
+    {
+     "days_to_event": -163,
+     "date": "2025-12-17",
+     "km": 28.5,
+     "minutes": 55,
+     "kj": 540,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 228.5,
+     "cum_minutes": 535,
+     "cum_kj": 5508,
+     "cum_climb_m": 1742,
+     "longest_ride_km_so_far": 41.6,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 40
+    },
+    {
+     "days_to_event": -162,
+     "date": "2025-12-18",
+     "km": 19.0,
+     "minutes": 43,
+     "kj": 288,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 247.6,
+     "cum_minutes": 577,
+     "cum_kj": 5796,
+     "cum_climb_m": 1742,
+     "longest_ride_km_so_far": 41.6,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 39
+    },
+    {
+     "days_to_event": -161,
+     "date": "2025-12-19",
+     "km": 28.8,
+     "minutes": 55,
+     "kj": 556,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 276.4,
+     "cum_minutes": 632,
+     "cum_kj": 6353,
+     "cum_climb_m": 1742,
+     "longest_ride_km_so_far": 41.6,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 40
+    },
+    {
+     "days_to_event": -160,
+     "date": "2025-12-20",
+     "km": 46.4,
+     "minutes": 90,
+     "kj": 866,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 322.8,
+     "cum_minutes": 722,
+     "cum_kj": 7219,
+     "cum_climb_m": 1742,
+     "longest_ride_km_so_far": 46.4,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 41
+    },
+    {
+     "days_to_event": -159,
+     "date": "2025-12-21",
+     "km": 47.7,
+     "minutes": 88,
+     "kj": 957,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 370.5,
+     "cum_minutes": 811,
+     "cum_kj": 8176,
+     "cum_climb_m": 1742,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 44
+    },
+    {
+     "days_to_event": -158,
+     "date": "2025-12-22",
+     "km": 18.1,
+     "minutes": 40,
+     "kj": 267,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 388.6,
+     "cum_minutes": 851,
+     "cum_kj": 8443,
+     "cum_climb_m": 1742,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": 0.99,
+     "ef_rolling_28d": null,
+     "fitness": 43
+    },
+    {
+     "days_to_event": -157,
+     "date": "2025-12-23",
+     "km": 22.6,
+     "minutes": 60,
+     "kj": 542,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 411.3,
+     "cum_minutes": 911,
+     "cum_kj": 8985,
+     "cum_climb_m": 1742,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": 1.33,
+     "ef_rolling_28d": 1.2,
+     "fitness": 43
+    },
+    {
+     "days_to_event": -156,
+     "date": "2025-12-24",
+     "km": 23.1,
+     "minutes": 60,
+     "kj": 672,
+     "climb_m": 323,
+     "sessions": 1,
+     "cum_km": 434.3,
+     "cum_minutes": 971,
+     "cum_kj": 9657,
+     "cum_climb_m": 2065,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 44
+    },
+    {
+     "days_to_event": -155,
+     "date": "2025-12-25",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 434.3,
+     "cum_minutes": 971,
+     "cum_kj": 9657,
+     "cum_climb_m": 2065,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 43
+    },
+    {
+     "days_to_event": -154,
+     "date": "2025-12-26",
+     "km": 38.5,
+     "minutes": 73,
+     "kj": 741,
+     "climb_m": 0,
+     "sessions": 2,
+     "cum_km": 472.9,
+     "cum_minutes": 1044,
+     "cum_kj": 10398,
+     "cum_climb_m": 2065,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 43
+    },
+    {
+     "days_to_event": -153,
+     "date": "2025-12-27",
+     "km": 19.8,
+     "minutes": 83,
+     "kj": 772,
+     "climb_m": 0,
+     "sessions": 2,
+     "cum_km": 492.6,
+     "cum_minutes": 1128,
+     "cum_kj": 11170,
+     "cum_climb_m": 2065,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 44
+    },
+    {
+     "days_to_event": -152,
+     "date": "2025-12-28",
+     "km": 11.3,
+     "minutes": 40,
+     "kj": 315,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 503.9,
+     "cum_minutes": 1168,
+     "cum_kj": 11485,
+     "cum_climb_m": 2065,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": 1.2,
+     "ef_rolling_28d": 1.2,
+     "fitness": 43
+    },
+    {
+     "days_to_event": -151,
+     "date": "2025-12-29",
+     "km": 52.2,
+     "minutes": 144,
+     "kj": 1416,
+     "climb_m": 190,
+     "sessions": 3,
+     "cum_km": 556.2,
+     "cum_minutes": 1312,
+     "cum_kj": 12901,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 46
+    },
+    {
+     "days_to_event": -150,
+     "date": "2025-12-30",
+     "km": 46.8,
+     "minutes": 91,
+     "kj": 852,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 603.0,
+     "cum_minutes": 1403,
+     "cum_kj": 13753,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 47
+    },
+    {
+     "days_to_event": -149,
+     "date": "2025-12-31",
+     "km": 20.0,
+     "minutes": 60,
+     "kj": 626,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 623.0,
+     "cum_minutes": 1463,
+     "cum_kj": 14380,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 47
+    },
+    {
+     "days_to_event": -148,
+     "date": "2026-01-01",
+     "km": 31.7,
+     "minutes": 60,
+     "kj": 609,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 654.7,
+     "cum_minutes": 1523,
+     "cum_kj": 14989,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 48
+    },
+    {
+     "days_to_event": -147,
+     "date": "2026-01-02",
+     "km": 29.1,
+     "minutes": 84,
+     "kj": 769,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 683.8,
+     "cum_minutes": 1607,
+     "cum_kj": 15758,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": 1.23,
+     "ef_rolling_28d": 1.2,
+     "fitness": 48
+    },
+    {
+     "days_to_event": -146,
+     "date": "2026-01-03",
+     "km": 19.0,
+     "minutes": 56,
+     "kj": 612,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 702.8,
+     "cum_minutes": 1663,
+     "cum_kj": 16370,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 48
+    },
+    {
+     "days_to_event": -145,
+     "date": "2026-01-04",
+     "km": 14.6,
+     "minutes": 40,
+     "kj": 265,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 717.4,
+     "cum_minutes": 1703,
+     "cum_kj": 16635,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.2,
+     "fitness": 47
+    },
+    {
+     "days_to_event": -144,
+     "date": "2026-01-05",
+     "km": 31.1,
+     "minutes": 102,
+     "kj": 1074,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 748.5,
+     "cum_minutes": 1805,
+     "cum_kj": 17709,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": 1.35,
+     "ef_rolling_28d": 1.23,
+     "fitness": 48
+    },
+    {
+     "days_to_event": -143,
+     "date": "2026-01-06",
+     "km": 27.8,
+     "minutes": 84,
+     "kj": 566,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 776.2,
+     "cum_minutes": 1889,
+     "cum_kj": 18275,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 50
+    },
+    {
+     "days_to_event": -142,
+     "date": "2026-01-07",
+     "km": 23.2,
+     "minutes": 75,
+     "kj": 684,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 799.4,
+     "cum_minutes": 1964,
+     "cum_kj": 18959,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": 1.29,
+     "ef_rolling_28d": 1.24,
+     "fitness": 50
+    },
+    {
+     "days_to_event": -141,
+     "date": "2026-01-08",
+     "km": 23.6,
+     "minutes": 72,
+     "kj": 692,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 823.0,
+     "cum_minutes": 2036,
+     "cum_kj": 19650,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": 1.37,
+     "ef_rolling_28d": 1.25,
+     "fitness": 50
+    },
+    {
+     "days_to_event": -140,
+     "date": "2026-01-09",
+     "km": 13.5,
+     "minutes": 40,
+     "kj": 265,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 836.4,
+     "cum_minutes": 2076,
+     "cum_kj": 19915,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": 0.98,
+     "ef_rolling_28d": 1.22,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -139,
+     "date": "2026-01-10",
+     "km": 15.3,
+     "minutes": 40,
+     "kj": 265,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 851.7,
+     "cum_minutes": 2116,
+     "cum_kj": 20180,
+     "cum_climb_m": 2255,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.22,
+     "fitness": 48
+    },
+    {
+     "days_to_event": -138,
+     "date": "2026-01-11",
+     "km": 38.2,
+     "minutes": 84,
+     "kj": 925,
+     "climb_m": 434,
+     "sessions": 1,
+     "cum_km": 889.9,
+     "cum_minutes": 2200,
+     "cum_kj": 21105,
+     "cum_climb_m": 2689,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.22,
+     "fitness": 50
+    },
+    {
+     "days_to_event": -137,
+     "date": "2026-01-12",
+     "km": 28.4,
+     "minutes": 60,
+     "kj": 602,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 918.3,
+     "cum_minutes": 2260,
+     "cum_kj": 21707,
+     "cum_climb_m": 2689,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.22,
+     "fitness": 50
+    },
+    {
+     "days_to_event": -136,
+     "date": "2026-01-13",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 918.3,
+     "cum_minutes": 2260,
+     "cum_kj": 21707,
+     "cum_climb_m": 2689,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.22,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -135,
+     "date": "2026-01-14",
+     "km": 30.1,
+     "minutes": 60,
+     "kj": 601,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 948.3,
+     "cum_minutes": 2320,
+     "cum_kj": 22308,
+     "cum_climb_m": 2689,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.22,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -134,
+     "date": "2026-01-15",
+     "km": 35.7,
+     "minutes": 72,
+     "kj": 774,
+     "climb_m": 0,
+     "sessions": 3,
+     "cum_km": 984.1,
+     "cum_minutes": 2392,
+     "cum_kj": 23082,
+     "cum_climb_m": 2689,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.22,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -133,
+     "date": "2026-01-16",
+     "km": 21.5,
+     "minutes": 40,
+     "kj": 263,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1005.6,
+     "cum_minutes": 2432,
+     "cum_kj": 23345,
+     "cum_climb_m": 2689,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.22,
+     "fitness": 48
+    },
+    {
+     "days_to_event": -132,
+     "date": "2026-01-17",
+     "km": 15.3,
+     "minutes": 34,
+     "kj": 267,
+     "climb_m": 42,
+     "sessions": 1,
+     "cum_km": 1020.8,
+     "cum_minutes": 2466,
+     "cum_kj": 23611,
+     "cum_climb_m": 2731,
+     "longest_ride_km_so_far": 47.7,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.22,
+     "fitness": 48
+    },
+    {
+     "days_to_event": -131,
+     "date": "2026-01-18",
+     "km": 60.9,
+     "minutes": 166,
+     "kj": 1584,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1081.7,
+     "cum_minutes": 2632,
+     "cum_kj": 25195,
+     "cum_climb_m": 2731,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": 1.29,
+     "ef_rolling_28d": 1.23,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -130,
+     "date": "2026-01-19",
+     "km": 34.2,
+     "minutes": 83,
+     "kj": 767,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1115.9,
+     "cum_minutes": 2715,
+     "cum_kj": 25962,
+     "cum_climb_m": 2731,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.26,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -129,
+     "date": "2026-01-20",
+     "km": 22.4,
+     "minutes": 50,
+     "kj": 530,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1138.3,
+     "cum_minutes": 2765,
+     "cum_kj": 26492,
+     "cum_climb_m": 2731,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -128,
+     "date": "2026-01-21",
+     "km": 38.3,
+     "minutes": 91,
+     "kj": 816,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1176.6,
+     "cum_minutes": 2856,
+     "cum_kj": 27308,
+     "cum_climb_m": 2731,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": 1.21,
+     "ef_rolling_28d": 1.24,
+     "fitness": 50
+    },
+    {
+     "days_to_event": -127,
+     "date": "2026-01-22",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 1176.6,
+     "cum_minutes": 2856,
+     "cum_kj": 27308,
+     "cum_climb_m": 2731,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 48
+    },
+    {
+     "days_to_event": -126,
+     "date": "2026-01-23",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 1176.6,
+     "cum_minutes": 2856,
+     "cum_kj": 27308,
+     "cum_climb_m": 2731,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1314,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 47
+    },
+    {
+     "days_to_event": -125,
+     "date": "2026-01-24",
+     "km": 34.2,
+     "minutes": 183,
+     "kj": 1988,
+     "climb_m": 1628,
+     "sessions": 3,
+     "cum_km": 1210.7,
+     "cum_minutes": 3039,
+     "cum_kj": 29296,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 50
+    },
+    {
+     "days_to_event": -124,
+     "date": "2026-01-25",
+     "km": 23.9,
+     "minutes": 56,
+     "kj": 572,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1234.7,
+     "cum_minutes": 3095,
+     "cum_kj": 29868,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 51
+    },
+    {
+     "days_to_event": -123,
+     "date": "2026-01-26",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 1234.7,
+     "cum_minutes": 3095,
+     "cum_kj": 29868,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -122,
+     "date": "2026-01-27",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 1234.7,
+     "cum_minutes": 3095,
+     "cum_kj": 29868,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 48
+    },
+    {
+     "days_to_event": -121,
+     "date": "2026-01-28",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 1234.7,
+     "cum_minutes": 3095,
+     "cum_kj": 29868,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 47
+    },
+    {
+     "days_to_event": -120,
+     "date": "2026-01-29",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 1234.7,
+     "cum_minutes": 3095,
+     "cum_kj": 29868,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 46
+    },
+    {
+     "days_to_event": -119,
+     "date": "2026-01-30",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 1234.7,
+     "cum_minutes": 3095,
+     "cum_kj": 29868,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.25,
+     "fitness": 45
+    },
+    {
+     "days_to_event": -118,
+     "date": "2026-01-31",
+     "km": 20.8,
+     "minutes": 38,
+     "kj": 238,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1255.5,
+     "cum_minutes": 3133,
+     "cum_kj": 30106,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 60.9,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.25,
+     "fitness": 44
+    },
+    {
+     "days_to_event": -117,
+     "date": "2026-02-01",
+     "km": 111.1,
+     "minutes": 206,
+     "kj": 2133,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1366.6,
+     "cum_minutes": 3339,
+     "cum_kj": 32240,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": 1.28,
+     "ef_rolling_28d": 1.25,
+     "fitness": 47
+    },
+    {
+     "days_to_event": -116,
+     "date": "2026-02-02",
+     "km": 22.7,
+     "minutes": 40,
+     "kj": 265,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1389.3,
+     "cum_minutes": 3379,
+     "cum_kj": 32505,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": 0.85,
+     "ef_rolling_28d": 1.18,
+     "fitness": 46
+    },
+    {
+     "days_to_event": -115,
+     "date": "2026-02-03",
+     "km": 21.7,
+     "minutes": 45,
+     "kj": 451,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1411.0,
+     "cum_minutes": 3424,
+     "cum_kj": 32956,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.18,
+     "fitness": 47
+    },
+    {
+     "days_to_event": -114,
+     "date": "2026-02-04",
+     "km": 31.2,
+     "minutes": 69,
+     "kj": 724,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1442.1,
+     "cum_minutes": 3493,
+     "cum_kj": 33680,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.16,
+     "fitness": 47
+    },
+    {
+     "days_to_event": -113,
+     "date": "2026-02-05",
+     "km": 36.9,
+     "minutes": 75,
+     "kj": 720,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1479.0,
+     "cum_minutes": 3568,
+     "cum_kj": 34400,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": 1.24,
+     "ef_rolling_28d": 1.14,
+     "fitness": 47
+    },
+    {
+     "days_to_event": -112,
+     "date": "2026-02-06",
+     "km": 23.2,
+     "minutes": 40,
+     "kj": 264,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1502.3,
+     "cum_minutes": 3608,
+     "cum_kj": 34663,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": 0.84,
+     "ef_rolling_28d": 1.12,
+     "fitness": 46
+    },
+    {
+     "days_to_event": -111,
+     "date": "2026-02-07",
+     "km": 21.2,
+     "minutes": 40,
+     "kj": 265,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1523.4,
+     "cum_minutes": 3648,
+     "cum_kj": 34928,
+     "cum_climb_m": 4359,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.12,
+     "fitness": 46
+    },
+    {
+     "days_to_event": -110,
+     "date": "2026-02-08",
+     "km": 31.2,
+     "minutes": 176,
+     "kj": 1953,
+     "climb_m": 1604,
+     "sessions": 1,
+     "cum_km": 1554.6,
+     "cum_minutes": 3824,
+     "cum_kj": 36881,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.12,
+     "fitness": 48
+    },
+    {
+     "days_to_event": -109,
+     "date": "2026-02-09",
+     "km": 33.3,
+     "minutes": 72,
+     "kj": 742,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1587.8,
+     "cum_minutes": 3896,
+     "cum_kj": 37623,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.12,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -108,
+     "date": "2026-02-10",
+     "km": 41.0,
+     "minutes": 84,
+     "kj": 759,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1628.8,
+     "cum_minutes": 3979,
+     "cum_kj": 38381,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.12,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -107,
+     "date": "2026-02-11",
+     "km": 30.9,
+     "minutes": 73,
+     "kj": 746,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1659.7,
+     "cum_minutes": 4052,
+     "cum_kj": 39127,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.12,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -106,
+     "date": "2026-02-12",
+     "km": 14.9,
+     "minutes": 45,
+     "kj": 491,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1674.6,
+     "cum_minutes": 4097,
+     "cum_kj": 39618,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.12,
+     "fitness": 49
+    },
+    {
+     "days_to_event": -105,
+     "date": "2026-02-13",
+     "km": 30.9,
+     "minutes": 84,
+     "kj": 782,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1705.5,
+     "cum_minutes": 4182,
+     "cum_kj": 40400,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": 1.2,
+     "ef_rolling_28d": 1.13,
+     "fitness": 50
+    },
+    {
+     "days_to_event": -104,
+     "date": "2026-02-14",
+     "km": 37.0,
+     "minutes": 86,
+     "kj": 942,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1742.5,
+     "cum_minutes": 4268,
+     "cum_kj": 41342,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.13,
+     "fitness": 51
+    },
+    {
+     "days_to_event": -103,
+     "date": "2026-02-15",
+     "km": 35.8,
+     "minutes": 85,
+     "kj": 988,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1778.2,
+     "cum_minutes": 4352,
+     "cum_kj": 42330,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.1,
+     "fitness": 53
+    },
+    {
+     "days_to_event": -102,
+     "date": "2026-02-16",
+     "km": 44.7,
+     "minutes": 88,
+     "kj": 804,
+     "climb_m": 0,
+     "sessions": 2,
+     "cum_km": 1822.9,
+     "cum_minutes": 4440,
+     "cum_kj": 43133,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": 1.21,
+     "ef_rolling_28d": 1.13,
+     "fitness": 53
+    },
+    {
+     "days_to_event": -101,
+     "date": "2026-02-17",
+     "km": 40.5,
+     "minutes": 90,
+     "kj": 814,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1863.4,
+     "cum_minutes": 4530,
+     "cum_kj": 43947,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": 1.24,
+     "ef_rolling_28d": 1.14,
+     "fitness": 53
+    },
+    {
+     "days_to_event": -100,
+     "date": "2026-02-18",
+     "km": 20.1,
+     "minutes": 44,
+     "kj": 506,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1883.5,
+     "cum_minutes": 4574,
+     "cum_kj": 44454,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.14,
+     "fitness": 53
+    },
+    {
+     "days_to_event": -99,
+     "date": "2026-02-19",
+     "km": 33.6,
+     "minutes": 90,
+     "kj": 812,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1917.1,
+     "cum_minutes": 4664,
+     "cum_kj": 45265,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": 1.22,
+     "ef_rolling_28d": 1.15,
+     "fitness": 53
+    },
+    {
+     "days_to_event": -98,
+     "date": "2026-02-20",
+     "km": 36.8,
+     "minutes": 90,
+     "kj": 812,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 1953.9,
+     "cum_minutes": 4754,
+     "cum_kj": 46077,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": 1.21,
+     "ef_rolling_28d": 1.15,
+     "fitness": 53
+    },
+    {
+     "days_to_event": -97,
+     "date": "2026-02-21",
+     "km": 40.3,
+     "minutes": 105,
+     "kj": 1170,
+     "climb_m": 0,
+     "sessions": 2,
+     "cum_km": 1994.2,
+     "cum_minutes": 4859,
+     "cum_kj": 47247,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.15,
+     "fitness": 55
+    },
+    {
+     "days_to_event": -96,
+     "date": "2026-02-22",
+     "km": 45.6,
+     "minutes": 112,
+     "kj": 1131,
+     "climb_m": 0,
+     "sessions": 2,
+     "cum_km": 2039.8,
+     "cum_minutes": 4971,
+     "cum_kj": 48378,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.15,
+     "fitness": 57
+    },
+    {
+     "days_to_event": -95,
+     "date": "2026-02-23",
+     "km": 30.0,
+     "minutes": 75,
+     "kj": 734,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2069.8,
+     "cum_minutes": 5046,
+     "cum_kj": 49112,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": 1.25,
+     "ef_rolling_28d": 1.16,
+     "fitness": 57
+    },
+    {
+     "days_to_event": -94,
+     "date": "2026-02-24",
+     "km": 0.0,
+     "minutes": 67,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2069.8,
+     "cum_minutes": 5112,
+     "cum_kj": 49112,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.16,
+     "fitness": 57
+    },
+    {
+     "days_to_event": -93,
+     "date": "2026-02-25",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 2069.8,
+     "cum_minutes": 5112,
+     "cum_kj": 49112,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.16,
+     "fitness": 55
+    },
+    {
+     "days_to_event": -92,
+     "date": "2026-02-26",
+     "km": 37.4,
+     "minutes": 76,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2107.2,
+     "cum_minutes": 5189,
+     "cum_kj": 49112,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.16,
+     "fitness": 56
+    },
+    {
+     "days_to_event": -91,
+     "date": "2026-02-27",
+     "km": 0.0,
+     "minutes": 40,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2107.2,
+     "cum_minutes": 5229,
+     "cum_kj": 49112,
+     "cum_climb_m": 5963,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1628,
+     "ef": null,
+     "ef_rolling_28d": 1.16,
+     "fitness": 55
+    },
+    {
+     "days_to_event": -90,
+     "date": "2026-02-28",
+     "km": 55.6,
+     "minutes": 244,
+     "kj": 2415,
+     "climb_m": 1630,
+     "sessions": 3,
+     "cum_km": 2162.9,
+     "cum_minutes": 5472,
+     "cum_kj": 51527,
+     "cum_climb_m": 7593,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 1.3,
+     "ef_rolling_28d": 1.17,
+     "fitness": 58
+    },
+    {
+     "days_to_event": -89,
+     "date": "2026-03-01",
+     "km": 18.4,
+     "minutes": 43,
+     "kj": 549,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2181.2,
+     "cum_minutes": 5515,
+     "cum_kj": 52076,
+     "cum_climb_m": 7593,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.16,
+     "fitness": 58
+    },
+    {
+     "days_to_event": -88,
+     "date": "2026-03-02",
+     "km": 26.9,
+     "minutes": 60,
+     "kj": 639,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2208.1,
+     "cum_minutes": 5575,
+     "cum_kj": 52715,
+     "cum_climb_m": 7593,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.19,
+     "fitness": 58
+    },
+    {
+     "days_to_event": -87,
+     "date": "2026-03-03",
+     "km": 29.3,
+     "minutes": 75,
+     "kj": 602,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2237.4,
+     "cum_minutes": 5650,
+     "cum_kj": 53317,
+     "cum_climb_m": 7593,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.19,
+     "fitness": 59
+    },
+    {
+     "days_to_event": -86,
+     "date": "2026-03-04",
+     "km": 29.0,
+     "minutes": 69,
+     "kj": 737,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2266.4,
+     "cum_minutes": 5719,
+     "cum_kj": 54054,
+     "cum_climb_m": 7593,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.19,
+     "fitness": 59
+    },
+    {
+     "days_to_event": -85,
+     "date": "2026-03-05",
+     "km": 33.9,
+     "minutes": 70,
+     "kj": 575,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2300.3,
+     "cum_minutes": 5789,
+     "cum_kj": 54629,
+     "cum_climb_m": 7593,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.19,
+     "fitness": 60
+    },
+    {
+     "days_to_event": -84,
+     "date": "2026-03-06",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 2300.3,
+     "cum_minutes": 5789,
+     "cum_kj": 54629,
+     "cum_climb_m": 7593,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 58
+    },
+    {
+     "days_to_event": -83,
+     "date": "2026-03-07",
+     "km": 15.1,
+     "minutes": 96,
+     "kj": 1239,
+     "climb_m": 1042,
+     "sessions": 1,
+     "cum_km": 2315.4,
+     "cum_minutes": 5886,
+     "cum_kj": 55867,
+     "cum_climb_m": 8635,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 60
+    },
+    {
+     "days_to_event": -82,
+     "date": "2026-03-08",
+     "km": 89.5,
+     "minutes": 215,
+     "kj": 2304,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2404.9,
+     "cum_minutes": 6101,
+     "cum_kj": 58171,
+     "cum_climb_m": 8635,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 1.35,
+     "ef_rolling_28d": 1.24,
+     "fitness": 63
+    },
+    {
+     "days_to_event": -81,
+     "date": "2026-03-09",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 2404.9,
+     "cum_minutes": 6101,
+     "cum_kj": 58171,
+     "cum_climb_m": 8635,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 61
+    },
+    {
+     "days_to_event": -80,
+     "date": "2026-03-10",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 2404.9,
+     "cum_minutes": 6101,
+     "cum_kj": 58171,
+     "cum_climb_m": 8635,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 60
+    },
+    {
+     "days_to_event": -79,
+     "date": "2026-03-11",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 2404.9,
+     "cum_minutes": 6101,
+     "cum_kj": 58171,
+     "cum_climb_m": 8635,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 58
+    },
+    {
+     "days_to_event": -78,
+     "date": "2026-03-12",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 2404.9,
+     "cum_minutes": 6101,
+     "cum_kj": 58171,
+     "cum_climb_m": 8635,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 57
+    },
+    {
+     "days_to_event": -77,
+     "date": "2026-03-13",
+     "km": 37.7,
+     "minutes": 75,
+     "kj": 736,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2442.6,
+     "cum_minutes": 6176,
+     "cum_kj": 58907,
+     "cum_climb_m": 8635,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 1.24,
+     "ef_rolling_28d": 1.25,
+     "fitness": 57
+    },
+    {
+     "days_to_event": -76,
+     "date": "2026-03-14",
+     "km": 31.2,
+     "minutes": 171,
+     "kj": 1883,
+     "climb_m": 1604,
+     "sessions": 1,
+     "cum_km": 2473.7,
+     "cum_minutes": 6347,
+     "cum_kj": 60791,
+     "cum_climb_m": 10239,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.25,
+     "fitness": 60
+    },
+    {
+     "days_to_event": -75,
+     "date": "2026-03-15",
+     "km": 52.1,
+     "minutes": 126,
+     "kj": 1254,
+     "climb_m": 125,
+     "sessions": 2,
+     "cum_km": 2525.8,
+     "cum_minutes": 6473,
+     "cum_kj": 62044,
+     "cum_climb_m": 10364,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.25,
+     "fitness": 62
+    },
+    {
+     "days_to_event": -74,
+     "date": "2026-03-16",
+     "km": 26.2,
+     "minutes": 68,
+     "kj": 794,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2552.0,
+     "cum_minutes": 6541,
+     "cum_kj": 62838,
+     "cum_climb_m": 10364,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.26,
+     "fitness": 62
+    },
+    {
+     "days_to_event": -73,
+     "date": "2026-03-17",
+     "km": 38.7,
+     "minutes": 90,
+     "kj": 824,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2590.7,
+     "cum_minutes": 6631,
+     "cum_kj": 63662,
+     "cum_climb_m": 10364,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 1.22,
+     "ef_rolling_28d": 1.25,
+     "fitness": 62
+    },
+    {
+     "days_to_event": -72,
+     "date": "2026-03-18",
+     "km": 34.7,
+     "minutes": 84,
+     "kj": 793,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2625.4,
+     "cum_minutes": 6715,
+     "cum_kj": 64456,
+     "cum_climb_m": 10364,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 1.28,
+     "ef_rolling_28d": 1.26,
+     "fitness": 62
+    },
+    {
+     "days_to_event": -71,
+     "date": "2026-03-19",
+     "km": 18.1,
+     "minutes": 45,
+     "kj": 526,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2643.5,
+     "cum_minutes": 6760,
+     "cum_kj": 64981,
+     "cum_climb_m": 10364,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.26,
+     "fitness": 62
+    },
+    {
+     "days_to_event": -70,
+     "date": "2026-03-20",
+     "km": 29.8,
+     "minutes": 68,
+     "kj": 796,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2673.3,
+     "cum_minutes": 6828,
+     "cum_kj": 65777,
+     "cum_climb_m": 10364,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.27,
+     "fitness": 62
+    },
+    {
+     "days_to_event": -69,
+     "date": "2026-03-21",
+     "km": 34.6,
+     "minutes": 85,
+     "kj": 985,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2707.9,
+     "cum_minutes": 6913,
+     "cum_kj": 66762,
+     "cum_climb_m": 10364,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.27,
+     "fitness": 64
+    },
+    {
+     "days_to_event": -68,
+     "date": "2026-03-22",
+     "km": 60.3,
+     "minutes": 167,
+     "kj": 1545,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2768.2,
+     "cum_minutes": 7080,
+     "cum_kj": 68307,
+     "cum_climb_m": 10364,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.27,
+     "fitness": 66
+    },
+    {
+     "days_to_event": -67,
+     "date": "2026-03-23",
+     "km": 10.3,
+     "minutes": 40,
+     "kj": 283,
+     "climb_m": 208,
+     "sessions": 1,
+     "cum_km": 2778.5,
+     "cum_minutes": 7120,
+     "cum_kj": 68590,
+     "cum_climb_m": 10572,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.28,
+     "fitness": 65
+    },
+    {
+     "days_to_event": -66,
+     "date": "2026-03-24",
+     "km": 28.5,
+     "minutes": 68,
+     "kj": 798,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2807.0,
+     "cum_minutes": 7188,
+     "cum_kj": 69388,
+     "cum_climb_m": 10572,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.28,
+     "fitness": 66
+    },
+    {
+     "days_to_event": -65,
+     "date": "2026-03-25",
+     "km": 40.7,
+     "minutes": 90,
+     "kj": 829,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2847.7,
+     "cum_minutes": 7277,
+     "cum_kj": 70217,
+     "cum_climb_m": 10572,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 1.26,
+     "ef_rolling_28d": 1.27,
+     "fitness": 65
+    },
+    {
+     "days_to_event": -64,
+     "date": "2026-03-26",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 2847.7,
+     "cum_minutes": 7277,
+     "cum_kj": 70217,
+     "cum_climb_m": 10572,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.27,
+     "fitness": 64
+    },
+    {
+     "days_to_event": -63,
+     "date": "2026-03-27",
+     "km": 35.3,
+     "minutes": 93,
+     "kj": 855,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 2882.9,
+     "cum_minutes": 7370,
+     "cum_kj": 71072,
+     "cum_climb_m": 10572,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 1.38,
+     "ef_rolling_28d": 1.29,
+     "fitness": 67
+    },
+    {
+     "days_to_event": -62,
+     "date": "2026-03-28",
+     "km": 17.2,
+     "minutes": 108,
+     "kj": 1243,
+     "climb_m": 1004,
+     "sessions": 2,
+     "cum_km": 2900.2,
+     "cum_minutes": 7478,
+     "cum_kj": 72315,
+     "cum_climb_m": 11576,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.29,
+     "fitness": 70
+    },
+    {
+     "days_to_event": -61,
+     "date": "2026-03-29",
+     "km": 98.7,
+     "minutes": 244,
+     "kj": 2569,
+     "climb_m": 443,
+     "sessions": 1,
+     "cum_km": 2998.9,
+     "cum_minutes": 7723,
+     "cum_kj": 74885,
+     "cum_climb_m": 12019,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.29,
+     "fitness": 75
+    },
+    {
+     "days_to_event": -60,
+     "date": "2026-03-30",
+     "km": 22.0,
+     "minutes": 40,
+     "kj": 275,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3020.9,
+     "cum_minutes": 7763,
+     "cum_kj": 75159,
+     "cum_climb_m": 12019,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 0.99,
+     "ef_rolling_28d": 1.25,
+     "fitness": 74
+    },
+    {
+     "days_to_event": -59,
+     "date": "2026-03-31",
+     "km": 48.8,
+     "minutes": 84,
+     "kj": 805,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3069.6,
+     "cum_minutes": 7847,
+     "cum_kj": 75964,
+     "cum_climb_m": 12019,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 1.28,
+     "ef_rolling_28d": 1.25,
+     "fitness": 74
+    },
+    {
+     "days_to_event": -58,
+     "date": "2026-04-01",
+     "km": 35.2,
+     "minutes": 68,
+     "kj": 790,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3104.8,
+     "cum_minutes": 7915,
+     "cum_kj": 76754,
+     "cum_climb_m": 12019,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.25,
+     "fitness": 74
+    },
+    {
+     "days_to_event": -57,
+     "date": "2026-04-02",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 3104.8,
+     "cum_minutes": 7915,
+     "cum_kj": 76754,
+     "cum_climb_m": 12019,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.25,
+     "fitness": 72
+    },
+    {
+     "days_to_event": -56,
+     "date": "2026-04-03",
+     "km": 47.0,
+     "minutes": 120,
+     "kj": 1278,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3151.9,
+     "cum_minutes": 8035,
+     "cum_kj": 78032,
+     "cum_climb_m": 12019,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.25,
+     "fitness": 74
+    },
+    {
+     "days_to_event": -55,
+     "date": "2026-04-04",
+     "km": 20.7,
+     "minutes": 126,
+     "kj": 1677,
+     "climb_m": 1414,
+     "sessions": 2,
+     "cum_km": 3172.6,
+     "cum_minutes": 8161,
+     "cum_kj": 79709,
+     "cum_climb_m": 13433,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.25,
+     "fitness": 76
+    },
+    {
+     "days_to_event": -54,
+     "date": "2026-04-05",
+     "km": 56.4,
+     "minutes": 129,
+     "kj": 1422,
+     "climb_m": 220,
+     "sessions": 1,
+     "cum_km": 3229.0,
+     "cum_minutes": 8290,
+     "cum_kj": 81131,
+     "cum_climb_m": 13653,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 78
+    },
+    {
+     "days_to_event": -53,
+     "date": "2026-04-06",
+     "km": 45.3,
+     "minutes": 122,
+     "kj": 1047,
+     "climb_m": 200,
+     "sessions": 1,
+     "cum_km": 3274.2,
+     "cum_minutes": 8412,
+     "cum_kj": 82178,
+     "cum_climb_m": 13853,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 78
+    },
+    {
+     "days_to_event": -52,
+     "date": "2026-04-07",
+     "km": 16.0,
+     "minutes": 40,
+     "kj": 277,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3290.2,
+     "cum_minutes": 8452,
+     "cum_kj": 82455,
+     "cum_climb_m": 13853,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 77
+    },
+    {
+     "days_to_event": -51,
+     "date": "2026-04-08",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 3290.2,
+     "cum_minutes": 8452,
+     "cum_kj": 82455,
+     "cum_climb_m": 13853,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 75
+    },
+    {
+     "days_to_event": -50,
+     "date": "2026-04-09",
+     "km": 23.8,
+     "minutes": 60,
+     "kj": 689,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3314.0,
+     "cum_minutes": 8512,
+     "cum_kj": 83143,
+     "cum_climb_m": 13853,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 75
+    },
+    {
+     "days_to_event": -49,
+     "date": "2026-04-10",
+     "km": 24.1,
+     "minutes": 57,
+     "kj": 701,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3338.1,
+     "cum_minutes": 8569,
+     "cum_kj": 83844,
+     "cum_climb_m": 13853,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 75
+    },
+    {
+     "days_to_event": -48,
+     "date": "2026-04-11",
+     "km": 48.1,
+     "minutes": 120,
+     "kj": 1412,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3386.2,
+     "cum_minutes": 8689,
+     "cum_kj": 85256,
+     "cum_climb_m": 13853,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 77
+    },
+    {
+     "days_to_event": -47,
+     "date": "2026-04-12",
+     "km": 27.4,
+     "minutes": 60,
+     "kj": 781,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3413.6,
+     "cum_minutes": 8749,
+     "cum_kj": 86037,
+     "cum_climb_m": 13853,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 78
+    },
+    {
+     "days_to_event": -46,
+     "date": "2026-04-13",
+     "km": 18.3,
+     "minutes": 48,
+     "kj": 376,
+     "climb_m": 165,
+     "sessions": 3,
+     "cum_km": 3431.8,
+     "cum_minutes": 8797,
+     "cum_kj": 86414,
+     "cum_climb_m": 14018,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.24,
+     "fitness": 76
+    },
+    {
+     "days_to_event": -45,
+     "date": "2026-04-14",
+     "km": 55.3,
+     "minutes": 90,
+     "kj": 836,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3487.2,
+     "cum_minutes": 8887,
+     "cum_kj": 87250,
+     "cum_climb_m": 14018,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 1.26,
+     "ef_rolling_28d": 1.24,
+     "fitness": 76
+    },
+    {
+     "days_to_event": -44,
+     "date": "2026-04-15",
+     "km": 37.9,
+     "minutes": 93,
+     "kj": 718,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3525.1,
+     "cum_minutes": 8981,
+     "cum_kj": 87967,
+     "cum_climb_m": 14018,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 77
+    },
+    {
+     "days_to_event": -43,
+     "date": "2026-04-16",
+     "km": 28.2,
+     "minutes": 68,
+     "kj": 807,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3553.3,
+     "cum_minutes": 9049,
+     "cum_kj": 88774,
+     "cum_climb_m": 14018,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 77
+    },
+    {
+     "days_to_event": -42,
+     "date": "2026-04-17",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 3553.3,
+     "cum_minutes": 9049,
+     "cum_kj": 88774,
+     "cum_climb_m": 14018,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 75
+    },
+    {
+     "days_to_event": -41,
+     "date": "2026-04-18",
+     "km": 33.7,
+     "minutes": 67,
+     "kj": 685,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3586.9,
+     "cum_minutes": 9116,
+     "cum_kj": 89460,
+     "cum_climb_m": 14018,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 75
+    },
+    {
+     "days_to_event": -40,
+     "date": "2026-04-19",
+     "km": 25.9,
+     "minutes": 60,
+     "kj": 763,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3612.9,
+     "cum_minutes": 9176,
+     "cum_kj": 90222,
+     "cum_climb_m": 14018,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 75
+    },
+    {
+     "days_to_event": -39,
+     "date": "2026-04-20",
+     "km": 35.7,
+     "minutes": 68,
+     "kj": 844,
+     "climb_m": 450,
+     "sessions": 1,
+     "cum_km": 3648.6,
+     "cum_minutes": 9244,
+     "cum_kj": 91067,
+     "cum_climb_m": 14468,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 75
+    },
+    {
+     "days_to_event": -38,
+     "date": "2026-04-21",
+     "km": 24.3,
+     "minutes": 45,
+     "kj": 531,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3672.9,
+     "cum_minutes": 9289,
+     "cum_kj": 91597,
+     "cum_climb_m": 14468,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 75
+    },
+    {
+     "days_to_event": -37,
+     "date": "2026-04-22",
+     "km": 0.0,
+     "minutes": 45,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3672.9,
+     "cum_minutes": 9334,
+     "cum_kj": 91597,
+     "cum_climb_m": 14468,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 74
+    },
+    {
+     "days_to_event": -36,
+     "date": "2026-04-23",
+     "km": 37.1,
+     "minutes": 69,
+     "kj": 770,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3709.9,
+     "cum_minutes": 9403,
+     "cum_kj": 92368,
+     "cum_climb_m": 14468,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.23,
+     "fitness": 74
+    },
+    {
+     "days_to_event": -35,
+     "date": "2026-04-24",
+     "km": 0.0,
+     "minutes": 59,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3709.9,
+     "cum_minutes": 9462,
+     "cum_kj": 92368,
+     "cum_climb_m": 14468,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.17,
+     "fitness": 73
+    },
+    {
+     "days_to_event": -34,
+     "date": "2026-04-25",
+     "km": 109.8,
+     "minutes": 257,
+     "kj": 2577,
+     "climb_m": 520,
+     "sessions": 1,
+     "cum_km": 3819.7,
+     "cum_minutes": 9719,
+     "cum_kj": 94944,
+     "cum_climb_m": 14988,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.17,
+     "fitness": 78
+    },
+    {
+     "days_to_event": -33,
+     "date": "2026-04-26",
+     "km": 72.6,
+     "minutes": 169,
+     "kj": 1703,
+     "climb_m": 170,
+     "sessions": 1,
+     "cum_km": 3892.3,
+     "cum_minutes": 9888,
+     "cum_kj": 96647,
+     "cum_climb_m": 15158,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": 1.17,
+     "fitness": 80
+    },
+    {
+     "days_to_event": -32,
+     "date": "2026-04-27",
+     "km": 13.9,
+     "minutes": 43,
+     "kj": 249,
+     "climb_m": 16,
+     "sessions": 1,
+     "cum_km": 3906.1,
+     "cum_minutes": 9931,
+     "cum_kj": 96895,
+     "cum_climb_m": 15174,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 79
+    },
+    {
+     "days_to_event": -31,
+     "date": "2026-04-28",
+     "km": 36.4,
+     "minutes": 74,
+     "kj": 652,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3942.5,
+     "cum_minutes": 10005,
+     "cum_kj": 97548,
+     "cum_climb_m": 15174,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 79
+    },
+    {
+     "days_to_event": -30,
+     "date": "2026-04-29",
+     "km": 32.2,
+     "minutes": 60,
+     "kj": 632,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 3974.7,
+     "cum_minutes": 10065,
+     "cum_kj": 98180,
+     "cum_climb_m": 15174,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 78
+    },
+    {
+     "days_to_event": -29,
+     "date": "2026-04-30",
+     "km": 25.6,
+     "minutes": 40,
+     "kj": 278,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4000.3,
+     "cum_minutes": 10105,
+     "cum_kj": 98458,
+     "cum_climb_m": 15174,
+     "longest_ride_km_so_far": 111.1,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 0.91,
+     "ef_rolling_28d": null,
+     "fitness": 77
+    },
+    {
+     "days_to_event": -28,
+     "date": "2026-05-01",
+     "km": 126.4,
+     "minutes": 295,
+     "kj": 2789,
+     "climb_m": 554,
+     "sessions": 1,
+     "cum_km": 4126.6,
+     "cum_minutes": 10400,
+     "cum_kj": 101246,
+     "cum_climb_m": 15728,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 81
+    },
+    {
+     "days_to_event": -27,
+     "date": "2026-05-02",
+     "km": 13.8,
+     "minutes": 45,
+     "kj": 290,
+     "climb_m": 48,
+     "sessions": 1,
+     "cum_km": 4140.5,
+     "cum_minutes": 10445,
+     "cum_kj": 101537,
+     "cum_climb_m": 15776,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 80
+    },
+    {
+     "days_to_event": -26,
+     "date": "2026-05-03",
+     "km": 27.9,
+     "minutes": 83,
+     "kj": 758,
+     "climb_m": 244,
+     "sessions": 2,
+     "cum_km": 4168.4,
+     "cum_minutes": 10528,
+     "cum_kj": 102294,
+     "cum_climb_m": 16020,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 79
+    },
+    {
+     "days_to_event": -25,
+     "date": "2026-05-04",
+     "km": 47.1,
+     "minutes": 94,
+     "kj": 1064,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4215.5,
+     "cum_minutes": 10622,
+     "cum_kj": 103358,
+     "cum_climb_m": 16020,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 80
+    },
+    {
+     "days_to_event": -24,
+     "date": "2026-05-05",
+     "km": 31.6,
+     "minutes": 60,
+     "kj": 659,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4247.1,
+     "cum_minutes": 10682,
+     "cum_kj": 104017,
+     "cum_climb_m": 16020,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 80
+    },
+    {
+     "days_to_event": -23,
+     "date": "2026-05-06",
+     "km": 32.0,
+     "minutes": 66,
+     "kj": 700,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4279.1,
+     "cum_minutes": 10748,
+     "cum_kj": 104717,
+     "cum_climb_m": 16020,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 80
+    },
+    {
+     "days_to_event": -22,
+     "date": "2026-05-07",
+     "km": 45.4,
+     "minutes": 94,
+     "kj": 1018,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4324.5,
+     "cum_minutes": 10842,
+     "cum_kj": 105735,
+     "cum_climb_m": 16020,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 80
+    },
+    {
+     "days_to_event": -21,
+     "date": "2026-05-08",
+     "km": 29.2,
+     "minutes": 60,
+     "kj": 655,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4353.7,
+     "cum_minutes": 10902,
+     "cum_kj": 106390,
+     "cum_climb_m": 16020,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 80
+    },
+    {
+     "days_to_event": -20,
+     "date": "2026-05-09",
+     "km": 106.9,
+     "minutes": 232,
+     "kj": 2418,
+     "climb_m": 286,
+     "sessions": 1,
+     "cum_km": 4460.7,
+     "cum_minutes": 11134,
+     "cum_kj": 108808,
+     "cum_climb_m": 16306,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 84
+    },
+    {
+     "days_to_event": -19,
+     "date": "2026-05-10",
+     "km": 66.7,
+     "minutes": 155,
+     "kj": 1613,
+     "climb_m": 402,
+     "sessions": 1,
+     "cum_km": 4527.3,
+     "cum_minutes": 11289,
+     "cum_kj": 110421,
+     "cum_climb_m": 16708,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 86
+    },
+    {
+     "days_to_event": -18,
+     "date": "2026-05-11",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 4527.3,
+     "cum_minutes": 11289,
+     "cum_kj": 110421,
+     "cum_climb_m": 16708,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 84
+    },
+    {
+     "days_to_event": -17,
+     "date": "2026-05-12",
+     "km": 36.8,
+     "minutes": 83,
+     "kj": 929,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4564.1,
+     "cum_minutes": 11372,
+     "cum_kj": 111350,
+     "cum_climb_m": 16708,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 84
+    },
+    {
+     "days_to_event": -16,
+     "date": "2026-05-13",
+     "km": 44.9,
+     "minutes": 84,
+     "kj": 992,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4609.0,
+     "cum_minutes": 11456,
+     "cum_kj": 112342,
+     "cum_climb_m": 16708,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 85
+    },
+    {
+     "days_to_event": -15,
+     "date": "2026-05-14",
+     "km": 49.0,
+     "minutes": 105,
+     "kj": 1207,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4658.0,
+     "cum_minutes": 11561,
+     "cum_kj": 113549,
+     "cum_climb_m": 16708,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 86
+    },
+    {
+     "days_to_event": -14,
+     "date": "2026-05-15",
+     "km": 23.1,
+     "minutes": 45,
+     "kj": 423,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4681.2,
+     "cum_minutes": 11607,
+     "cum_kj": 113972,
+     "cum_climb_m": 16708,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": 1.22,
+     "ef_rolling_28d": null,
+     "fitness": 84
+    },
+    {
+     "days_to_event": -13,
+     "date": "2026-05-16",
+     "km": 57.2,
+     "minutes": 192,
+     "kj": 1961,
+     "climb_m": 1153,
+     "sessions": 2,
+     "cum_km": 4738.4,
+     "cum_minutes": 11798,
+     "cum_kj": 115933,
+     "cum_climb_m": 17861,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 86
+    },
+    {
+     "days_to_event": -12,
+     "date": "2026-05-17",
+     "km": 23.8,
+     "minutes": 40,
+     "kj": 280,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4762.2,
+     "cum_minutes": 11838,
+     "cum_kj": 116213,
+     "cum_climb_m": 17861,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 85
+    },
+    {
+     "days_to_event": -11,
+     "date": "2026-05-18",
+     "km": 30.9,
+     "minutes": 70,
+     "kj": 800,
+     "climb_m": 172,
+     "sessions": 1,
+     "cum_km": 4793.0,
+     "cum_minutes": 11908,
+     "cum_kj": 117013,
+     "cum_climb_m": 18033,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 85
+    },
+    {
+     "days_to_event": -10,
+     "date": "2026-05-19",
+     "km": 38.7,
+     "minutes": 106,
+     "kj": 879,
+     "climb_m": 288,
+     "sessions": 1,
+     "cum_km": 4831.8,
+     "cum_minutes": 12014,
+     "cum_kj": 117892,
+     "cum_climb_m": 18321,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 85
+    },
+    {
+     "days_to_event": -9,
+     "date": "2026-05-20",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 4831.8,
+     "cum_minutes": 12014,
+     "cum_kj": 117892,
+     "cum_climb_m": 18321,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 83
+    },
+    {
+     "days_to_event": -8,
+     "date": "2026-05-21",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 4831.8,
+     "cum_minutes": 12014,
+     "cum_kj": 117892,
+     "cum_climb_m": 18321,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 81
+    },
+    {
+     "days_to_event": -7,
+     "date": "2026-05-22",
+     "km": 36.4,
+     "minutes": 70,
+     "kj": 721,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 4868.2,
+     "cum_minutes": 12084,
+     "cum_kj": 118612,
+     "cum_climb_m": 18321,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 80
+    },
+    {
+     "days_to_event": -6,
+     "date": "2026-05-23",
+     "km": 77.2,
+     "minutes": 195,
+     "kj": 1612,
+     "climb_m": 404,
+     "sessions": 1,
+     "cum_km": 4945.3,
+     "cum_minutes": 12279,
+     "cum_kj": 120225,
+     "cum_climb_m": 18725,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 82
+    },
+    {
+     "days_to_event": -5,
+     "date": "2026-05-24",
+     "km": 31.0,
+     "minutes": 78,
+     "kj": 645,
+     "climb_m": 20,
+     "sessions": 1,
+     "cum_km": 4976.3,
+     "cum_minutes": 12358,
+     "cum_kj": 120870,
+     "cum_climb_m": 18745,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 81
+    },
+    {
+     "days_to_event": -4,
+     "date": "2026-05-25",
+     "km": 29.3,
+     "minutes": 85,
+     "kj": 573,
+     "climb_m": 66,
+     "sessions": 2,
+     "cum_km": 5005.6,
+     "cum_minutes": 12443,
+     "cum_kj": 121443,
+     "cum_climb_m": 18811,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 80
+    },
+    {
+     "days_to_event": -3,
+     "date": "2026-05-26",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 1,
+     "cum_km": 5005.6,
+     "cum_minutes": 12443,
+     "cum_kj": 121443,
+     "cum_climb_m": 18811,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 79
+    },
+    {
+     "days_to_event": -2,
+     "date": "2026-05-27",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 5005.6,
+     "cum_minutes": 12443,
+     "cum_kj": 121443,
+     "cum_climb_m": 18811,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 77
+    },
+    {
+     "days_to_event": -1,
+     "date": "2026-05-28",
+     "km": 42.8,
+     "minutes": 120,
+     "kj": 710,
+     "climb_m": 152,
+     "sessions": 1,
+     "cum_km": 5048.4,
+     "cum_minutes": 12563,
+     "cum_kj": 122153,
+     "cum_climb_m": 18963,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 76
+    },
+    {
+     "days_to_event": 0,
+     "date": "2026-05-29",
+     "km": 104.6,
+     "minutes": 274,
+     "kj": 2118,
+     "climb_m": 812,
+     "sessions": 1,
+     "cum_km": 5153.0,
+     "cum_minutes": 12837,
+     "cum_kj": 124271,
+     "cum_climb_m": 19775,
+     "longest_ride_km_so_far": 126.4,
+     "biggest_climb_day_m_so_far": 1630,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 80
+    },
+    {
+     "days_to_event": 1,
+     "date": "2026-05-30",
+     "km": 137.2,
+     "minutes": 430,
+     "kj": 3764,
+     "climb_m": 2213,
+     "sessions": 1,
+     "cum_km": 5290.2,
+     "cum_minutes": 13267,
+     "cum_kj": 128035,
+     "cum_climb_m": 21988,
+     "longest_ride_km_so_far": 137.2,
+     "biggest_climb_day_m_so_far": 2213,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 87
+    },
+    {
+     "days_to_event": 2,
+     "date": "2026-05-31",
+     "km": 100.9,
+     "minutes": 231,
+     "kj": 2235,
+     "climb_m": 756,
+     "sessions": 1,
+     "cum_km": 5391.0,
+     "cum_minutes": 13498,
+     "cum_kj": 130270,
+     "cum_climb_m": 22744,
+     "longest_ride_km_so_far": 137.2,
+     "biggest_climb_day_m_so_far": 2213,
+     "ef": null,
+     "ef_rolling_28d": null,
+     "fitness": 91
+    }
+   ]
+  }
+ ],
+ "credits": [
+  "Data from Garmin"
+ ]
+}
