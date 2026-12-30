@@ -5,6 +5,7 @@ https://intervals.icu/api/v1/docs (UI: https://intervals.icu/api-docs.html):
 
 * ``GET /api/v1/athlete/{id}/activities?oldest=&newest=``
 * ``GET /api/v1/athlete/{id}/wellness?oldest=&newest=``
+* ``GET /api/v1/activity/{id}/streams?types=`` (see ``fetch_cadence_stream``)
 
 The forum guide "API access to Intervals.icu"
 (https://forum.intervals.icu/t/api-access-to-intervals-icu/609) documents Basic
@@ -37,6 +38,7 @@ DEFAULT_RETRY_AFTER_SECONDS = 60.0
 
 Transport = Callable[[str, str, dict[str, str]], tuple[int, Mapping[str, str], bytes]]
 Sleep = Callable[[float], None]
+_MISSING = object()
 
 
 class IntervalsError(Exception):
@@ -116,6 +118,68 @@ def fetch_wellness(
     return sorted(records, key=lambda r: str(r.get("id") or ""))
 
 
+def fetch_cadence_stream(
+    activity_id: str,
+    *,
+    transport: Transport | None = None,
+    sleep: Sleep = time.sleep,
+) -> list[float | None]:
+    """Fetch the cadence samples (rpm) of one activity; entries may be None or 0.
+
+    Verified in the OpenAPI document: ``GET /api/v1/activity/{id}/streams{ext}``
+    (``getActivityStreams``; JSON unless ``ext`` is ``.csv``) takes a ``types``
+    array and returns a list of ``ActivityStream`` objects with ``type`` and
+    ``data``.
+
+    UNVERIFIED: the stream type name ``cadence``; that ``data`` is a flat array
+    (the document declares it an object); that 404 means there is no stream; and
+    the sample spacing. The document gives no sample interval, so callers should
+    assume one sample per second.
+
+    Returns an empty list on 404 or when there is no cadence stream.
+    """
+    key = _require_env("INTERVALS_API_KEY")
+    if not activity_id:
+        raise ValueError("activity_id must not be empty")
+    query = urllib.parse.urlencode({"types": "cadence"})
+    data = _get_json(
+        f"{BASE_URL}/activity/{urllib.parse.quote(activity_id, safe='')}/streams?{query}",
+        _headers(key),
+        "streams",
+        transport or urllib_transport,
+        sleep,
+        missing_ok=True,
+    )
+    if data is _MISSING:
+        return []
+    if not isinstance(data, list):
+        raise _shape_error("expected a list of streams", data)
+    for stream in data:
+        if not isinstance(stream, dict) or not isinstance(stream.get("type"), str):
+            raise _shape_error("expected a stream object with a type", stream)
+    for stream in data:
+        if stream["type"] != "cadence":
+            continue
+        samples = stream.get("data")
+        if samples is None and stream.get("allNull"):
+            return []
+        if not isinstance(samples, list) or not all(
+            sample is None or type(sample) in (int, float) for sample in samples
+        ):
+            raise _shape_error("expected cadence data to be a list of numbers", stream)
+        return samples
+    return []
+
+
+def _shape_error(problem: str, value: object) -> IntervalsError:
+    """Describe an unexpected streams response by its key names, never its values."""
+    if isinstance(value, dict):
+        seen = "keys seen: " + (", ".join(sorted(value)) or "none")
+    else:
+        seen = f"got {type(value).__name__}"
+    return IntervalsError(f"Unexpected streams response: {problem}; {seen}")
+
+
 def _require_env(name: str) -> str:
     value = os.environ.get(name, "").strip()
     if not value:
@@ -151,12 +215,7 @@ def _fetch_windows(
     if first > last:
         raise ValueError("oldest must not be after newest")
 
-    token = base64.b64encode(f"API_KEY:{key}".encode()).decode("ascii")
-    headers = {
-        "Authorization": f"Basic {token}",
-        "Accept": "application/json",
-        "User-Agent": USER_AGENT,
-    }
+    headers = _headers(key)
     base = f"{BASE_URL}/athlete/{urllib.parse.quote(athlete_id, safe='')}/{resource}"
 
     records: list[dict] = []
@@ -182,6 +241,15 @@ def _fetch_windows(
     return records
 
 
+def _headers(key: str) -> dict[str, str]:
+    token = base64.b64encode(f"API_KEY:{key}".encode()).decode("ascii")
+    return {
+        "Authorization": f"Basic {token}",
+        "Accept": "application/json",
+        "User-Agent": USER_AGENT,
+    }
+
+
 def _get_list(
     url: str,
     headers: dict[str, str],
@@ -190,6 +258,25 @@ def _get_list(
     sleep: Sleep,
 ) -> list[dict]:
     """GET a JSON array of objects, retrying rate limits and transient failures."""
+    data = _get_json(url, headers, resource, transport, sleep)
+    if not isinstance(data, list) or not all(isinstance(item, dict) for item in data):
+        raise IntervalsError(f"Invalid JSON in {resource} response: expected a list of objects")
+    return data
+
+
+def _get_json(
+    url: str,
+    headers: dict[str, str],
+    resource: str,
+    transport: Transport,
+    sleep: Sleep,
+    *,
+    missing_ok: bool = False,
+) -> object:
+    """GET a JSON document, retrying rate limits and transient failures.
+
+    With ``missing_ok``, HTTP 404 returns ``_MISSING`` instead of raising.
+    """
     rate_limited = 0
     failed = 0
     while True:
@@ -202,6 +289,8 @@ def _get_list(
 
         if status == 200:
             break
+        if status == 404 and missing_ok:
+            return _MISSING
         if status in (401, 403):
             raise AuthError(
                 f"Intervals.icu rejected the credentials (HTTP {status}); "
@@ -226,13 +315,11 @@ def _get_list(
             raise IntervalsError(f"Failed to fetch {resource} (HTTP {status})")
 
     try:
-        data = json.loads(body)
+        return json.loads(body)
     except ValueError:
-        data = None
+        pass
     # Raised outside the except block so the body is not kept as exception context.
-    if not isinstance(data, list) or not all(isinstance(item, dict) for item in data):
-        raise IntervalsError(f"Invalid JSON in {resource} response: expected a list of objects")
-    return data
+    raise IntervalsError(f"Invalid JSON in {resource} response")
 
 
 def _retry_after(headers: Mapping[str, str]) -> float:

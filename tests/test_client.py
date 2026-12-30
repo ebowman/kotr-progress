@@ -194,3 +194,83 @@ def test_invalid_response_body_is_not_dumped(body):
 def test_reversed_range_is_rejected():
     with pytest.raises(ValueError):
         fetch(FakeTransport(), oldest="2030-02-01", newest="2030-01-01")
+
+
+def cadence(transport, sleeps=None, activity_id="i111"):
+    sleep = sleeps.append if sleeps is not None else lambda _: None
+    return client.fetch_cadence_stream(activity_id, transport=transport, sleep=sleep)
+
+
+def test_cadence_stream_success(monkeypatch):
+    monkeypatch.delenv("INTERVALS_ATHLETE_ID")
+    samples = [None, 0, 85, 90.5]
+    transport = FakeTransport(ok([{"type": "cadence", "data": samples}]))
+    assert cadence(transport) == samples
+    method, url, headers = transport.calls[0]
+    assert method == "GET"
+    assert urllib.parse.urlsplit(url).path == "/api/v1/activity/i111/streams"
+    assert query(url) == {"types": "cadence"}
+    assert headers["Authorization"].startswith("Basic ")
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        status(404),
+        ok([]),
+        ok([{"type": "watts", "data": [1]}]),
+        ok([{"type": "cadence", "data": []}]),
+        ok([{"type": "cadence", "allNull": True}]),
+    ],
+)
+def test_cadence_stream_absent_is_empty(response):
+    transport = FakeTransport(response)
+    assert cadence(transport) == []
+    assert len(transport.calls) == 1
+
+
+def test_cadence_stream_429_is_retried():
+    sleeps = []
+    transport = FakeTransport(
+        status(429, {"Retry-After": "7"}), ok([{"type": "cadence", "data": [80]}])
+    )
+    assert cadence(transport, sleeps) == [80]
+    assert sleeps == [7.0]
+
+
+def test_cadence_stream_5xx_exhaustion():
+    transport = FakeTransport(status(503), status(503), status(503))
+    with pytest.raises(client.IntervalsError, match="503") as caught:
+        cadence(transport)
+    assert_no_secrets(caught.value)
+
+
+@pytest.mark.parametrize("code", [401, 403])
+def test_cadence_stream_auth_error(code):
+    with pytest.raises(client.AuthError) as caught:
+        cadence(FakeTransport(status(code)))
+    assert_no_secrets(caught.value)
+
+
+@pytest.mark.parametrize(
+    ("body", "named"),
+    [
+        ({"streams": "SECRET-BODY"}, "streams"),
+        ([{"kind": "SECRET-BODY"}], "kind"),
+        ([{"type": "cadence", "values": ["SECRET-BODY"]}], "type, values"),
+        ([{"type": "cadence", "data": ["SECRET-BODY"]}], "data, type"),
+        ([{"type": "cadence", "data": {"a": "SECRET-BODY"}}], "data, type"),
+        (["SECRET-BODY"], "got str"),
+    ],
+)
+def test_cadence_stream_unknown_shape_names_keys_only(body, named):
+    with pytest.raises(client.IntervalsError, match=named) as caught:
+        cadence(FakeTransport(ok(body)))
+    assert_no_secrets(caught.value)
+
+
+def test_cadence_stream_empty_activity_id():
+    transport = FakeTransport()
+    with pytest.raises(ValueError):
+        cadence(transport, activity_id="")
+    assert transport.calls == []
