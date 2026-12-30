@@ -22,6 +22,11 @@ committed:
 
 Nor are the API key, athlete id, email address or activity ids.
 
+Before writing, the build runs a denylist check for location and weight fields,
+timestamps, coordinate pairs, emails, secrets and the athlete id, and writes
+nothing if it finds one. New fields, dates and ride names are allowed. Check a
+file with `python -m kotr_progress.privacy data/progress.json`.
+
 ## Data source
 
 Data comes from the [Intervals.icu](https://intervals.icu) API (the rider's

@@ -13,7 +13,7 @@ from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
-from kotr_progress import client, config, season
+from kotr_progress import client, config, privacy, season
 from kotr_progress.cadence import CadenceCache, bin_cadence
 from kotr_progress.client import AuthError, ClientConfigError, IntervalsError
 
@@ -136,6 +136,10 @@ def main(argv: list[str] | None = None, **fetchers: Callable) -> int:
 
     try:
         document = build(args.today or date.today(), cache_dir=args.cache_dir, **fetchers)
+        problems = privacy.validate(document)
+        if problems:
+            print("Build failed: privacy check", *problems, sep="\n", file=sys.stderr)
+            return 1
         write_json(document, args.out)
     except (IntervalsError, BuildError) as error:
         # These messages are written here and in the client, without secrets.
