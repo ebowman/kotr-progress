@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Raw activity files and data (never published)
+*.fit
+*.gpx
+*.tcx
+raw/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
