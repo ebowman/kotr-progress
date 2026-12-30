@@ -1,0 +1,200 @@
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from kotr_progress import build, config
+from kotr_progress.client import AuthError, IntervalsError
+
+TODAY = date(2026, 12, 30)
+ARGS = ["--today", "2026-12-30"]
+README = Path(__file__).parent.parent / "README.md"
+
+
+def ride(ident, day, **extra):
+    fields = {
+        "id": ident,
+        "name": "Synthetic ride",
+        "type": "Ride",
+        "start_date_local": f"{day}T09:15:00",
+        "start_date": f"{day}T08:15:00Z",
+        "start_latlng": [1.5, 2.5],
+        "icu_weight": 77.7,
+        "icu_athlete_id": "i00000",
+        "moving_time": 3600,
+        "elapsed_time": 3700,
+        "distance": 30_123,
+        "total_elevation_gain": 201.6,
+        "icu_joules": 600_400,
+        "average_heartrate": 130.4,
+        "icu_average_watts": 170.2,
+        "icu_weighted_avg_watts": 180,
+        "icu_efficiency_factor": 1.38462,
+        "icu_variability_index": 1.02,
+        "icu_intensity": 68.5,
+    }
+    return {**fields, **extra}
+
+
+def fetchers(rides=None, streams=None, skipped=0):
+    """Fake fetchers; ``streams`` maps an id to samples or an exception."""
+    if rides is None:
+        rides = [ride("act1", "2025-12-10"), ride("act2", "2026-12-02")]
+    streams = streams or {}
+
+    def activities(oldest, newest):
+        inside = [
+            r for r in rides
+            if oldest.isoformat() <= r["start_date_local"][:10] <= newest.isoformat()
+        ]
+        return {"activities": inside, "skipped_strava": skipped}
+
+    def wellness(oldest, newest):
+        return [
+            {"id": oldest.isoformat(), "ctl": 40.7, "weight": 77.7,
+             "sportInfo": [{"type": "Ride", "eftp": 251.3}]}
+        ]
+
+    def cadence(activity_id):
+        result = streams.get(activity_id, [88] * 2000)
+        if isinstance(result, Exception):
+            raise result
+        return result
+
+    return {"fetch_activities": activities, "fetch_wellness": wellness, "fetch_cadence": cadence}
+
+
+def run(tmp_path, fakes, cache="cache"):
+    out = tmp_path / "data" / "progress.json"
+    code = build.main(
+        ["--out", str(out), "--cache-dir", str(tmp_path / cache), *ARGS], **fakes
+    )
+    return code, out
+
+
+def key_paths(value, path=""):
+    """Every key in the document as a dotted path, list members marked ``[]``."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield f"{path}{key}"
+            yield from key_paths(item, f"{path}{key}.")
+    elif isinstance(value, list):
+        for item in value:
+            yield from key_paths(item, f"{path.rstrip('.')}[].")
+
+
+def readme_paths():
+    section = README.read_text(encoding="utf-8").split("## JSON schema")[1].split("\n## ")[0]
+    return set(re.findall(r"^\| `([^`]+)` \|", section, re.MULTILINE))
+
+
+def test_document_matches_readme_schema(tmp_path, capsys):
+    code, out = run(tmp_path, fetchers(skipped=1))
+    assert code == 0
+    document = json.loads(out.read_text(encoding="utf-8"))
+    assert set(key_paths(document)) == readme_paths()
+    assert document["schema_version"] == 1
+    assert document["generated_date"] == "2026-12-30"
+    assert document["page"] == config.PAGE
+    assert document["credits"] == []
+    current, previous = document["seasons"]
+    assert [current["label"], previous["label"]] == ["KOTR27", "KOTR 2026"]
+    assert len(current["rows"]) == 30
+    assert len(previous["rows"]) == 174
+    assert current["skipped_strava"] == 1
+    assert current["rows"][1]["km"] == 30.1
+    assert current["rows"][1]["ef"] == 1.38
+    assert current["rows"][0]["fitness"] == 41
+    assert current["rows"][-1]["eftp"] == 251
+    assert current["cadence"]["median_rpm"] == 88
+    assert current["cadence"]["total_seconds"] == 2000
+    printed = capsys.readouterr().out
+    assert "KOTR27: rides kept 1, duplicates dropped 0" in printed
+    assert "Synthetic" not in printed
+    assert [p.name for p in out.parent.iterdir()] == ["progress.json"]
+
+
+def test_forbidden_content_is_absent(tmp_path):
+    _, out = run(tmp_path, fetchers())
+    text = out.read_text(encoding="utf-8")
+    assert not re.search(r"\d{2}:\d{2}", text)
+    assert not re.search(r"\dT\d", text)
+    for forbidden in ("lat", "lng", "weight\"", "icu_", "athlete", "email", "api_key",
+                      "act1", "act2", "i00000", "77.7", "\"id\""):
+        assert forbidden not in text.lower(), forbidden
+
+
+def test_duplicates_counted_and_garmin_credit():
+    rides = [
+        ride("a", "2026-12-02"),
+        ride("b", "2026-12-02"),
+        ride("c", "2025-12-10", device_name="Garmin Edge"),
+    ]
+    document = build.build(TODAY, **fetchers(rides))
+    assert document["seasons"][0]["duplicates_dropped"] == 1
+    assert document["credits"] == ["Data from Garmin"]
+
+
+def test_cadence_missing_failing_and_cache(tmp_path):
+    rides = [ride(f"act{n}", f"2026-12-{n:02d}") for n in range(1, 7)]
+    streams = {"act1": [], "act2": IntervalsError("boom")}
+    fakes = fetchers(rides, streams)
+    calls = []
+    inner = fakes["fetch_cadence"]
+    fakes["fetch_cadence"] = lambda ident: calls.append(ident) or inner(ident)
+
+    first = build.build(TODAY, cache_dir=tmp_path, **fakes)["seasons"][0]["cadence"]
+    assert first["rides_without_cadence"] == 1
+    assert first["rides_failed"] == 1
+    assert first["total_seconds"] == 8000
+    assert first["monthly"] == [{"month": "2026-12", "median_rpm": 88, "seconds": 8000}]
+    assert first["rolling"][0] == {"date": "2026-12-03", "median_rpm": 88}
+    assert (tmp_path / "act3.json").exists()
+
+    calls.clear()
+    assert build.build(TODAY, cache_dir=tmp_path, **fakes)["seasons"][0]["cadence"] == first
+    assert calls == ["act1", "act2"]  # missing and failed streams are retried
+
+
+@pytest.mark.parametrize("failing, code", [(1, 0), (2, 1)])
+def test_cadence_failure_share(tmp_path, capsys, failing, code):
+    rides = [ride(f"act{n}", f"2026-12-{n:02d}") for n in range(1, 6)]
+    streams = {f"act{n}": IntervalsError("boom") for n in range(1, failing + 1)}
+    assert run(tmp_path, fetchers(rides, streams))[0] == code
+    if code:
+        assert "2 of 5 rides in KOTR27" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "error, shown",
+    [
+        (AuthError("Intervals.icu rejected the credentials"), "rejected the credentials"),
+        (RuntimeError("SECRET-VALUE"), "unexpected RuntimeError"),
+    ],
+)
+def test_failure_leaves_old_file(tmp_path, capsys, error, shown):
+    out = tmp_path / "data" / "progress.json"
+    out.parent.mkdir()
+    out.write_text("old", encoding="utf-8")
+    code, _ = run(tmp_path, fetchers(streams={"act2": error}))
+    assert code == 1
+    assert out.read_text(encoding="utf-8") == "old"
+    message = capsys.readouterr().err
+    assert shown in message
+    assert "SECRET" not in message
+
+
+def test_failed_rename_keeps_old_file_and_removes_temporary(tmp_path, monkeypatch):
+    out = tmp_path / "progress.json"
+    out.write_text("old", encoding="utf-8")
+
+    def fail(*_):
+        raise OSError("disk")
+
+    monkeypatch.setattr(build.os, "replace", fail)
+    with pytest.raises(OSError):
+        build.write_json({"a": 1}, out)
+    assert out.read_text(encoding="utf-8") == "old"
+    assert [p.name for p in tmp_path.iterdir()] == ["progress.json"]

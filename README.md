@@ -11,14 +11,16 @@ each event. Cycling only.
 
 ## Privacy rules
 
-Only daily aggregates are published or committed. Never:
+The published JSON holds daily figures, plus ride names and dates, per-ride
+efficiency figures and cadence distributions. These are never published or
+committed:
 
 - GPS or routes
 - start times
 - raw activity files
 - weight
-- athlete id
-- email address
+
+Nor are the API key, athlete id, email address or activity ids.
 
 ## Data source
 
@@ -33,12 +35,90 @@ This describes the planned design.
 
 1. A GitHub Action runs once a day.
 2. It reads the Intervals.icu API using an API key held in a repository secret.
-3. It writes daily aggregates to `data/progress.json`.
+3. It writes `data/progress.json`.
 4. A static page under `site/` draws charts from that file.
 
 ## JSON schema
 
-To be filled in by a later task.
+`data/progress.json`, `schema_version` 1. Cycling only. Dates are local
+calendar dates (`YYYY-MM-DD`); there are no times. `km` and `ef` values are
+rounded to 1 and 2 decimals, other measurements to integers. Both seasons have
+rows from `days_to_event` -171 to 2; days after `generated_date` are omitted.
+
+A steady endurance ride lasts at least 40 minutes, has power, heart rate and an
+efficiency factor, a variability index of at most 1.05 and an intensity of at
+most 0.75.
+
+| Field | Type | Meaning / unit |
+| --- | --- | --- |
+| `schema_version` | integer | 1 |
+| `generated_date` | date | day the file was built |
+| `page` | object | page text |
+| `page.title` | string |  |
+| `page.subtitle` | string |  |
+| `page.fundraising_url` | string | URL |
+| `credits` | string[] | `Data from Garmin` if any kept ride came from Garmin, else empty |
+| `seasons` | object[] | current season first |
+| `seasons[].label` | string |  |
+| `seasons[].event_date` | date | first event day (`days_to_event` 0) |
+| `seasons[].first_date` | date | first day of the window (`days_to_event` -171) |
+| `seasons[].totals` | object | whole window up to today |
+| `seasons[].totals.km` | number | km |
+| `seasons[].totals.minutes` | integer | minutes moving |
+| `seasons[].totals.kj` | integer | kJ |
+| `seasons[].totals.climb_m` | integer | metres climbed |
+| `seasons[].totals.sessions` | integer | rides |
+| `seasons[].longest_ride` | object or null | null if no ride has a distance |
+| `seasons[].longest_ride.km` | number | km |
+| `seasons[].longest_ride.date` | date |  |
+| `seasons[].longest_ride.name` | string or null | ride name |
+| `seasons[].biggest_climb_day` | object or null | null if nothing climbed |
+| `seasons[].biggest_climb_day.climb_m` | integer | metres, all rides that day |
+| `seasons[].biggest_climb_day.date` | date |  |
+| `seasons[].duplicates_dropped` | integer | duplicate cycling activities removed |
+| `seasons[].skipped_strava` | integer | Strava-sourced activities ignored (any sport) |
+| `seasons[].rejected` | integer | rides left out for impossible values |
+| `seasons[].ef_qualifying_count` | integer | rides in `ef_rides` |
+| `seasons[].ef_rides` | object[] | steady endurance rides, oldest first |
+| `seasons[].ef_rides[].date` | date |  |
+| `seasons[].ef_rides[].ef` | number | normalised watts per heartbeat per minute |
+| `seasons[].ef_rides[].minutes` | integer | minutes moving |
+| `seasons[].ef_rides[].avg_power` | integer or null | watts |
+| `seasons[].ef_rides[].avg_hr` | integer | beats per minute |
+| `seasons[].ef_rides[].name` | string or null | ride name |
+| `seasons[].cadence` | object | pedalling time by cadence |
+| `seasons[].cadence.bins` | object[] | 5 rpm bins from 40 up to 130 |
+| `seasons[].cadence.bins[].rpm` | integer | lower edge of the bin, rpm |
+| `seasons[].cadence.bins[].seconds` | integer | seconds |
+| `seasons[].cadence.median_rpm` | integer or null | rpm, from the bins |
+| `seasons[].cadence.total_seconds` | integer | seconds in all bins |
+| `seasons[].cadence.rides_without_cadence` | integer | rides with no usable cadence |
+| `seasons[].cadence.rides_failed` | integer | rides whose cadence could not be fetched |
+| `seasons[].cadence.monthly` | object[] | months with at least 1800 s of data |
+| `seasons[].cadence.monthly[].month` | string | `YYYY-MM` |
+| `seasons[].cadence.monthly[].median_rpm` | integer | rpm |
+| `seasons[].cadence.monthly[].seconds` | integer | seconds |
+| `seasons[].cadence.rolling` | object[] | ride dates whose trailing 28 days hold at least 1800 s |
+| `seasons[].cadence.rolling[].date` | date |  |
+| `seasons[].cadence.rolling[].median_rpm` | integer | rpm |
+| `seasons[].rows` | object[] | one per day, oldest first |
+| `seasons[].rows[].days_to_event` | integer | days, -171 to 2 |
+| `seasons[].rows[].date` | date |  |
+| `seasons[].rows[].km` | number | km that day |
+| `seasons[].rows[].minutes` | integer | minutes moving that day |
+| `seasons[].rows[].kj` | integer | kJ that day |
+| `seasons[].rows[].climb_m` | integer | metres that day |
+| `seasons[].rows[].sessions` | integer | rides that day |
+| `seasons[].rows[].cum_km` | number | km so far |
+| `seasons[].rows[].cum_minutes` | integer | minutes so far |
+| `seasons[].rows[].cum_kj` | integer | kJ so far |
+| `seasons[].rows[].cum_climb_m` | integer | metres so far |
+| `seasons[].rows[].longest_ride_km_so_far` | number | km, single ride |
+| `seasons[].rows[].biggest_climb_day_m_so_far` | integer | metres, single day |
+| `seasons[].rows[].ef` | number or null | time-weighted mean of the day's steady rides |
+| `seasons[].rows[].ef_rolling_28d` | number or null | mean of steady rides in the last 28 days; null below 3 rides |
+| `seasons[].rows[].fitness` | integer or null | Intervals.icu fitness (CTL) |
+| `seasons[].rows[].eftp` | integer or null | watts, Intervals.icu eFTP, carried forward |
 
 ## Development
 
@@ -48,6 +128,16 @@ python3 -m venv .venv
 .venv/bin/python -m pytest -q
 .venv/bin/ruff check .
 ```
+
+Build the data file (needs `INTERVALS_API_KEY` and `INTERVALS_ATHLETE_ID`):
+
+```bash
+.venv/bin/python -m kotr_progress.build --out data/progress.json
+```
+
+`--cache-dir` (default `raw/cadence`) holds binned cadence per activity;
+`--today YYYY-MM-DD` overrides the current date. On failure the command exits
+non-zero and leaves an existing file as it was.
 
 ## Licence
 
