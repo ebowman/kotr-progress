@@ -16,13 +16,14 @@ from pathlib import Path
 from kotr_progress import client, config, privacy, season
 from kotr_progress.cadence import CadenceCache, bin_cadence
 from kotr_progress.client import AuthError, ClientConfigError, IntervalsError
+from kotr_progress.power import ride_bests
 
 DEFAULT_CACHE_DIR = "raw/cadence"
 SCHEMA_VERSION = 1
 
 FetchActivities = Callable[[date, date], dict]
 FetchWellness = Callable[[date, date], list[dict]]
-FetchCadence = Callable[[str], list[float | None]]
+FetchStreams = Callable[[str], dict[str, list[float | None]]]
 
 
 class BuildError(Exception):
@@ -34,7 +35,7 @@ def build(
     *,
     fetch_activities: FetchActivities = client.fetch_activities,
     fetch_wellness: FetchWellness = client.fetch_wellness,
-    fetch_cadence: FetchCadence = client.fetch_cadence_stream,
+    fetch_streams: FetchStreams = client.fetch_streams,
     cache_dir: Path | str | None = None,
 ) -> dict:
     """Fetch every season and return the document to publish."""
@@ -55,7 +56,7 @@ def build(
             counted = season.counted_rides(rides, *bounds)
             wellness = fetch_wellness(*bounds)
         garmin = garmin or season.uses_garmin(rides)
-        cadence, per_ride = _cadence(spec.label, counted, fetch_cadence, cache)
+        cadence, per_ride, bests = _streams(spec.label, counted, fetch_streams, cache)
         same_point = None
         if spec != current and latest is not None:
             same_point = season.cadence_same_point(
@@ -69,6 +70,7 @@ def build(
                 wellness=wellness,
                 cadence=cadence,
                 same_point=same_point,
+                power=bests,
                 duplicates_dropped=duplicates,
                 skipped_strava=skipped,
             )
@@ -82,39 +84,47 @@ def build(
     }
 
 
-def _cadence(
-    label: str, rides: list[dict], fetch: FetchCadence, cache: CadenceCache
-) -> tuple[dict, list[tuple[str, dict]]]:
-    """Fetch and bin each ride's cadence, tolerating a few failed rides.
+def _streams(
+    label: str, rides: list[dict], fetch: FetchStreams, cache: CadenceCache
+) -> tuple[dict, list[tuple[str, dict]], list[tuple[str, dict]]]:
+    """Fetch each ride's streams once and reduce them, tolerating a few failed rides.
 
-    Returns the season's ``cadence`` object and the ``(date, bins)`` pairs behind it.
+    Returns the season's ``cadence`` object, the ``(date, bins)`` pairs behind it
+    and the ``(date, bests)`` pairs of the rides with power.
     """
     per_ride = []
+    bests = []
     without = failed = 0
     for ride in rides:
         try:
             activity_id = str(ride.get("id") or "")
             if not activity_id:
                 raise ValueError("ride has no id")
-            binned = cache.load(activity_id)
-            if binned is None:
-                samples = fetch(activity_id)
-                binned = bin_cadence(samples)
-                # A missing stream is not cached, so it is asked for again.
-                if samples:
-                    cache.save(activity_id, binned)
+            entry = cache.load(activity_id)
+            if entry is None:
+                streams = fetch(activity_id)
+                entry = {
+                    "cadence": bin_cadence(streams["cadence"]),
+                    "power": ride_bests(streams["watts"]),
+                }
+                # A ride without any stream is not cached, so it is asked for again.
+                if streams["cadence"] or streams["watts"]:
+                    cache.save(activity_id, entry["cadence"], entry["power"])
         except (AuthError, ClientConfigError):
             raise
         except (IntervalsError, ValueError):
             failed += 1
             continue
-        if any(binned["bins"].values()):
-            per_ride.append((str(ride["start_date_local"])[:10], binned["bins"]))
+        day = str(ride["start_date_local"])[:10]
+        if entry["power"]["has_power"]:
+            bests.append((day, entry["power"]))
+        if any(entry["cadence"]["bins"].values()):
+            per_ride.append((day, entry["cadence"]["bins"]))
         else:
             without += 1
-    if rides and failed / len(rides) > config.MAX_CADENCE_FAILURE_SHARE:
-        raise BuildError(f"cadence failed for {failed} of {len(rides)} rides in {label}")
-    return season.cadence_summary(per_ride, without, failed), per_ride
+    if rides and failed / len(rides) > config.MAX_STREAM_FAILURE_SHARE:
+        raise BuildError(f"streams failed for {failed} of {len(rides)} rides in {label}")
+    return season.cadence_summary(per_ride, without, failed), per_ride, bests
 
 
 def write_json(document: dict, path: Path) -> None:
@@ -138,7 +148,7 @@ def summary(document: dict) -> str:
         f"duplicates dropped {s['duplicates_dropped']}, "
         f"EF-qualifying rides {s['ef_qualifying_count']}, "
         f"rides without cadence {s['cadence']['rides_without_cadence']}, "
-        f"cadence failures {s['cadence']['rides_failed']}"
+        f"stream failures {s['cadence']['rides_failed']}"
         for s in document["seasons"]
     )
 

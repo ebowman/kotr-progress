@@ -375,6 +375,70 @@ function cadencePanel(redraws, seasons, today) {
     });
 }
 
+const POWER_TITLE = "Best 20-minute power (trailing 6 weeks)";
+
+const rollingOf = (season) => list(season.power_bests && season.power_bests.rolling);
+
+function powerSeries(seasons, key) {
+  return seasons.map((s) => ({
+    cls: s.cls,
+    points: rollingOf(s.season).map((r) => [r.days_to_event, isNumber(r[key]) ? r[key] : null]),
+  }));
+}
+
+// The figure of the latest day up to this point, which may be none.
+function powerWords(seasons, key, today) {
+  return seasons.map((s) => {
+    const row = lastOf(rollingOf(s.season).filter((r) => r.days_to_event <= today));
+    const value = row && isNumber(row[key]) ? `${format(row[key])} W` : "no figure";
+    return `${s.season.label}: ${value}`;
+  }).join(", ");
+}
+
+function powerDots(season) {
+  const event = dayNumber(season.event_date);
+  return list(season.power_bests && season.power_bests.rides)
+    .filter((r) => isNumber(r.best_20min))
+    .map((ride) => ({
+      x: dayNumber(ride.date) - event,
+      y: ride.best_20min,
+      title: `${niceDate(ride.date)}: ${format(ride.best_20min)} W for 20 minutes`,
+    }));
+}
+
+function powerPanel(redraws, seasons, today) {
+  const keys = ["best_5min_42d", "best_20min_42d", "best_60min_42d"];
+  const hasPower = seasons.some((s) => rollingOf(s.season).some((r) => keys.some((k) => isNumber(r[k]))));
+  if (!hasPower) {
+    return el("section", { class: "panel" }, el("h2", {}, POWER_TITLE),
+      el("p", { class: "note" }, "No power data available."));
+  }
+  const chart = (width, key, title, extra) => timeChart(width, {
+    series: powerSeries(seasons, key),
+    label: `${title}. Latest at this point, ${powerWords(seasons, key, today)}.`,
+    fromZero: false, today, yName: "W", ...extra,
+  });
+  const panel = chartPanel(redraws, POWER_TITLE,
+    "The highest 20-minute average you actually held in the previous six weeks; "
+      + "it rises with hard efforts and fades without them. Dots are this season's rides.",
+    seasons, (width) => chart(width, "best_20min_42d", POWER_TITLE, { dots: powerDots(seasons[0].season) }));
+  const small = [["best_5min_42d", "5-minute"], ["best_60min_42d", "60-minute"]].map(([key, name]) => {
+    const title = `Best ${name} power (trailing 6 weeks)`;
+    const holder = el("div");
+    redraws.push(() => {
+      const width = Math.max(260, Math.round(holder.clientWidth) || 400);
+      holder.replaceChildren(chart(width, key, title, { height: 200 }));
+    });
+    return el("div", {}, el("h3", {}, title), holder);
+  });
+  panel.append(
+    el("div", { class: "pair" }, ...small),
+    el("p", { class: "note" },
+      "Power meter changed in December 2025; earlier figures read high and are outside this window."),
+  );
+  return panel;
+}
+
 // Best figure up to the same point, with the first date it was reached.
 function best(season, key, today) {
   const rows = rowsOf(season).filter((r) => r.days_to_event <= today);
@@ -510,7 +574,6 @@ function render(data) {
   const figures = headline(current, previous, today);
   const grid = (...panels) => el("div", { class: "grid" }, ...panels);
   const main = document.getElementById("main");
-  const hasEftp = seasons.some((s) => rowsOf(s.season).some((r) => isNumber(r.eftp)));
   main.replaceChildren(
     el("div", { class: "tiles" }, ...figures.map((f) => el("div", { class: "tile" },
       el("h2", {}, f.title), el("p", { class: "value" }, f.text), el("p", { class: "note" }, f.words)))),
@@ -527,14 +590,8 @@ function render(data) {
         title: "Fitness", note: "Intervals.icu fitness: the longer-term average of training load.",
         key: "fitness", decimals: 0, unit: "", fromZero: true,
       }),
-      hasEftp
-        ? trendPanel(redraws, seasons, today, {
-          title: "Estimated FTP (W)", note: "Intervals.icu eFTP.",
-          key: "eftp", decimals: 0, unit: " W", fromZero: false,
-        })
-        : el("section", { class: "panel" }, el("h2", {}, "Estimated FTP"),
-          el("p", { class: "note" }, "No eFTP estimates available.")),
     ),
+    powerPanel(redraws, seasons, today),
     cadencePanel(redraws, seasons, today),
     bestTiles(seasons, today),
     heatPanel(current, data.generated_date),

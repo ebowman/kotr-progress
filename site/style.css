@@ -47,6 +47,7 @@ body {
 #svg-ns { position: absolute; }
 h1 { margin: 0; font-size: clamp(1.4rem, 5vw, 2.2rem); line-height: 1.2; }
 h2 { margin: 0 0 4px; font-size: 1.05rem; }
+h3 { margin: 0; font-size: 0.95rem; }
 p { margin: 4px 0; }
 a { color: var(--now); }
 
@@ -77,6 +78,8 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
 .grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; margin: 12px 0 8px; }
+.pair > * { min-width: 0; }
 .tiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
 .tile, .panel { min-width: 0; padding: 12px; border-radius: 10px; background: var(--panel); }
 .tile { flex: 1 1 180px; }

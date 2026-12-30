@@ -15,4 +15,6 @@ def test_sample_builds_and_validates(tmp_path):
     for season in (current, previous):
         assert season["ef_rides"]
         assert season["cadence"]["median_rpm"]
+        latest = season["power_bests"]["rolling"][-1]
+        assert latest["best_5min_42d"] >= latest["best_20min_42d"] >= latest["best_60min_42d"]
     assert document == sample.document()  # seeded, so repeatable

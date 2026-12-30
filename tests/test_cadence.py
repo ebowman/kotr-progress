@@ -126,23 +126,44 @@ def test_rolling_and_monthly_empty():
     assert cadence.monthly_median([]) == []
 
 
+POWER = {"best_5min": 250, "best_20min": None, "best_60min": None, "has_power": True}
+ENTRY = {
+    "cadence": {"bins": {"40": 5}, "dropped_high": 0},
+    "power": POWER,
+    "v": 2,
+}
+
+
 def test_cache_round_trip_creates_directory(tmp_path):
     directory = tmp_path / "raw" / "cadence"
     cache = cadence.CadenceCache(directory)
     assert cache.load("i1") is None
     binned = cadence.bin_cadence([90, 131])
-    cache.save("i1", {**binned, "samples": [90, 131]})
-    assert cache.load("i1") == binned
+    cache.save("i1", {**binned, "samples": [90, 131]}, {**POWER, "samples": [250]})
+    assert cache.load("i1") == {"cadence": binned, "power": POWER}
     stored = json.loads((directory / "i1.json").read_text())
-    assert set(stored) == {"bins", "dropped_high"}
+    assert set(stored) == {"cadence", "power", "v"}
+    assert "samples" not in (directory / "i1.json").read_text()
 
 
 @pytest.mark.parametrize(
     "content",
-    [b"", b"{", b"\xff", b"[]", b'{"bins": []}', b'{"bins": {"x": 1}, "dropped_high": 0}',
-     b'{"bins": {"40": "1"}, "dropped_high": 0}'],
+    [b"", b"{", b"\xff", b"[]"]
+    + [
+        json.dumps(entry).encode()
+        for entry in (
+            {"bins": {"40": 5}, "dropped_high": 0},  # before power was cached
+            {key: value for key, value in ENTRY.items() if key != "v"},
+            {**ENTRY, "v": 1},
+            {key: value for key, value in ENTRY.items() if key != "power"},
+            {**ENTRY, "cadence": {"bins": {"40": "1"}, "dropped_high": 0}},
+            {**ENTRY, "cadence": {"bins": [], "dropped_high": 0}},
+            {**ENTRY, "power": {**POWER, "best_5min": "250"}},
+            {**ENTRY, "power": {**POWER, "has_power": 1}},
+        )
+    ],
 )
-def test_corrupt_cache_file_is_a_miss(tmp_path, content):
+def test_unusable_cache_file_is_a_miss(tmp_path, content):
     (tmp_path / "i1.json").write_bytes(content)
     assert cadence.CadenceCache(tmp_path).load("i1") is None
 
@@ -150,11 +171,11 @@ def test_corrupt_cache_file_is_a_miss(tmp_path, content):
 def test_cache_is_off_without_directory(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     cache = cadence.CadenceCache()
-    cache.save("i1", cadence.bin_cadence([90]))
+    cache.save("i1", cadence.bin_cadence([90]), POWER)
     assert cache.load("i1") is None
     assert list(tmp_path.iterdir()) == []
 
 
 def test_cache_rejects_path_like_id(tmp_path):
     with pytest.raises(ValueError):
-        cadence.CadenceCache(tmp_path).save("../i1", cadence.bin_cadence([]))
+        cadence.CadenceCache(tmp_path).save("../i1", cadence.bin_cadence([]), POWER)

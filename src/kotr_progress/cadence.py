@@ -1,4 +1,4 @@
-"""Cadence histograms built from per-sample cadence streams.
+"""Cadence histograms built from per-sample cadence streams, and the ride cache.
 
 The functions are pure; only ``CadenceCache`` touches the disk. The caller is
 responsible for passing only cycling activities that survived de-duplication.
@@ -14,6 +14,8 @@ import re
 from collections.abc import Iterable, Mapping
 from datetime import date, timedelta
 from pathlib import Path
+
+from kotr_progress.power import WINDOWS
 
 LO_RPM = 40
 HI_RPM = 130
@@ -138,37 +140,58 @@ def _median(totals: Mapping[int, int], hi: int, width: int) -> float | None:
 
 
 class CadenceCache:
-    """On-disk cache of ``bin_cadence`` results, one JSON file per activity id.
+    """On-disk cache of what is derived from one ride's streams, a JSON file each.
 
-    Disabled when ``directory`` is None. Only the binned seconds are stored, never
-    raw samples. Entries do not record the binning parameters, so use a separate
-    directory if they change.
+    An entry holds the ``bin_cadence`` result and the ``power.ride_bests`` result,
+    never raw samples. Entries of another ``VERSION`` are misses. Disabled when
+    ``directory`` is None. Entries do not record the binning parameters, so use a
+    separate directory if they change.
     """
+
+    VERSION = 2
 
     def __init__(self, directory: Path | str | None = None) -> None:
         self.directory = None if directory is None else Path(directory)
 
     def load(self, activity_id: str) -> dict | None:
-        """Return the cached result, or None if absent or unreadable."""
+        """Return ``{"cadence": ..., "power": ...}``, or None if absent or unusable."""
         if self.directory is None:
             return None
         path = self._path(activity_id)
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            bins = {int(lower): seconds for lower, seconds in data["bins"].items()}
-            high = data["dropped_high"]
+            if data["v"] != self.VERSION:
+                return None
+            bins = {int(lower): seconds for lower, seconds in data["cadence"]["bins"].items()}
+            high = data["cadence"]["dropped_high"]
+            bests = {name: data["power"][name] for name in WINDOWS}
+            has_power = data["power"]["has_power"]
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             return None
         if not all(type(n) is int and n >= 0 for n in (*bins.values(), high)):
             return None
-        return {"bins": bins, "dropped_high": high}
+        if not all(n is None or (type(n) is int and n >= 0) for n in bests.values()):
+            return None
+        if type(has_power) is not bool:
+            return None
+        return {
+            "cadence": {"bins": bins, "dropped_high": high},
+            "power": {**bests, "has_power": has_power},
+        }
 
-    def save(self, activity_id: str, binned: Mapping) -> None:
-        """Store the ``bins`` and ``dropped_high`` of a ``bin_cadence`` result."""
+    def save(self, activity_id: str, cadence: Mapping, power: Mapping) -> None:
+        """Store a ``bin_cadence`` result and a ``ride_bests`` result."""
         if self.directory is None:
             return
         path = self._path(activity_id)
-        entry = {"bins": dict(binned["bins"]), "dropped_high": binned["dropped_high"]}
+        entry = {
+            "cadence": {
+                "bins": dict(cadence["bins"]),
+                "dropped_high": cadence["dropped_high"],
+            },
+            "power": {name: power[name] for name in (*WINDOWS, "has_power")},
+            "v": self.VERSION,
+        }
         self.directory.mkdir(parents=True, exist_ok=True)
         temporary = path.with_suffix(".tmp")
         temporary.write_text(json.dumps(entry), encoding="utf-8")

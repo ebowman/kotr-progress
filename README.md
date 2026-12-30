@@ -12,7 +12,7 @@ each event. Cycling only.
 ## Privacy rules
 
 The published JSON holds daily figures, plus ride names and dates, per-ride
-efficiency figures and cadence distributions. These are never published or
+efficiency figures, cadence distributions and best-effort power figures. These are never published or
 committed:
 
 - GPS or routes
@@ -99,7 +99,7 @@ most 0.75.
 | `seasons[].cadence.median_rpm` | number or null | rpm, interpolated linearly within the 5 rpm bin holding the median second |
 | `seasons[].cadence.total_seconds` | integer | seconds in all bins |
 | `seasons[].cadence.rides_without_cadence` | integer | rides with no usable cadence |
-| `seasons[].cadence.rides_failed` | integer | rides whose cadence could not be fetched |
+| `seasons[].cadence.rides_failed` | integer | rides whose streams (cadence and power) could not be fetched |
 | `seasons[].cadence.monthly` | object[] | months with at least 1800 s of data |
 | `seasons[].cadence.monthly[].month` | string | `YYYY-MM` |
 | `seasons[].cadence.monthly[].median_rpm` | number | rpm |
@@ -113,6 +113,18 @@ most 0.75.
 | `seasons[].cadence_same_point.bins[].seconds` | integer | seconds |
 | `seasons[].cadence_same_point.median_rpm` | number | rpm |
 | `seasons[].cadence_same_point.total_seconds` | integer | seconds in all bins |
+| `seasons[].power_bests` | object | best mean power; empty `rides` without power data |
+| `seasons[].power_bests.rides` | object[] | rides with at least one best, oldest first |
+| `seasons[].power_bests.rides[].date` | date |  |
+| `seasons[].power_bests.rides[].best_5min` | integer or null | watts; null if the ride is shorter |
+| `seasons[].power_bests.rides[].best_20min` | integer or null | watts; null if the ride is shorter |
+| `seasons[].power_bests.rides[].best_60min` | integer or null | watts; null if the ride is shorter |
+| `seasons[].power_bests.rolling` | object[] | one per row, oldest first |
+| `seasons[].power_bests.rolling[].days_to_event` | integer | days |
+| `seasons[].power_bests.rolling[].date` | date |  |
+| `seasons[].power_bests.rolling[].best_5min_42d` | integer or null | watts, best in the trailing 42 days |
+| `seasons[].power_bests.rolling[].best_20min_42d` | integer or null | watts, best in the trailing 42 days |
+| `seasons[].power_bests.rolling[].best_60min_42d` | integer or null | watts, best in the trailing 42 days |
 | `seasons[].rows` | object[] | one per day, oldest first |
 | `seasons[].rows[].days_to_event` | integer | days, -171 to 2 |
 | `seasons[].rows[].date` | date |  |
@@ -130,7 +142,13 @@ most 0.75.
 | `seasons[].rows[].ef` | number or null | time-weighted mean of the day's steady rides |
 | `seasons[].rows[].ef_rolling_28d` | number or null | mean of steady rides in the last 28 days; null below 3 rides |
 | `seasons[].rows[].fitness` | integer or null | Intervals.icu fitness (CTL) |
-| `seasons[].rows[].eftp` | integer or null | watts, Intervals.icu eFTP, carried forward |
+
+Best power is the highest mean over 5, 20 or 60 minutes of a ride, assuming one
+sample a second. Missing and negative samples count as 0 W, as do spikes above
+2500 W. The rolling figures take rides of the trailing 42 calendar days
+including the day itself, and only rides inside that season's own window: the
+previous season's first weeks therefore build up from nothing. Null means no
+effort of that length in the window.
 
 ## Development
 
@@ -147,7 +165,8 @@ Build the data file (needs `INTERVALS_API_KEY` and `INTERVALS_ATHLETE_ID`):
 .venv/bin/python -m kotr_progress.build --out data/progress.json
 ```
 
-`--cache-dir` (default `raw/cadence`) holds binned cadence per activity;
+`--cache-dir` (default `raw/cadence`) holds binned cadence and best
+power figures per activity (never raw samples);
 `--today YYYY-MM-DD` overrides the current date. On failure the command exits
 non-zero and leaves an existing file as it was.
 

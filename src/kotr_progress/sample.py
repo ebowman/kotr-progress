@@ -87,7 +87,7 @@ def fetch_activities(oldest: date, newest: date) -> dict:
 
 
 def fetch_wellness(oldest: date, newest: date) -> list[dict]:
-    """Fitness as a 42-day average of an invented load; eFTP drifting upwards."""
+    """Fitness as a 42-day average of an invented load."""
     current = oldest >= config.SEASONS[0].first_date
     fitness = 38.0 if current else 33.0
     records = []
@@ -97,18 +97,11 @@ def fetch_wellness(oldest: date, newest: date) -> list[dict]:
         if ride:
             load = ride["moving_time"] / 3600 * (ride["icu_intensity"] / 100) ** 2 * 100
         fitness += (load - fitness) / 42
-        eftp = (248 if current else 236) + 22 * (day - oldest).days / 171
-        records.append(
-            {
-                "id": day.isoformat(),
-                "ctl": fitness,
-                "sportInfo": [{"type": "Ride", "eftp": eftp + 2 * (day.month % 2)}],
-            }
-        )
+        records.append({"id": day.isoformat(), "ctl": fitness})
     return records
 
 
-def fetch_cadence(activity_id: str) -> list[float]:
+def fetch_streams(activity_id: str) -> dict[str, list[float]]:
     """One sample a second, held for ten seconds at a time."""
     day = date.fromisoformat(activity_id.removeprefix("sample"))
     ride = _ride(day)
@@ -118,7 +111,21 @@ def fetch_cadence(activity_id: str) -> list[float]:
     samples: list[float] = []
     for _ in range(ride["moving_time"] // 10):
         samples.extend([round(rng.gauss(centre, 8))] * 10)
-    return samples
+    return {"cadence": samples, "watts": _watts(activity_id, ride)}
+
+
+def _watts(activity_id: str, ride: dict) -> list[float]:
+    """Noise around the ride's average, with one sustained and one short effort."""
+    rng = random.Random(f"{SEED}-watts-{activity_id}")
+    average = ride["icu_average_watts"]
+    count = ride["moving_time"] // 10
+    samples = [max(0.0, rng.gauss(average, 30)) for _ in range(count)]
+    hard = ride["icu_intensity"] >= 80
+    for blocks, boost in ((120, 35 if hard else 8), (30, 90 if hard else 25)):
+        start = rng.randrange(max(1, count - blocks))
+        for index in range(start, min(count, start + blocks)):
+            samples[index] = average + boost * rng.uniform(0.8, 1.2)
+    return [round(value) for value in samples for _ in range(10)]
 
 
 def document(today: date = DEFAULT_TODAY) -> dict:
@@ -127,7 +134,7 @@ def document(today: date = DEFAULT_TODAY) -> dict:
         today,
         fetch_activities=fetch_activities,
         fetch_wellness=fetch_wellness,
-        fetch_cadence=fetch_cadence,
+        fetch_streams=fetch_streams,
         cache_dir=None,
     )
     result["page"]["sample"] = True

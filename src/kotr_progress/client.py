@@ -5,7 +5,7 @@ https://intervals.icu/api/v1/docs (UI: https://intervals.icu/api-docs.html):
 
 * ``GET /api/v1/athlete/{id}/activities?oldest=&newest=``
 * ``GET /api/v1/athlete/{id}/wellness?oldest=&newest=``
-* ``GET /api/v1/activity/{id}/streams?types=`` (see ``fetch_cadence_stream``)
+* ``GET /api/v1/activity/{id}/streams?types=`` (see ``fetch_streams``)
 
 The forum guide "API access to Intervals.icu"
 (https://forum.intervals.icu/t/api-access-to-intervals-icu/609) documents Basic
@@ -35,6 +35,7 @@ WINDOW_DAYS = 180
 MAX_TRIES = 3
 BACKOFF_SECONDS = 1.0
 DEFAULT_RETRY_AFTER_SECONDS = 60.0
+STREAM_TYPES = ("cadence", "watts")
 
 Transport = Callable[[str, str, dict[str, str]], tuple[int, Mapping[str, str], bytes]]
 Sleep = Callable[[float], None]
@@ -105,7 +106,7 @@ def fetch_wellness(
     """Fetch daily wellness records between two local dates, both inclusive.
 
     Each dict is as returned by the API: ``id`` is the date, ``ctl`` and ``atl``
-    are fitness and fatigue, and ``sportInfo`` entries carry ``eftp``.
+    are fitness and fatigue.
     """
     records = _fetch_windows(
         "wellness",
@@ -118,30 +119,32 @@ def fetch_wellness(
     return sorted(records, key=lambda r: str(r.get("id") or ""))
 
 
-def fetch_cadence_stream(
+def fetch_streams(
     activity_id: str,
     *,
     transport: Transport | None = None,
     sleep: Sleep = time.sleep,
-) -> list[float | None]:
-    """Fetch the cadence samples (rpm) of one activity; entries may be None or 0.
+) -> dict[str, list[float | None]]:
+    """Fetch one activity's cadence (rpm) and power (W) samples in one request.
+
+    Returns ``{"cadence": [...], "watts": [...]}``; entries may be None or 0.
 
     Verified in the OpenAPI document: ``GET /api/v1/activity/{id}/streams{ext}``
     (``getActivityStreams``; JSON unless ``ext`` is ``.csv``) takes a ``types``
     array and returns a list of ``ActivityStream`` objects with ``type`` and
-    ``data``.
+    ``data``. The power stream is named ``watts`` (the operation's description).
 
     UNVERIFIED: the stream type name ``cadence``; that ``data`` is a flat array
     (the document declares it an object); that 404 means there is no stream; and
     the sample spacing. The document gives no sample interval, so callers should
     assume one sample per second.
 
-    Returns an empty list on 404 or when there is no cadence stream.
+    A missing stream is an empty list, and so are both on 404.
     """
     key = _require_env("INTERVALS_API_KEY")
     if not activity_id:
         raise ValueError("activity_id must not be empty")
-    query = urllib.parse.urlencode({"types": "cadence"})
+    query = urllib.parse.urlencode({"types": ",".join(STREAM_TYPES)})
     data = _get_json(
         f"{BASE_URL}/activity/{urllib.parse.quote(activity_id, safe='')}/streams?{query}",
         _headers(key),
@@ -150,25 +153,27 @@ def fetch_cadence_stream(
         sleep,
         missing_ok=True,
     )
+    result: dict[str, list[float | None]] = {name: [] for name in STREAM_TYPES}
     if data is _MISSING:
-        return []
+        return result
     if not isinstance(data, list):
         raise _shape_error("expected a list of streams", data)
     for stream in data:
         if not isinstance(stream, dict) or not isinstance(stream.get("type"), str):
             raise _shape_error("expected a stream object with a type", stream)
     for stream in data:
-        if stream["type"] != "cadence":
+        name = stream["type"]
+        if name not in result:
             continue
         samples = stream.get("data")
         if samples is None and stream.get("allNull"):
-            return []
+            continue
         if not isinstance(samples, list) or not all(
             sample is None or type(sample) in (int, float) for sample in samples
         ):
-            raise _shape_error("expected cadence data to be a list of numbers", stream)
-        return samples
-    return []
+            raise _shape_error(f"expected {name} data to be a list of numbers", stream)
+        result[name] = samples
+    return result
 
 
 def _shape_error(problem: str, value: object) -> IntervalsError:

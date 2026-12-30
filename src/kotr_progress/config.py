@@ -30,5 +30,8 @@ EF_MAX_INTENSITY = 0.75  # fraction of threshold
 EF_ROLLING_DAYS = 28
 EF_ROLLING_MIN_RIDES = 3
 
-# The build fails if more than this share of a season's cadence fetches fail.
-MAX_CADENCE_FAILURE_SHARE = 0.2
+# Trailing window of the best-power lines, in calendar days including the day.
+POWER_ROLLING_DAYS = 42
+
+# The build fails if more than this share of a season's stream fetches fail.
+MAX_STREAM_FAILURE_SHARE = 0.2

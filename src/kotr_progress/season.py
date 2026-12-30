@@ -11,6 +11,7 @@ from kotr_progress.aggregate import CYCLING_TYPES, daily
 from kotr_progress.cadence import monthly_median, rolling_median, season_cadence
 from kotr_progress.config import Season
 from kotr_progress.dedupe import dedupe
+from kotr_progress.power import WINDOWS
 
 _TOTALS = ("km", "minutes", "kj", "climb_m")
 
@@ -104,11 +105,13 @@ def build_season(
     duplicates_dropped: int,
     skipped_strava: int,
     same_point: dict | None = None,
+    power: list[tuple[str, dict]] | None = None,
 ) -> dict:
     """Return the published object for one season.
 
     ``rides`` are the de-duplicated cycling activities from ``select_rides``.
-    Days after ``today`` get no row.
+    Days after ``today`` get no row. ``power`` holds ``(date, bests)`` pairs of
+    this season's rides only, so its trailing windows never reach further back.
     """
     bounds = window(season, today)
     days, rejected, counted = [], 0, []
@@ -123,7 +126,7 @@ def build_season(
     totals = dict.fromkeys(_TOTALS, 0.0)
     sessions = 0
     longest_km = biggest_climb = 0.0
-    biggest_climb_date = eftp = None
+    biggest_climb_date = None
     for day in days:
         current = date.fromisoformat(day["date"])
         for name in _TOTALS:
@@ -133,9 +136,6 @@ def build_season(
         if day["climb_m"] > biggest_climb:
             biggest_climb, biggest_climb_date = day["climb_m"], day["date"]
         record = wellness_by_date.get(day["date"], {})
-        latest_eftp = _eftp(record)
-        if latest_eftp is not None:
-            eftp = latest_eftp
         rows.append(
             {
                 "days_to_event": (current - season.event_date).days,
@@ -154,7 +154,6 @@ def build_season(
                 "ef": _day_ef(ef_rides, day["date"]),
                 "ef_rolling_28d": _rolling_ef(ef_rides, current),
                 "fitness": _rounded(record.get("ctl")),
-                "eftp": _rounded(eftp),
             }
         )
 
@@ -190,6 +189,7 @@ def build_season(
         ],
         "cadence": cadence,
         "cadence_same_point": same_point,
+        "power_bests": _power_bests(power or [], rows),
         "rows": rows,
     }
 
@@ -245,12 +245,25 @@ def _rolling_ef(rides: list[dict], end: date) -> float | None:
     return round(sum(values) / len(values), 2)
 
 
-def _eftp(record: dict) -> float | None:
-    """eFTP of a wellness record: the "Ride" entry, else another cycling entry."""
-    entries = [
-        entry
-        for entry in record.get("sportInfo") or []
-        if entry.get("type") in CYCLING_TYPES and entry.get("eftp") is not None
-    ]
-    entries.sort(key=lambda entry: (entry["type"] != "Ride", entry["type"]))
-    return entries[0]["eftp"] if entries else None
+def _power_bests(per_ride: list[tuple[str, dict]], rows: list[dict]) -> dict:
+    """Each ride's best efforts, and per row the best of the trailing window."""
+    rides = sorted(
+        (
+            {"date": day, **{name: bests[name] for name in WINDOWS}}
+            for day, bests in per_ride
+            if any(bests[name] is not None for name in WINDOWS)
+        ),
+        key=lambda ride: ride["date"],
+    )
+    rolling = []
+    for row in rows:
+        end = date.fromisoformat(row["date"])
+        start = (end - timedelta(days=config.POWER_ROLLING_DAYS - 1)).isoformat()
+        inside = [ride for ride in rides if start <= ride["date"] <= row["date"]]
+        entry = {"days_to_event": row["days_to_event"], "date": row["date"]}
+        for name in WINDOWS:
+            entry[f"{name}_{config.POWER_ROLLING_DAYS}d"] = max(
+                (ride[name] for ride in inside if ride[name] is not None), default=None
+            )
+        rolling.append(entry)
+    return {"rides": rides, "rolling": rolling}

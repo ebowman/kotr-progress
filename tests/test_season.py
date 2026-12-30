@@ -162,23 +162,45 @@ def test_rolling_ef_needs_three_rides_in_28_days():
     assert rows["2026-12-29"]["ef_rolling_28d"] is None
 
 
-def test_fitness_and_eftp_carry_forward():
+def test_fitness_is_taken_per_day():
     wellness = [
-        {"id": "2026-12-01", "ctl": 40.6, "sportInfo": [{"type": "Run", "eftp": 999}]},
-        {
-            "id": "2026-12-03",
-            "ctl": 41.2,
-            "sportInfo": [{"type": "VirtualRide", "eftp": 200}, {"type": "Ride", "eftp": 250.4}],
-        },
-        {"id": "2026-12-05", "ctl": None, "sportInfo": [{"type": "GravelRide", "eftp": 260}]},
+        {"id": "2026-12-01", "ctl": 40.6},
+        {"id": "2026-12-03", "ctl": 41.2},
+        {"id": "2026-12-05", "ctl": None},
     ]
     rows = by_date(build(wellness=wellness))
     assert rows["2026-12-01"]["fitness"] == 41
     assert rows["2026-12-02"]["fitness"] is None
-    assert rows["2026-12-02"]["eftp"] is None
-    assert rows["2026-12-03"]["eftp"] == 250
-    assert rows["2026-12-04"]["eftp"] == 250
-    assert rows["2026-12-30"]["eftp"] == 260
+    assert rows["2026-12-03"]["fitness"] == 41
+    assert rows["2026-12-05"]["fitness"] is None
+
+
+def bests(five=None, twenty=None, sixty=None):
+    return {"best_5min": five, "best_20min": twenty, "best_60min": sixty, "has_power": True}
+
+
+def test_power_bests_roll_over_42_days():
+    per_ride = [
+        ("2026-12-03", bests(300, 250)),
+        ("2026-12-02", bests(320, 240, 200)),
+        ("2026-12-04", bests()),  # too short for any best
+    ]
+    result = season.build_season(
+        CURRENT, date(2027, 1, 20), rides=[], wellness=[], cadence={}, power=per_ride,
+        duplicates_dropped=0, skipped_strava=0,
+    )["power_bests"]
+    assert [r["date"] for r in result["rides"]] == ["2026-12-02", "2026-12-03"]
+    rolling = {r["date"]: r for r in result["rolling"]}
+    assert rolling["2026-12-01"]["best_20min_42d"] is None
+    assert rolling["2026-12-03"] == {
+        "days_to_event": -169, "date": "2026-12-03",
+        "best_5min_42d": 320, "best_20min_42d": 250, "best_60min_42d": 200,
+    }
+    # 12 Jan is the 42nd day counting 2 Dec itself; a day later it has dropped out.
+    assert rolling["2027-01-12"]["best_5min_42d"] == 320
+    assert rolling["2027-01-13"]["best_5min_42d"] == 300
+    assert rolling["2027-01-13"]["best_60min_42d"] is None
+    assert rolling["2027-01-14"]["best_20min_42d"] is None
 
 
 def test_non_cycling_exact_copy_does_not_displace_a_ride():

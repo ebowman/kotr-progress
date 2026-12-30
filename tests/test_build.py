@@ -38,11 +38,15 @@ def ride(ident, day, **extra):
     return {**fields, **extra}
 
 
-def fetchers(rides=None, streams=None, skipped=0):
-    """Fake fetchers; ``streams`` maps an id to samples or an exception."""
+def fetchers(rides=None, streams=None, skipped=0, watts=None):
+    """Fake fetchers; ``streams`` maps an id to cadence samples or an exception.
+
+    ``watts`` maps an id to power samples.
+    """
     if rides is None:
         rides = [ride("act1", "2025-12-10"), ride("act2", "2026-12-02")]
     streams = streams or {}
+    watts = watts or {}
 
     def activities(oldest, newest):
         inside = [
@@ -53,17 +57,16 @@ def fetchers(rides=None, streams=None, skipped=0):
 
     def wellness(oldest, newest):
         return [
-            {"id": oldest.isoformat(), "ctl": 40.7, "weight": 77.7,
-             "sportInfo": [{"type": "Ride", "eftp": 251.3}]}
+            {"id": oldest.isoformat(), "ctl": 40.7, "weight": 77.7}
         ]
 
-    def cadence(activity_id):
+    def fetch(activity_id):
         result = streams.get(activity_id, [88] * 2000)
         if isinstance(result, Exception):
             raise result
-        return result
+        return {"cadence": result, "watts": watts.get(activity_id, [210] * 2000)}
 
-    return {"fetch_activities": activities, "fetch_wellness": wellness, "fetch_cadence": cadence}
+    return {"fetch_activities": activities, "fetch_wellness": wellness, "fetch_streams": fetch}
 
 
 def run(tmp_path, fakes, cache="cache"):
@@ -107,7 +110,13 @@ def test_document_matches_readme_schema(tmp_path, capsys):
     assert current["rows"][1]["km"] == 30.1
     assert current["rows"][1]["ef"] == 1.38
     assert current["rows"][0]["fitness"] == 41
-    assert current["rows"][-1]["eftp"] == 251
+    assert "eftp" not in current["rows"][-1]
+    assert current["power_bests"]["rides"] == [
+        {"date": "2026-12-02", "best_5min": 210, "best_20min": 210, "best_60min": None}
+    ]
+    assert len(current["power_bests"]["rolling"]) == len(current["rows"])
+    assert current["power_bests"]["rolling"][-1]["best_20min_42d"] == 210
+    assert previous["power_bests"]["rolling"][0]["best_20min_42d"] is None
     assert current["cadence"]["median_rpm"] == 87.5
     assert current["cadence"]["total_seconds"] == 2000
     printed = capsys.readouterr().out
@@ -166,10 +175,10 @@ def test_cadence_same_point_absent(today, day):
 def test_cadence_missing_failing_and_cache(tmp_path):
     rides = [ride(f"act{n}", f"2026-12-{n:02d}") for n in range(1, 7)]
     streams = {"act1": [], "act2": IntervalsError("boom")}
-    fakes = fetchers(rides, streams)
+    fakes = fetchers(rides, streams, watts={"act1": []})
     calls = []
-    inner = fakes["fetch_cadence"]
-    fakes["fetch_cadence"] = lambda ident: calls.append(ident) or inner(ident)
+    inner = fakes["fetch_streams"]
+    fakes["fetch_streams"] = lambda ident: calls.append(ident) or inner(ident)
 
     first = build.build(TODAY, cache_dir=tmp_path, **fakes)["seasons"][0]["cadence"]
     assert first["rides_without_cadence"] == 1
@@ -181,7 +190,35 @@ def test_cadence_missing_failing_and_cache(tmp_path):
 
     calls.clear()
     assert build.build(TODAY, cache_dir=tmp_path, **fakes)["seasons"][0]["cadence"] == first
-    assert calls == ["act1", "act2"]  # missing and failed streams are retried
+    assert calls == ["act1", "act2"]  # rides without any stream and failed rides are retried
+
+
+def test_power_without_cadence_and_cadence_without_power(tmp_path):
+    rides = [ride("act1", "2026-12-01"), ride("act2", "2026-12-02")]
+    fakes = fetchers(rides, {"act1": []}, watts={"act2": []})
+    current = build.build(TODAY, cache_dir=tmp_path, **fakes)["seasons"][0]
+    assert [r["date"] for r in current["power_bests"]["rides"]] == ["2026-12-01"]
+    assert current["cadence"]["rides_without_cadence"] == 1
+    assert current["cadence"]["total_seconds"] == 2000
+    assert (tmp_path / "act1.json").exists() and (tmp_path / "act2.json").exists()
+
+
+def test_old_cache_entry_is_refetched(tmp_path):
+    (tmp_path / "act2.json").write_text('{"bins": {"40": 5}, "dropped_high": 0}', "utf-8")
+    fakes = fetchers([ride("act2", "2026-12-02")])
+    calls = []
+    inner = fakes["fetch_streams"]
+    fakes["fetch_streams"] = lambda ident: calls.append(ident) or inner(ident)
+
+    first = build.build(TODAY, cache_dir=tmp_path, **fakes)
+    assert calls == ["act2"]
+    entry = json.loads((tmp_path / "act2.json").read_text("utf-8"))
+    assert set(entry) == {"cadence", "power", "v"} and entry["v"] == 2
+    assert entry["power"] == {
+        "best_5min": 210, "best_20min": 210, "best_60min": None, "has_power": True,
+    }
+    assert build.build(TODAY, cache_dir=tmp_path, **fakes) == first
+    assert calls == ["act2"]
 
 
 @pytest.mark.parametrize("failing, code", [(1, 0), (2, 1)])
