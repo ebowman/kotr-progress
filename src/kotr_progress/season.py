@@ -52,7 +52,11 @@ def uses_garmin(rides: list[dict]) -> bool:
 
 
 def qualifies_for_ef(ride: dict) -> bool:
-    """Whether a ride is steady endurance riding with power, HR and an EF."""
+    """Whether a ride is steady endurance riding with power, HR and an EF.
+
+    Intensity must lie within the floor and ceiling (both inclusive); anything
+    easier than the floor is recovery riding.
+    """
     intensity = ride.get("icu_intensity")
     variability = ride.get("icu_variability_index")
     if intensity is None or variability is None:
@@ -70,6 +74,7 @@ def qualifies_for_ef(ride: dict) -> bool:
         and ride.get("icu_efficiency_factor")
         and variability <= config.EF_MAX_VARIABILITY_INDEX
         and intensity <= config.EF_MAX_INTENSITY
+        and intensity >= config.EF_MIN_INTENSITY
     )
 
 

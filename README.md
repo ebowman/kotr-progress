@@ -77,8 +77,8 @@ measurements to integers. Both seasons have
 rows from `days_to_event` -171 to 2; days after `generated_date` are omitted.
 
 A steady endurance ride lasts at least 40 minutes, has power, heart rate and an
-efficiency factor, a variability index of at most 1.05 and an intensity of at
-most 0.75.
+efficiency factor, a variability index of at most 1.05 and an intensity from
+55% to 75% of threshold (both inclusive).
 
 | Field | Type | Meaning / unit |
 | --- | --- | --- |

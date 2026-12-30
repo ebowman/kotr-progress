@@ -28,6 +28,7 @@ PAGE = {
 EF_MIN_MINUTES = 40
 EF_MAX_VARIABILITY_INDEX = 1.05
 EF_MAX_INTENSITY = 0.75  # fraction of threshold
+EF_MIN_INTENSITY = 0.55  # fraction of threshold; below this is recovery riding
 EF_ROLLING_DAYS = 28
 EF_ROLLING_MIN_RIDES = 3
 
