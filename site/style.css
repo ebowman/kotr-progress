@@ -76,6 +76,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 .button:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .tiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
 .tile, .panel { min-width: 0; padding: 12px; border-radius: 10px; background: var(--panel); }
 .tile { flex: 1 1 180px; }

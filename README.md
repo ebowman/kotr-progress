@@ -47,7 +47,8 @@ This describes the planned design.
 
 `data/progress.json`, `schema_version` 1. Cycling only. Dates are local
 calendar dates (`YYYY-MM-DD`); there are no times. `km` and `ef` values are
-rounded to 1 and 2 decimals, other measurements to integers. Both seasons have
+rounded to 1 and 2 decimals, `median_rpm` values to 1 decimal, other
+measurements to integers. Both seasons have
 rows from `days_to_event` -171 to 2; days after `generated_date` are omitted.
 
 A steady endurance ride lasts at least 40 minutes, has power, heart rate and an
@@ -95,17 +96,23 @@ most 0.75.
 | `seasons[].cadence.bins` | object[] | 5 rpm bins from 40 up to 130 |
 | `seasons[].cadence.bins[].rpm` | integer | lower edge of the bin, rpm |
 | `seasons[].cadence.bins[].seconds` | integer | seconds |
-| `seasons[].cadence.median_rpm` | integer or null | rpm, from the bins |
+| `seasons[].cadence.median_rpm` | number or null | rpm, interpolated linearly within the 5 rpm bin holding the median second |
 | `seasons[].cadence.total_seconds` | integer | seconds in all bins |
 | `seasons[].cadence.rides_without_cadence` | integer | rides with no usable cadence |
 | `seasons[].cadence.rides_failed` | integer | rides whose cadence could not be fetched |
 | `seasons[].cadence.monthly` | object[] | months with at least 1800 s of data |
 | `seasons[].cadence.monthly[].month` | string | `YYYY-MM` |
-| `seasons[].cadence.monthly[].median_rpm` | integer | rpm |
+| `seasons[].cadence.monthly[].median_rpm` | number | rpm |
 | `seasons[].cadence.monthly[].seconds` | integer | seconds |
 | `seasons[].cadence.rolling` | object[] | ride dates whose trailing 28 days hold at least 1800 s |
 | `seasons[].cadence.rolling[].date` | date |  |
-| `seasons[].cadence.rolling[].median_rpm` | integer | rpm |
+| `seasons[].cadence.rolling[].median_rpm` | number | rpm |
+| `seasons[].cadence_same_point` | object or null | previous season only: rides up to the current season's latest `days_to_event`; null on the current season, before it starts, or without cadence data by then |
+| `seasons[].cadence_same_point.bins` | object[] | as `cadence.bins` |
+| `seasons[].cadence_same_point.bins[].rpm` | integer | lower edge of the bin, rpm |
+| `seasons[].cadence_same_point.bins[].seconds` | integer | seconds |
+| `seasons[].cadence_same_point.median_rpm` | number | rpm |
+| `seasons[].cadence_same_point.total_seconds` | integer | seconds in all bins |
 | `seasons[].rows` | object[] | one per day, oldest first |
 | `seasons[].rows[].days_to_event` | integer | days, -171 to 2 |
 | `seasons[].rows[].date` | date |  |

@@ -85,6 +85,15 @@ def cadence_summary(
     }
 
 
+def cadence_same_point(per_ride: list[tuple[str, dict]], cutoff: date) -> dict | None:
+    """Cadence distribution of the rides dated on or before ``cutoff``.
+
+    None if those rides hold no cadence data.
+    """
+    result = season_cadence([(day, bins) for day, bins in per_ride if day <= cutoff.isoformat()])
+    return result if result["total_seconds"] else None
+
+
 def build_season(
     season: Season,
     today: date,
@@ -94,6 +103,7 @@ def build_season(
     cadence: dict,
     duplicates_dropped: int,
     skipped_strava: int,
+    same_point: dict | None = None,
 ) -> dict:
     """Return the published object for one season.
 
@@ -179,6 +189,7 @@ def build_season(
             for ride in ef_rides
         ],
         "cadence": cadence,
+        "cadence_same_point": same_point,
         "rows": rows,
     }
 

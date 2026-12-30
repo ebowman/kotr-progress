@@ -52,7 +52,7 @@ def test_season_sums_and_zero_fills():
     assert [b["rpm"] for b in result["bins"]] == LOWERS
     assert {b["rpm"]: b["seconds"] for b in result["bins"] if b["seconds"]} == {80: 15, 90: 30}
     assert result["total_seconds"] == 45
-    assert result["median_rpm"] == 93
+    assert result["median_rpm"] == 91.2
 
 
 def test_season_empty():
@@ -63,9 +63,24 @@ def test_season_empty():
 
 
 def test_median_single_bin_and_even_split():
-    assert cadence.season_cadence([ride("2030-01-01", 1)])["median_rpm"] == 88
+    assert cadence.season_cadence([ride("2030-01-01", 1)])["median_rpm"] == 87.5
     split = [ride("2030-01-01", 10, 60), ride("2030-01-01", 10, 100)]
-    assert cadence.season_cadence(split)["median_rpm"] == 63
+    assert cadence.season_cadence(split)["median_rpm"] == 65.0
+
+
+@pytest.mark.parametrize(
+    "seconds, expected",
+    [
+        # Half of 500 s is 250 s: 150 s into the 300 s of the 85 bin.
+        ({80: 100, 85: 300, 90: 100}, 87.5),
+        # 250 s into the 300 s of the 80 bin: 80 + 5 * 250 / 300.
+        ({80: 300, 85: 100, 90: 100}, 84.2),
+        # 50 s into the 300 s of the 90 bin: 90 + 5 * 50 / 300.
+        ({80: 100, 85: 100, 90: 300}, 90.8),
+    ],
+)
+def test_median_is_interpolated_within_its_bin(seconds, expected):
+    assert cadence.season_cadence([("2030-01-01", seconds)])["median_rpm"] == expected
 
 
 def test_mismatched_bins_are_rejected():
@@ -81,8 +96,8 @@ def test_monthly_median_threshold_and_order():
         ride("2030-02-01", 1799),
     ]
     assert cadence.monthly_median(per_ride) == [
-        {"month": "2030-01", "median_rpm": 88, "seconds": 1800},
-        {"month": "2030-03", "median_rpm": 93, "seconds": 1800},
+        {"month": "2030-01", "median_rpm": 87.5, "seconds": 1800},
+        {"month": "2030-03", "median_rpm": 92.5, "seconds": 1800},
     ]
 
 
@@ -96,12 +111,13 @@ def test_rolling_median_window():
     ]
     # 01-28 still sees 01-01 (28th day); 01-29 does not and has only 1200 s.
     assert cadence.rolling_median(per_ride) == [
-        {"date": "2030-01-01", "median_rpm": 63},
-        {"date": "2030-01-28", "median_rpm": 63},
+        {"date": "2030-01-01", "median_rpm": 62.5},
+        # 1000 s into the 1800 s of the 60 bin.
+        {"date": "2030-01-28", "median_rpm": 62.8},
     ]
     assert cadence.rolling_median(per_ride, min_seconds=1200)[2] == {
         "date": "2030-01-29",
-        "median_rpm": 103,
+        "median_rpm": 102.5,
     }
 
 

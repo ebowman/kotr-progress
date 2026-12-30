@@ -121,14 +121,19 @@ def _sum_bins(
     return {lower: round(seconds) for lower, seconds in totals.items()}
 
 
-def _median(totals: Mapping[int, int], hi: int, width: int) -> int | None:
-    """Midpoint (halves round up) of the bin holding the 50th-percentile second."""
+def _median(totals: Mapping[int, int], hi: int, width: int) -> float | None:
+    """Median rpm to one decimal place, or None without data.
+
+    Interpolates linearly within the bin holding the 50th-percentile second,
+    taking that bin's seconds as spread uniformly across its rpm range.
+    """
     total = sum(totals.values())
     running = 0
     for lower, seconds in totals.items():
         running += seconds
         if total and running * 2 >= total:
-            return (lower + min(lower + width, hi) + 1) // 2
+            share = (total / 2 - (running - seconds)) / seconds
+            return round(lower + share * (min(lower + width, hi) - lower), 1)
     return None
 
 

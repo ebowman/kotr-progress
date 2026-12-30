@@ -10,7 +10,7 @@ import os
 import sys
 import tempfile
 from collections.abc import Callable
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from kotr_progress import client, config, privacy, season
@@ -41,6 +41,10 @@ def build(
     cache = CadenceCache(cache_dir)
     seasons = []
     garmin = False
+    current = config.SEASONS[0]
+    current_bounds = season.window(current, today)
+    # days_to_event of the current season's latest row; None before it starts.
+    latest = (current_bounds[1] - current.event_date).days if current_bounds else None
     for spec in config.SEASONS:
         rides, wellness, duplicates, skipped, counted = [], [], 0, 0, []
         bounds = season.window(spec, today)
@@ -51,13 +55,20 @@ def build(
             counted = season.counted_rides(rides, *bounds)
             wellness = fetch_wellness(*bounds)
         garmin = garmin or season.uses_garmin(rides)
+        cadence, per_ride = _cadence(spec.label, counted, fetch_cadence, cache)
+        same_point = None
+        if spec != current and latest is not None:
+            same_point = season.cadence_same_point(
+                per_ride, spec.event_date + timedelta(days=latest)
+            )
         seasons.append(
             season.build_season(
                 spec,
                 today,
                 rides=rides,
                 wellness=wellness,
-                cadence=_cadence(spec.label, counted, fetch_cadence, cache),
+                cadence=cadence,
+                same_point=same_point,
                 duplicates_dropped=duplicates,
                 skipped_strava=skipped,
             )
@@ -71,8 +82,13 @@ def build(
     }
 
 
-def _cadence(label: str, rides: list[dict], fetch: FetchCadence, cache: CadenceCache) -> dict:
-    """Fetch and bin each ride's cadence, tolerating a few failed rides."""
+def _cadence(
+    label: str, rides: list[dict], fetch: FetchCadence, cache: CadenceCache
+) -> tuple[dict, list[tuple[str, dict]]]:
+    """Fetch and bin each ride's cadence, tolerating a few failed rides.
+
+    Returns the season's ``cadence`` object and the ``(date, bins)`` pairs behind it.
+    """
     per_ride = []
     without = failed = 0
     for ride in rides:
@@ -98,7 +114,7 @@ def _cadence(label: str, rides: list[dict], fetch: FetchCadence, cache: CadenceC
             without += 1
     if rides and failed / len(rides) > config.MAX_CADENCE_FAILURE_SHARE:
         raise BuildError(f"cadence failed for {failed} of {len(rides)} rides in {label}")
-    return season.cadence_summary(per_ride, without, failed)
+    return season.cadence_summary(per_ride, without, failed), per_ride
 
 
 def write_json(document: dict, path: Path) -> None:

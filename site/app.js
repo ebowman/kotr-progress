@@ -67,7 +67,7 @@ function decimalsFor(step) {
 }
 
 // A frame with gridlines, ticks and scales.
-function frame(width, height, { xDomain, yValues, fromZero, xTicks, xName, label }) {
+function frame(width, height, { xDomain, yValues, fromZero, xTicks, xName, yName, top = 12, label }) {
   let low = fromZero ? 0 : Math.min(...yValues);
   let high = Math.max(...yValues);
   if (!(high > low)) {
@@ -79,7 +79,7 @@ function frame(width, height, { xDomain, yValues, fromZero, xTicks, xName, label
   const yMax = ticks[ticks.length - 1];
   const decimals = decimalsFor(step);
   const left = 12 + 7 * Math.max(...ticks.map((t) => format(t, decimals).length));
-  const box = { left, right: width - 14, top: 12, bottom: height - 36 };
+  const box = { left, right: width - 14, top, bottom: height - 36 };
   const x = (v) => box.left + ((v - xDomain[0]) / (xDomain[1] - xDomain[0])) * (box.right - box.left);
   const y = (v) => box.bottom - ((v - yMin) / (yMax - yMin)) * (box.bottom - box.top);
   const node = svg("svg", {
@@ -95,6 +95,7 @@ function frame(width, height, { xDomain, yValues, fromZero, xTicks, xName, label
     node.append(svg("text", { x: x(value), y: box.bottom + 16, "text-anchor": "middle" }, text));
   }
   node.append(svg("text", { x: box.right, y: height - 4, "text-anchor": "end" }, xName));
+  if (yName) node.append(svg("text", { x: 0, y: 11 }, yName));
   return { node, x, y, box };
 }
 
@@ -137,13 +138,13 @@ function dayTicks(width) {
 }
 
 // Line chart over days to event. Draws this season last so it sits on top.
-function timeChart(width, { series, label, fromZero, today, dots = [], maxGap, height }) {
+function timeChart(width, { series, label, fromZero, today, dots = [], maxGap, height, yName }) {
   const values = [...series.flatMap((s) => s.points.map((p) => p[1])), ...dots.map((d) => d.y)]
     .filter(isNumber);
   if (!values.length) return el("p", { class: "note" }, "No data yet.");
   const chart = frame(width, height || Math.round(Math.min(280, Math.max(200, width * 0.55))), {
     xDomain: [X_MIN, X_MAX], yValues: values, fromZero, xTicks: dayTicks(width),
-    xName: "days to event", label,
+    xName: "days to event", label, yName, top: yName ? 24 : 12,
   });
   if (isNumber(today)) {
     const px = chart.x(today);
@@ -186,7 +187,7 @@ function smoothPath(points) {
 function densityChart(width, seasons, label) {
   const curves = seasons
     .map((s) => {
-      const cadence = s.season.cadence || {};
+      const cadence = s.cadence || {};
       const total = cadence.total_seconds;
       return {
         ...s,
@@ -197,9 +198,12 @@ function densityChart(width, seasons, label) {
     .filter((c) => c.points.length > 1);
   if (!curves.length) return null;
   const shares = curves.flatMap((c) => c.points.map((p) => p[1]));
+  // The median labels sit in rows above the plot, clear of its gridlines.
+  const top = 12 + 16 * curves.length;
   const chart = frame(width, Math.round(Math.min(300, Math.max(220, width * 0.4))), {
     xDomain: [40, 130],
-    yValues: [...shares, Math.max(...shares) * 1.5], // headroom for the median labels
+    yValues: shares,
+    top,
     fromZero: true,
     xTicks: [40, 60, 80, 100, 120].map((v) => [v, String(v)]),
     xName: "cadence, rpm (share of pedalling time, %)",
@@ -215,10 +219,10 @@ function densityChart(width, seasons, label) {
     if (!isNumber(curve.median)) return;
     const px = chart.x(curve.median);
     chart.node.append(
-      svg("line", { class: `marker median ${curve.cls}`, x1: px, x2: px, y1: chart.box.top + 34, y2: chart.box.bottom }), // below the labels
+      svg("line", { class: `marker median ${curve.cls}`, x1: px, x2: px, y1: chart.box.top, y2: chart.box.bottom }),
       // Labels sit on separate rows so close medians stay readable.
-      svg("text", { class: "label", x: chart.box.left + 4, y: chart.box.top + 10 + 16 * i },
-        `${curve.season.label} median ${curve.median} rpm`),
+      svg("text", { class: "label", x: chart.box.left, y: 11 + 16 * i },
+        `${curve.season.label} median ${format(curve.median, 1)} rpm`),
     );
   });
   return chart.node;
@@ -248,14 +252,14 @@ const METRICS = [
   { title: "Distance", key: "cum_km", total: "km", unit: "km", scale: 1 },
   { title: "Hours", key: "cum_minutes", total: "minutes", unit: "hours", scale: 1 / 60 },
   { title: "Energy", key: "cum_kj", total: "kj", unit: "kJ", scale: 1 },
-  { title: "Climbing", key: "cum_climb_m", total: "climb_m", unit: "m climbed", scale: 1 },
+  { title: "Climbing", key: "cum_climb_m", total: "climb_m", unit: "m", scale: 1 },
   { title: "Rides", key: null, total: "sessions", unit: "rides", scale: 1 },
 ];
 
 function comparison(now, before, unit) {
   const difference = Math.round(now) - Math.round(before);
   if (!difference) return "level with last year at this point";
-  const amount = `${format(Math.abs(difference))} ${unit === "m climbed" ? "m" : unit}`;
+  const amount = `${format(Math.abs(difference))} ${unit}`;
   return `${amount} ${difference > 0 ? "ahead of" : "behind"} last year at this point`;
 }
 
@@ -293,7 +297,7 @@ function cumulativePanel(redraws, seasons, metric, figure, today) {
   }));
   const label = `Cumulative ${metric.title.toLowerCase()} by days to event. `
     + `This season ${figure.text}, ${figure.words}.`;
-  const unit = { km: " (km)", kJ: " (kJ)", "m climbed": " (m)" }[metric.unit] || "";
+  const unit = { km: " (km)", kJ: " (kJ)", m: " (m)" }[metric.unit] || "";
   return chartPanel(redraws, `${metric.title}, cumulative${unit}`, null, seasons, (width) => timeChart(width, { series, label, fromZero: true, today }));
 }
 
@@ -330,11 +334,16 @@ function efDots(season) {
 }
 
 function cadencePanel(redraws, seasons, today) {
-  const has = (s) => s.season.cadence && s.season.cadence.total_seconds > 0;
-  const words = seasons.map((s) => has(s)
-    ? `${s.season.label} median ${s.season.cadence.median_rpm} rpm`
+  // Last season is compared up to the same point when the data has that.
+  const shown = seasons.map((s) => {
+    const samePoint = s.cls === "before" ? s.season.cadence_same_point : null;
+    return { ...s, samePoint: Boolean(samePoint), cadence: samePoint || s.season.cadence };
+  });
+  const has = (s) => s.cadence && s.cadence.total_seconds > 0;
+  const words = shown.map((s) => has(s)
+    ? `${s.season.label}${s.samePoint ? " (up to the same point)" : ""} median ${format(s.cadence.median_rpm, 1)} rpm`
     : `${s.season.label} no cadence data`).join(", ");
-  const missing = seasons.filter((s) => !has(s))
+  const missing = shown.filter((s) => !has(s))
     .map((s) => el("p", { class: "note" }, `${s.season.label}: no cadence data.`));
   const trend = seasons.map((s) => {
     const event = dayNumber(s.season.event_date);
@@ -344,16 +353,23 @@ function cadencePanel(redraws, seasons, today) {
         .map((p) => [dayNumber(p.date) - event, p.median_rpm]),
     };
   });
+  const latest = seasons.map((s, i) => {
+    const point = lastOf(trend[i].points.filter(([day, value]) => day <= today && isNumber(value)));
+    return `${s.season.label}: ${point ? `${format(point[1], 1)} rpm` : "no figure"}`;
+  }).join(", ");
+  const before = shown.find((s) => s.cls === "before" && has(s));
+  const compared = !before ? ""
+    : `: this season so far against ${before.samePoint ? "last season up to the same point" : "the whole of last season"}`;
   return chartPanel(redraws, "Cadence",
-    "Share of pedalling time at each cadence, then the 28-day median over time.", seasons, (width) => {
-      const density = densityChart(width, seasons, `Cadence distribution. ${words}.`);
+    `Share of pedalling time at each cadence${compared}. Then the 28-day median over time.`, seasons, (width) => {
+      const density = densityChart(width, shown, `Cadence distribution. ${words}.`);
       if (!density) return el("p", { class: "note" }, "No cadence data.");
       return [
         ...missing,
         density,
         timeChart(width, {
-          series: trend, label: `28-day median cadence by days to event. ${words}.`,
-          fromZero: false, today, maxGap: ROLLING_GAP_DAYS, height: 170,
+          series: trend, label: `28-day median cadence by days to event. Latest at this point, ${latest}.`,
+          fromZero: false, today, maxGap: ROLLING_GAP_DAYS, height: 180, yName: "rpm",
         }),
       ];
     });
@@ -527,7 +543,7 @@ function render(data) {
   document.getElementById("footer").replaceChildren(...[
     el("span", {}, "Source: Intervals.icu"),
     ...list(data.credits).map((credit) => el("span", {}, credit)),
-    el("span", {}, `Updated ${data.generated_date}`),
+    el("span", {}, `Updated ${niceDate(data.generated_date)}`),
     webLink(page.repo_url, "Code on GitHub"),
   ].filter(Boolean));
 

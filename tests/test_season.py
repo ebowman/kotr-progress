@@ -193,3 +193,21 @@ def test_garmin_detection():
     assert season.uses_garmin([{"source": "GARMIN_CONNECT"}])
     assert season.uses_garmin([{"device_name": "GARMIN Edge"}])
     assert not season.uses_garmin([{"source": "UPLOAD", "device_name": None}])
+
+
+def test_cadence_same_point_includes_the_cutoff_day_only_up_to_it():
+    per_ride = [
+        ("2025-12-10", {80: 100}),
+        ("2025-12-29", {90: 300}),
+        ("2025-12-30", {100: 5000}),
+    ]
+    result = season.cadence_same_point(per_ride, date(2025, 12, 29))
+    assert result["total_seconds"] == 400
+    assert result["median_rpm"] == 91.7
+    assert {b["rpm"]: b["seconds"] for b in result["bins"] if b["seconds"]} == {80: 100, 90: 300}
+    assert set(result) == {"bins", "median_rpm", "total_seconds"}
+
+
+@pytest.mark.parametrize("per_ride", [[], [("2026-01-01", {80: 100})]])
+def test_cadence_same_point_without_rides_by_the_cutoff(per_ride):
+    assert season.cadence_same_point(per_ride, date(2025, 12, 29)) is None

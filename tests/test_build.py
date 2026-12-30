@@ -108,7 +108,7 @@ def test_document_matches_readme_schema(tmp_path, capsys):
     assert current["rows"][1]["ef"] == 1.38
     assert current["rows"][0]["fitness"] == 41
     assert current["rows"][-1]["eftp"] == 251
-    assert current["cadence"]["median_rpm"] == 88
+    assert current["cadence"]["median_rpm"] == 87.5
     assert current["cadence"]["total_seconds"] == 2000
     printed = capsys.readouterr().out
     assert "KOTR27: rides kept 1, duplicates dropped 0" in printed
@@ -137,6 +137,32 @@ def test_duplicates_counted_and_garmin_credit():
     assert document["credits"] == ["Data from Garmin"]
 
 
+def test_cadence_same_point_cut_off():
+    # 30 Dec 2026 is 142 days before the event; 142 days before 29 May 2026 is 7 Jan.
+    rides = [
+        ride("act1", "2026-01-07"),
+        ride("act2", "2026-01-08"),
+        ride("act3", "2026-12-02"),
+    ]
+    streams = {"act2": [100] * 3000}
+    current, previous = build.build(TODAY, **fetchers(rides, streams))["seasons"]
+    assert current["cadence_same_point"] is None
+    assert previous["cadence"]["total_seconds"] == 5000
+    assert previous["cadence_same_point"]["total_seconds"] == 2000
+    assert previous["cadence_same_point"]["median_rpm"] == 87.5
+
+
+@pytest.mark.parametrize(
+    "today, day",
+    [(TODAY, "2026-01-08"), (date(2026, 11, 30), "2025-12-10")],
+    ids=["no previous rides by then", "current season not started"],
+)
+def test_cadence_same_point_absent(today, day):
+    previous = build.build(today, **fetchers([ride("act1", day)]))["seasons"][1]
+    assert previous["cadence"]["total_seconds"] == 2000
+    assert previous["cadence_same_point"] is None
+
+
 def test_cadence_missing_failing_and_cache(tmp_path):
     rides = [ride(f"act{n}", f"2026-12-{n:02d}") for n in range(1, 7)]
     streams = {"act1": [], "act2": IntervalsError("boom")}
@@ -149,8 +175,8 @@ def test_cadence_missing_failing_and_cache(tmp_path):
     assert first["rides_without_cadence"] == 1
     assert first["rides_failed"] == 1
     assert first["total_seconds"] == 8000
-    assert first["monthly"] == [{"month": "2026-12", "median_rpm": 88, "seconds": 8000}]
-    assert first["rolling"][0] == {"date": "2026-12-03", "median_rpm": 88}
+    assert first["monthly"] == [{"month": "2026-12", "median_rpm": 87.5, "seconds": 8000}]
+    assert first["rolling"][0] == {"date": "2026-12-03", "median_rpm": 87.5}
     assert (tmp_path / "act3.json").exists()
 
     calls.clear()
