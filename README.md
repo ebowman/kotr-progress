@@ -66,7 +66,8 @@ Only the repository owner can do these steps:
 
 The workflow then runs daily at 00:30 UTC; GitHub may start scheduled runs
 late. To run it by hand, open the Actions tab, choose "Daily update" and press
-"Run workflow", or use `gh workflow run update.yml`.
+"Run workflow", or use `gh workflow run update.yml`. A manual run from a branch other than
+`main` builds and tests but neither publishes nor commits.
 
 ## JSON schema
 
