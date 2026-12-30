@@ -1,10 +1,11 @@
 from datetime import date, timedelta
 
+import fixed_config
 import pytest
 
-from kotr_progress import config, season
+from kotr_progress import season
 
-CURRENT, PREVIOUS = config.SEASONS
+CURRENT, PREVIOUS = fixed_config.SEASONS
 TODAY = date(2026, 12, 30)
 
 
@@ -45,7 +46,7 @@ def by_date(result):
     return {row["date"]: row for row in result["rows"]}
 
 
-@pytest.mark.parametrize("spec", config.SEASONS, ids=lambda s: s.label)
+@pytest.mark.parametrize("spec", fixed_config.SEASONS, ids=lambda s: s.label)
 def test_alignment(spec):
     rows = build(spec, today=date(2027, 6, 30))["rows"]
     aligned = {row["days_to_event"]: row["date"] for row in rows}
