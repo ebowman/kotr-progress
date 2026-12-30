@@ -101,7 +101,13 @@ def test_document_matches_readme_schema(tmp_path, capsys):
     assert set(key_paths(document)) == readme_paths()
     assert document["schema_version"] == 1
     assert document["generated_date"] == "2026-12-30"
-    assert document["page"] == config.PAGE
+    assert document["page"] == {
+        **config.PAGE,
+        "ef_rolling_days": 28,
+        "power_rolling_days": 42,
+        "cadence_rolling_days": 28,
+        "notes": list(config.PAGE_NOTES),
+    }
     assert document["credits"] == []
     current, previous = document["seasons"]
     assert [current["label"], previous["label"]] == ["KOTR27", "KOTR 2026"]
@@ -319,3 +325,25 @@ def test_deleted_page_links_are_published_empty(monkeypatch):
     monkeypatch.delitem(config.PAGE, "repo_url")
     page = build.build(TODAY, **fetchers())["page"]
     assert page["fundraising_url"] == page["repo_url"] == ""
+
+
+def test_page_follows_the_settings(monkeypatch):
+    monkeypatch.setattr(config, "EF_ROLLING_DAYS", 21)
+    monkeypatch.setattr(config, "POWER_ROLLING_DAYS", 30)
+    note = {"panel": "fitness", "text": "An edited note."}
+    monkeypatch.setattr(config, "PAGE_NOTES", (note,))
+    page = build.build(TODAY, **fetchers())["page"]
+    assert page["ef_rolling_days"] == 21
+    assert page["power_rolling_days"] == 30
+    assert page["notes"] == [note]
+    monkeypatch.setattr(config, "PAGE_NOTES", ())
+    assert build.build(TODAY, **fetchers())["page"]["notes"] == []
+
+
+def test_privacy_check_covers_note_text(monkeypatch, tmp_path, capsys):
+    note = {"panel": "power", "text": "Ask rider@example.org"}
+    monkeypatch.setattr(config, "PAGE_NOTES", (note,))
+    code, out = run(tmp_path, fetchers())
+    assert code == 1
+    assert not out.exists()
+    assert "$.page.notes[0].text: email address" in capsys.readouterr().err

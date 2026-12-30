@@ -23,6 +23,14 @@ PAGE = {
     "repo_url": "https://github.com/ebowman/kotr-progress",
 }
 
+PAGE_NOTES = (
+    {
+        "panel": "power",
+        "text": "Power meter changed in December 2025; "
+        "earlier figures read high and are outside this window.",
+    },
+)
+
 EF_MIN_MINUTES = 40
 EF_MAX_VARIABILITY_INDEX = 1.05
 EF_MAX_INTENSITY = 0.75

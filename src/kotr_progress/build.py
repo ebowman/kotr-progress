@@ -14,6 +14,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from kotr_progress import client, config, privacy, season
+from kotr_progress.cadence import WINDOW_DAYS as CADENCE_WINDOW_DAYS
 from kotr_progress.cadence import CadenceCache, bin_cadence
 from kotr_progress.client import AuthError, ClientConfigError, IntervalsError
 from kotr_progress.power import ride_bests
@@ -84,10 +85,22 @@ def build(
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_date": today.isoformat(),
-        # A deleted link is published as an empty one, which the page leaves out.
-        "page": {**config.PAGE, **{k: config.PAGE.get(k, "") for k in OPTIONAL_LINKS}},
+        "page": page_meta(),
         "seasons": seasons,
         "credits": ["Data from Garmin"] if garmin else [],
+    }
+
+
+def page_meta() -> dict:
+    """The ``page`` object: the page's text and the settings its wording needs."""
+    return {
+        **config.PAGE,
+        # A deleted link is published as an empty one, which the page leaves out.
+        **{k: config.PAGE.get(k, "") for k in OPTIONAL_LINKS},
+        "ef_rolling_days": config.EF_ROLLING_DAYS,
+        "power_rolling_days": config.POWER_ROLLING_DAYS,
+        "cadence_rolling_days": CADENCE_WINDOW_DAYS,
+        "notes": [{"panel": n["panel"], "text": n["text"]} for n in config.PAGE_NOTES],
     }
 
 

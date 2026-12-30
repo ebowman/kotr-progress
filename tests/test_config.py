@@ -33,6 +33,13 @@ def test_page():
     assert privacy.validate({"page": config.PAGE}) == []
 
 
+def test_page_notes():
+    for note in config.PAGE_NOTES:
+        assert isinstance(note["panel"], str)
+        assert isinstance(note["text"], str) and note["text"].strip()
+    assert privacy.validate({"page": {"notes": list(config.PAGE_NOTES)}}) == []
+
+
 def test_rules():
     assert 0 <= config.EF_MIN_INTENSITY < config.EF_MAX_INTENSITY <= 2
     assert config.EF_MIN_MINUTES >= 0

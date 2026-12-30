@@ -22,6 +22,14 @@ def test_sample_builds_and_validates(tmp_path):
     assert document == sample.document()  # seeded, so repeatable
 
 
+def test_sample_page_settings():
+    page = sample.document()["page"]
+    assert page["ef_rolling_days"] == fixed_config.EF_ROLLING_DAYS
+    assert page["power_rolling_days"] == fixed_config.POWER_ROLLING_DAYS
+    assert page["cadence_rolling_days"] == 28
+    assert page["notes"] == list(fixed_config.PAGE_NOTES)
+
+
 def test_sample_ignores_a_third_season(monkeypatch, capsys):
     expected = sample.document()
     third = config.Season("A", fixed_config.SEASONS[1].event_date.replace(year=2025),

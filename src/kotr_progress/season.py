@@ -128,6 +128,7 @@ def build_season(
     wellness_by_date = {str(record.get("id")): record for record in wellness}
 
     rows = []
+    ef_key = f"ef_rolling_{config.EF_ROLLING_DAYS}d"
     totals = dict.fromkeys(_TOTALS, 0.0)
     sessions = 0
     longest_km = biggest_climb = 0.0
@@ -157,7 +158,7 @@ def build_season(
                 "longest_ride_km_so_far": round(longest_km, 1),
                 "biggest_climb_day_m_so_far": round(biggest_climb),
                 "ef": _day_ef(ef_rides, day["date"]),
-                "ef_rolling_28d": _rolling_ef(ef_rides, current),
+                ef_key: _rolling_ef(ef_rides, current),
                 "fitness": _rounded(record.get("ctl")),
             }
         )

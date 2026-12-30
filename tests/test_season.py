@@ -3,7 +3,7 @@ from datetime import date, timedelta
 import fixed_config
 import pytest
 
-from kotr_progress import season
+from kotr_progress import config, season
 
 CURRENT, PREVIOUS = fixed_config.SEASONS
 TODAY = date(2026, 12, 30)
@@ -171,6 +171,20 @@ def test_rolling_ef_needs_three_rides_in_28_days():
     assert rows["2026-12-03"]["ef_rolling_28d"] == 1.35
     assert rows["2026-12-28"]["ef_rolling_28d"] == 1.35  # window starts 1 Dec
     assert rows["2026-12-29"]["ef_rolling_28d"] is None
+
+
+def test_rolling_ef_key_and_window_follow_config(monkeypatch):
+    monkeypatch.setattr(config, "EF_ROLLING_DAYS", 21)
+    rides = [
+        ride("2026-12-01", "a", icu_efficiency_factor=1.2),
+        ride("2026-12-02", "b", icu_efficiency_factor=1.3),
+        ride("2026-12-03", "c", icu_efficiency_factor=1.55),
+    ]
+    rows = by_date(build(rides=rides))
+    assert all("ef_rolling_21d" in row for row in rows.values())
+    assert not any("ef_rolling_28d" in row for row in rows.values())
+    assert rows["2026-12-21"]["ef_rolling_21d"] == 1.35  # window starts 1 Dec
+    assert rows["2026-12-22"]["ef_rolling_21d"] is None
 
 
 def test_fitness_is_taken_per_day():

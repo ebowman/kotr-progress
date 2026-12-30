@@ -24,6 +24,17 @@ PAGE = {
     "repo_url": "https://github.com/ebowman/kotr-progress",
 }
 
+# Extra notes printed under a panel, as {"panel": id, "text": text}. The ids are
+# distance, hours, energy, climbing, efficiency, fitness, power, cadence and
+# calendar; a note with any other id is not shown. () means no notes.
+PAGE_NOTES = (
+    {
+        "panel": "power",
+        "text": "Power meter changed in December 2025; "
+        "earlier figures read high and are outside this window.",
+    },
+)
+
 # A ride counts for the efficiency factor only if it is steady endurance riding.
 EF_MIN_MINUTES = 40
 EF_MAX_VARIABILITY_INDEX = 1.05

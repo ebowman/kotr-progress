@@ -99,14 +99,17 @@ Edit `src/kotr_progress/config.py`.
   of the event (day 0), and `first_date` is the first day counted.
 - `PAGE`: `title`, `subtitle`, `fundraising_url` (`""` removes the button) and
   `repo_url` (the "Code on GitHub" link).
+- `PAGE_NOTES`: notes printed under a panel, each
+  `{"panel": ..., "text": ...}`. The panel ids are `distance`, `hours`,
+  `energy`, `climbing`, `efficiency`, `fitness`, `power`, `cadence` and
+  `calendar`. **Delete or rewrite the default note**: it is about the original
+  owner's power meter. `()` means no notes.
 
-Things that are fixed elsewhere and must agree with `SEASONS`:
-
-- The charts run from day -171 to day +2 (`X_MIN` and `X_MAX` in
-  `site/app.js`). Set `first_date` 171 days before `event_date`, or change
-  `X_MIN` to match your window. Give both seasons the same length.
-- `EVENT_EXTRA_DAYS` (2, for a three-day event) is the number of event days
-  after day 0. If you change it, change `X_MAX` too.
+The charts' days-to-event range follows the data, from the earliest `first_date`
+to the last day with a row, so give both seasons the same length.
+`EVENT_EXTRA_DAYS` (2, for a three-day event) is the number of event days after
+day 0. With one season, the range ends at the latest day so far (at least the
+event day).
 
 One season works: delete the second entry, and the page shows it on its own,
 with "no figure from last year for this point" under the totals. More than two
@@ -132,15 +135,15 @@ In your copy, either update the tests or delete the "Test" step from
 | `POWER_ROLLING_DAYS` | 42 | trailing window of the best-power lines |
 | `MAX_STREAM_FAILURE_SHARE` | 0.2 | share of failed ride downloads that fails the build |
 
-The page text says "28-day" and "6 weeks", and `site/app.js` reads fields ending
-`_42d`. If you change `POWER_ROLLING_DAYS`, change those names in `app.js` as
-well, or the power panel reports no data.
+The page's wording follows `EF_ROLLING_DAYS` and `POWER_ROLLING_DAYS`, and the
+rolling efficiency and best-power field names end in the number of days (`_28d`
+and `_42d` by default).
 
 Settings that live in other files:
 
 - cadence bins: `LO_RPM` (40), `HI_RPM` (130), `WIDTH_RPM` (5), `MIN_SECONDS`
-  and `WINDOW_DAYS` in `src/kotr_progress/cadence.py`. The cadence chart's axis
-  is fixed at 40-130 with 5 rpm bins in `site/app.js`. Delete `raw/cadence`
+  and `WINDOW_DAYS` in `src/kotr_progress/cadence.py`. The page takes the
+  cadence axis and the median's wording from the built file. Delete `raw/cadence`
   after changing the bins, and raise `CadenceCache.VERSION` so that the
   workflow's cache is not reused.
 - power-best windows: `WINDOWS` in `src/kotr_progress/power.py`. The names
@@ -174,9 +177,8 @@ On failure the command exits non-zero and leaves an existing file as it was.
 
 - Title, subtitle, fundraising link and code link: `PAGE` in `config.py`
   (step 6). Rebuild to see them.
-- Panel headings and notes: the strings in `site/app.js`. **Delete or rewrite
-  the note beginning "Power meter changed in December 2025"** in `powerPanel`;
-  it is about the original owner's equipment.
+- Notes under the panels: `PAGE_NOTES` in `config.py` (step 6).
+- Panel headings and built-in explanations: the strings in `site/app.js`.
 - Footer and credits: the end of `render` in `site/app.js` ("Source:
   Intervals.icu", the credits and "Code on GitHub").
 - Loading and error messages: `site/index.html` and `main` in `site/app.js`.
@@ -374,11 +376,17 @@ efficiency factor, a variability index of at most 1.05 and an intensity from
 | --- | --- | --- |
 | `schema_version` | integer | 1 |
 | `generated_date` | date | day the file was built |
-| `page` | object | page text |
+| `page` | object | page text and settings |
 | `page.title` | string |  |
 | `page.subtitle` | string |  |
 | `page.fundraising_url` | string | URL |
 | `page.repo_url` | string | URL of the source code |
+| `page.ef_rolling_days` | integer | `EF_ROLLING_DAYS`, days; suffix of the rolling efficiency field |
+| `page.power_rolling_days` | integer | `POWER_ROLLING_DAYS`, days; suffix of the best-power rolling fields |
+| `page.cadence_rolling_days` | integer | trailing window of `cadence.rolling`, days |
+| `page.notes` | object[] | from `PAGE_NOTES`; may be empty |
+| `page.notes[].panel` | string | id of the panel the note goes under |
+| `page.notes[].text` | string | the note |
 | `credits` | string[] | `Data from Garmin` if any kept ride came from Garmin, else empty |
 | `seasons` | object[] | current season first |
 | `seasons[].label` | string |  |
@@ -456,7 +464,7 @@ efficiency factor, a variability index of at most 1.05 and an intensity from
 | `seasons[].rows[].longest_ride_km_so_far` | number | km, single ride |
 | `seasons[].rows[].biggest_climb_day_m_so_far` | integer | metres, single day |
 | `seasons[].rows[].ef` | number or null | time-weighted mean of the day's steady rides |
-| `seasons[].rows[].ef_rolling_28d` | number or null | mean of steady rides in the last 28 days; null below 3 rides |
+| `seasons[].rows[].ef_rolling_28d` | number or null | named `ef_rolling_<N>d`, `N` being `page.ef_rolling_days` (28 by default): mean of steady rides in the last `N` days; null below 3 rides |
 | `seasons[].rows[].fitness` | integer or null | Intervals.icu fitness (CTL) |
 
 Best power is the highest mean over 5, 20 or 60 minutes of a ride, assuming one
