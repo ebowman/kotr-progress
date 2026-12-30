@@ -21,6 +21,7 @@ PAGE = {
     "title": "Eric Bowman · King of the Road 2027",
     "subtitle": "Raising funds for MCF / Doctors Without Borders",
     "fundraising_url": "https://donate.justgiving.com/page/eric-bowman-kotr27",
+    "repo_url": "https://github.com/ebowman/kotr-progress",
 }
 
 # A ride counts for the efficiency factor only if it is steady endurance riding.

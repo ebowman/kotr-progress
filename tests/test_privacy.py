@@ -76,6 +76,11 @@ def test_allows_other_pairs(value):
     assert privacy.validate({"a": value}) == []
 
 
+def test_allows_the_page_urls():
+    assert config.PAGE["repo_url"] == "https://github.com/ebowman/kotr-progress"
+    assert privacy.validate({"page": config.PAGE}) == []
+
+
 def test_rejects_athlete_id_value():
     assert ATHLETE_ID not in rejected(ATHLETE_ID, "athlete id or API key")
 

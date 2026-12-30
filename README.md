@@ -34,14 +34,33 @@ own data). Strava is never used.
 
 Data from Garmin
 
-## How the daily job works
+## How the daily update works
 
-This describes the planned design.
+The GitHub Actions workflow `.github/workflows/update.yml` runs once a day. It
+runs the tests, reads the Intervals.icu API with the key held in the repository
+secrets, builds `data/progress.json`, runs the privacy check and deploys `site/`
+plus that file to GitHub Pages. The data is only deployed, never committed or
+pushed. If any step fails, nothing is deployed and the previous page stays
+live.
 
-1. A GitHub Action runs once a day.
-2. It reads the Intervals.icu API using an API key held in a repository secret.
-3. It writes `data/progress.json`.
-4. A static page under `site/` draws charts from that file.
+The published page is <https://ebowman.github.io/kotr-progress/>.
+
+Figures derived from each ride's streams are kept in the Actions cache, so that
+a ride is normally fetched only once.
+
+## Setup
+
+Only the repository owner can do these steps:
+
+1. In Intervals.icu, create an API key under Settings > Developer.
+2. In the GitHub repository, under Settings > Secrets and variables > Actions,
+   add the repository secrets `INTERVALS_API_KEY` (the key) and
+   `INTERVALS_ATHLETE_ID` (your Intervals.icu athlete id).
+3. Under Settings > Pages, set the source to "GitHub Actions".
+
+The workflow then runs daily at 00:30 UTC; GitHub may start scheduled runs
+late. To run it by hand, open the Actions tab, choose "Daily update" and press
+"Run workflow", or use `gh workflow run update.yml`.
 
 ## JSON schema
 
@@ -63,6 +82,7 @@ most 0.75.
 | `page.title` | string |  |
 | `page.subtitle` | string |  |
 | `page.fundraising_url` | string | URL |
+| `page.repo_url` | string | URL of the source code |
 | `credits` | string[] | `Data from Garmin` if any kept ride came from Garmin, else empty |
 | `seasons` | object[] | current season first |
 | `seasons[].label` | string |  |
