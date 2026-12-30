@@ -1,7 +1,8 @@
 """Reject documents holding excluded data: ``python -m kotr_progress.privacy FILE``.
 
-A denylist: new fields, dates and ride names pass. Problems give the JSON path
-and the rule broken, never the offending value.
+A denylist: new fields, dates and ride names pass. So do long words in the path of
+a URL written in ``config.PAGE``. Problems give the JSON path and the rule broken,
+never the offending value.
 """
 
 import argparse
@@ -11,6 +12,9 @@ import re
 import sys
 from decimal import Decimal
 from pathlib import Path
+from urllib.parse import urlsplit
+
+from kotr_progress import config
 
 # Forbidden anywhere inside a key, ignoring case.
 KEY_SUBSTRINGS = (
@@ -40,23 +44,50 @@ def validate(obj: object) -> list[str]:
     """Return the problems found in a JSON-like object; empty means it is fine."""
     secrets = {os.environ[name] for name in ENV_SECRETS if os.environ.get(name)}
     problems: list[str] = []
-    _check(obj, "$", False, secrets, problems)
+    _check(obj, "$", False, secrets, _page_urls(secrets), problems)
     return problems
 
 
-def _check(value: object, path: str, is_name: bool, secrets: set, problems: list) -> None:
+def _page_urls(secrets: set) -> set[str]:
+    """The ``config.PAGE`` URLs excused from the secret rule, as exact strings.
+
+    Only the path may hold something that looks like a secret: a URL with such a
+    run in its host, user part, query or fragment is not excused, nor is one
+    containing the athlete id or API key.
+    """
+    urls = set()
+    for value in config.PAGE.values():
+        if not isinstance(value, str):
+            continue
+        try:
+            parts = urlsplit(value)
+        except ValueError:
+            continue
+        if (
+            parts.scheme in ("http", "https")
+            and parts.hostname
+            and not any(_has_token(p) for p in (parts.netloc, parts.query, parts.fragment))
+            and not any(secret in value for secret in secrets)
+        ):
+            urls.add(value)
+    return urls
+
+
+def _check(
+    value: object, path: str, is_name: bool, secrets: set, urls: set, problems: list
+) -> None:
     if isinstance(value, dict):
         for key, item in value.items():
             lowered = str(key).lower()
             child = f"{path}.{key}"
             if _forbidden_key(lowered):
                 problems.append(f"{child}: forbidden key")
-            _check(item, child, lowered == "name", secrets, problems)
+            _check(item, child, lowered == "name", secrets, urls, problems)
     elif isinstance(value, (list, tuple)):
         if _is_coordinate_pair(value):
             problems.append(f"{path}: looks like a coordinate pair")
         for index, item in enumerate(value):
-            _check(item, f"{path}[{index}]", False, secrets, problems)
+            _check(item, f"{path}[{index}]", False, secrets, urls, problems)
     else:
         # Ride names are free text: only emails and our own secrets are refused.
         free_text = is_name and isinstance(value, str)
@@ -65,7 +96,7 @@ def _check(value: object, path: str, is_name: bool, secrets: set, problems: list
                 problems.append(f"{path}: timestamp with a time of day")
             if _EMAIL.search(value):
                 problems.append(f"{path}: email address")
-            if not free_text and any(_looks_secret(t) for t in _TOKEN.findall(value)):
+            if not free_text and value not in urls and _has_token(value):
                 problems.append(f"{path}: looks like an API key or secret")
         if free_text:
             if any(secret in value for secret in secrets):
@@ -78,6 +109,11 @@ def _forbidden_key(key: str) -> bool:
     return any(part in key for part in KEY_SUBSTRINGS) or not KEY_TOKENS.isdisjoint(
         key.split("_")
     )
+
+
+def _has_token(text: str) -> bool:
+    """Whether ``text`` holds a long run that looks like a key or secret."""
+    return any(_looks_secret(t) for t in _TOKEN.findall(text))
 
 
 def _looks_secret(token: str) -> bool:

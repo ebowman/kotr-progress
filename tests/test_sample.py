@@ -1,6 +1,8 @@
 import json
 
-from kotr_progress import privacy, sample
+import fixed_config
+
+from kotr_progress import config, privacy, sample
 
 
 def test_sample_builds_and_validates(tmp_path):
@@ -18,3 +20,12 @@ def test_sample_builds_and_validates(tmp_path):
         latest = season["power_bests"]["rolling"][-1]
         assert latest["best_5min_42d"] >= latest["best_20min_42d"] >= latest["best_60min_42d"]
     assert document == sample.document()  # seeded, so repeatable
+
+
+def test_sample_ignores_a_third_season(monkeypatch, capsys):
+    expected = sample.document()
+    third = config.Season("A", fixed_config.SEASONS[1].event_date.replace(year=2025),
+                          fixed_config.SEASONS[1].first_date.replace(year=2024))
+    monkeypatch.setattr(config, "SEASONS", (*fixed_config.SEASONS, third))
+    assert sample.document() == expected
+    assert capsys.readouterr().err == "ignoring seasons beyond the first two: A\n"

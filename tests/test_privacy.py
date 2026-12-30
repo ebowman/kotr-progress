@@ -134,3 +134,62 @@ def test_command_line(tmp_path, capsys, text, code):
     path.write_text(text, encoding="utf-8")
     assert privacy.main([str(path)]) == code
     assert bool(capsys.readouterr().err) == bool(code)
+
+
+LONG_SLUG = "jane-doe-rides-the-alps-2028"
+LONG_URL = f"https://www.justgiving.com/page/{LONG_SLUG}"
+KEY = "a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6"
+SECRET_RULE = "looks like an API key or secret"
+
+
+@pytest.mark.parametrize("name", ["fundraising_url", "repo_url", "another_url"])
+def test_allows_a_long_configured_url_anywhere(monkeypatch, name):
+    monkeypatch.setitem(config.PAGE, name, LONG_URL)
+    assert privacy.validate({"page": config.PAGE, "elsewhere": [LONG_URL]}) == []
+
+
+@pytest.mark.parametrize(
+    "value",
+    [LONG_SLUG, f"see {LONG_URL}", f"{LONG_URL}/", LONG_URL.replace("https", "http"), KEY],
+)
+def test_only_the_exact_configured_url_is_excused(monkeypatch, value):
+    monkeypatch.setitem(config.PAGE, "fundraising_url", LONG_URL)
+    assert privacy.validate({"unexpected": value}) == [f"$.unexpected: {SECRET_RULE}"]
+
+
+@pytest.mark.parametrize("value", [KEY, f"page/{KEY}", f"ftp://example.org/{KEY}"])
+def test_rejects_a_key_in_page_that_is_not_a_web_url(monkeypatch, value):
+    monkeypatch.setitem(config.PAGE, "fundraising_url", value)
+    assert privacy.validate({"page": config.PAGE}) == [f"$.page.fundraising_url: {SECRET_RULE}"]
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        f"https://example.org/p?token={KEY}",
+        f"https://example.org/p#{KEY}",
+        f"https://{KEY}.example.org/p",
+        f"https://example.org/{LONG_SLUG}?token={KEY}",
+    ],
+)
+def test_a_configured_url_with_a_key_outside_its_path_is_rejected(monkeypatch, url):
+    monkeypatch.setitem(config.PAGE, "fundraising_url", url)
+    assert privacy.validate({"page": config.PAGE}) == [f"$.page.fundraising_url: {SECRET_RULE}"]
+
+
+def test_a_configured_url_holding_the_api_key_is_rejected(monkeypatch):
+    monkeypatch.setenv("INTERVALS_API_KEY", KEY)
+    monkeypatch.setitem(config.PAGE, "fundraising_url", f"https://example.org/{KEY}")
+    assert privacy.validate({"page": config.PAGE}) == [f"$.page.fundraising_url: {SECRET_RULE}"]
+
+
+@pytest.mark.parametrize(
+    "url, rule",
+    [
+        ("https://example.org/someone@example.com", "email address"),
+        ("https://example.org/2026-12-30T10:15", "timestamp with a time of day"),
+    ],
+)
+def test_other_rules_still_apply_to_a_configured_url(monkeypatch, url, rule):
+    monkeypatch.setitem(config.PAGE, "fundraising_url", url)
+    assert privacy.validate({"a": url}) == [f"$.a: {rule}"]

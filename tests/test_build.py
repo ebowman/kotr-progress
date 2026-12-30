@@ -3,6 +3,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+import fixed_config
 import pytest
 
 from kotr_progress import build, config
@@ -261,3 +262,60 @@ def test_failed_rename_keeps_old_file_and_removes_temporary(tmp_path, monkeypatc
         build.write_json({"a": 1}, out)
     assert out.read_text(encoding="utf-8") == "old"
     assert [p.name for p in tmp_path.iterdir()] == ["progress.json"]
+
+
+@pytest.mark.parametrize("skipped", [0, 3])
+def test_summary_shows_skipped_strava(skipped):
+    lines = build.summary(build.build(TODAY, **fetchers(skipped=skipped))).splitlines()
+    assert len(lines) == 2
+    assert all(f", skipped Strava {skipped}, " in line for line in lines)
+
+
+THREE_SEASONS = (
+    *fixed_config.SEASONS,
+    config.Season("A", date(2025, 5, 30), date(2024, 12, 10)),
+)
+
+
+def recording(fakes):
+    """``fakes`` with the oldest day of every dated fetch recorded."""
+    calls = []
+    for name in ("fetch_activities", "fetch_wellness"):
+        inner = fakes[name]
+        fakes[name] = lambda old, new, inner=inner: calls.append(old) or inner(old, new)
+    return calls
+
+
+@pytest.mark.parametrize("extra, labels", [(("A",), "A"), (("A", "B"), "A, B")])
+def test_seasons_beyond_the_second_are_ignored(monkeypatch, capsys, extra, labels):
+    third = THREE_SEASONS[2]
+    seasons = (*fixed_config.SEASONS, *(third._replace(label=label) for label in extra))
+    monkeypatch.setattr(config, "SEASONS", seasons)
+    fakes = fetchers([ride("old", "2025-01-10"), ride("act2", "2026-12-02")])
+    calls = recording(fakes)
+    streamed = []
+    inner = fakes["fetch_streams"]
+    fakes["fetch_streams"] = lambda ident: streamed.append(ident) or inner(ident)
+    document = build.build(TODAY, **fakes)
+    assert [s["label"] for s in document["seasons"]] == ["KOTR27", "KOTR 2026"]
+    assert sorted(set(calls)) == [date(2025, 12, 9), date(2026, 12, 1)]
+    assert len(calls) == 4
+    assert streamed == ["act2"]
+    assert capsys.readouterr().err == f"ignoring seasons beyond the first two: {labels}\n"
+
+
+@pytest.mark.parametrize("count", [1, 2])
+def test_one_or_two_seasons_are_built_without_warning(monkeypatch, capsys, count):
+    monkeypatch.setattr(config, "SEASONS", fixed_config.SEASONS[:count])
+    fakes = fetchers()
+    calls = recording(fakes)
+    assert len(build.build(TODAY, **fakes)["seasons"]) == count
+    assert len(calls) == 2 * count
+    assert capsys.readouterr().err == ""
+
+
+def test_deleted_page_links_are_published_empty(monkeypatch):
+    monkeypatch.delitem(config.PAGE, "fundraising_url")
+    monkeypatch.delitem(config.PAGE, "repo_url")
+    page = build.build(TODAY, **fetchers())["page"]
+    assert page["fundraising_url"] == page["repo_url"] == ""

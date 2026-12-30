@@ -23,7 +23,7 @@ _NAMES = {
 
 
 def _season_of(day: date) -> tuple[int, config.Season] | None:
-    for index, season in enumerate(config.SEASONS):
+    for index, season in enumerate(config.SEASONS[: build.DRAWN_SEASONS]):
         if season.first_date <= day <= season.event_date + timedelta(config.EVENT_EXTRA_DAYS):
             return index, season
     return None

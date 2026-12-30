@@ -19,7 +19,9 @@ from kotr_progress.client import AuthError, ClientConfigError, IntervalsError
 from kotr_progress.power import ride_bests
 
 DEFAULT_CACHE_DIR = "raw/cadence"
+OPTIONAL_LINKS = ("fundraising_url", "repo_url")
 SCHEMA_VERSION = 1
+DRAWN_SEASONS = 2  # the page draws the first two entries of config.SEASONS
 
 FetchActivities = Callable[[date, date], dict]
 FetchWellness = Callable[[date, date], list[dict]]
@@ -38,7 +40,11 @@ def build(
     fetch_streams: FetchStreams = client.fetch_streams,
     cache_dir: Path | str | None = None,
 ) -> dict:
-    """Fetch every season and return the document to publish."""
+    """Fetch each drawn season and return the document to publish."""
+    ignored = config.SEASONS[DRAWN_SEASONS:]
+    if ignored:
+        labels = ", ".join(spec.label for spec in ignored)
+        print(f"ignoring seasons beyond the first two: {labels}", file=sys.stderr)
     cache = CadenceCache(cache_dir)
     seasons = []
     garmin = False
@@ -46,7 +52,7 @@ def build(
     current_bounds = season.window(current, today)
     # days_to_event of the current season's latest row; None before it starts.
     latest = (current_bounds[1] - current.event_date).days if current_bounds else None
-    for spec in config.SEASONS:
+    for spec in config.SEASONS[:DRAWN_SEASONS]:
         rides, wellness, duplicates, skipped, counted = [], [], 0, 0, []
         bounds = season.window(spec, today)
         if bounds:
@@ -78,7 +84,8 @@ def build(
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_date": today.isoformat(),
-        "page": dict(config.PAGE),
+        # A deleted link is published as an empty one, which the page leaves out.
+        "page": {**config.PAGE, **{k: config.PAGE.get(k, "") for k in OPTIONAL_LINKS}},
         "seasons": seasons,
         "credits": ["Data from Garmin"] if garmin else [],
     }
@@ -146,6 +153,7 @@ def summary(document: dict) -> str:
     return "\n".join(
         f"{s['label']}: rides kept {s['totals']['sessions']}, "
         f"duplicates dropped {s['duplicates_dropped']}, "
+        f"skipped Strava {s['skipped_strava']}, "
         f"EF-qualifying rides {s['ef_qualifying_count']}, "
         f"rides without cadence {s['cadence']['rides_without_cadence']}, "
         f"stream failures {s['cadence']['rides_failed']}"
