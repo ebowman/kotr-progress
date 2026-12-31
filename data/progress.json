@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_date": "2026-12-30",
+ "generated_date": "2026-12-31",
  "page": {
   "title": "Eric Bowman · King of the Road 2027",
   "subtitle": "Raising funds for MCF / Doctors Without Borders",
@@ -591,6 +591,13 @@
       "best_5min_42d": 283,
       "best_20min_42d": 226,
       "best_60min_42d": 196
+     },
+     {
+      "days_to_event": -141,
+      "date": "2026-12-31",
+      "best_5min_42d": 283,
+      "best_20min_42d": 226,
+      "best_60min_42d": 196
      }
     ]
    },
@@ -1134,6 +1141,24 @@
      "ef": null,
      "ef_rolling_28d": 1.27,
      "fitness": 34
+    },
+    {
+     "days_to_event": -141,
+     "date": "2026-12-31",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 665.3,
+     "cum_minutes": 1435,
+     "cum_kj": 13811,
+     "cum_climb_m": 2347,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 625,
+     "ef": null,
+     "ef_rolling_28d": 1.27,
+     "fitness": 34
     }
    ]
   },
@@ -1158,7 +1183,7 @@
     "date": "2026-05-30"
    },
    "duplicates_dropped": 0,
-   "skipped_strava": 8,
+   "skipped_strava": 0,
    "rejected": 0,
    "ef_qualifying_count": 27,
    "ef_rides": [
@@ -2069,47 +2094,47 @@
      },
      {
       "rpm": 45,
-      "seconds": 285
+      "seconds": 289
      },
      {
       "rpm": 50,
-      "seconds": 327
+      "seconds": 337
      },
      {
       "rpm": 55,
-      "seconds": 595
+      "seconds": 605
      },
      {
       "rpm": 60,
-      "seconds": 1047
+      "seconds": 1056
      },
      {
       "rpm": 65,
-      "seconds": 2793
+      "seconds": 2800
      },
      {
       "rpm": 70,
-      "seconds": 5943
+      "seconds": 5986
      },
      {
       "rpm": 75,
-      "seconds": 18475
+      "seconds": 19022
      },
      {
       "rpm": 80,
-      "seconds": 34833
+      "seconds": 37201
      },
      {
       "rpm": 85,
-      "seconds": 28700
+      "seconds": 29862
      },
      {
       "rpm": 90,
-      "seconds": 13824
+      "seconds": 13985
      },
      {
       "rpm": 95,
-      "seconds": 5898
+      "seconds": 5900
      },
      {
       "rpm": 100,
@@ -2136,8 +2161,8 @@
       "seconds": 102
      }
     ],
-    "median_rpm": 84.2,
-    "total_seconds": 117130
+    "median_rpm": 84.1,
+    "total_seconds": 121453
    },
    "power_bests": {
     "rides": [
@@ -4568,7 +4593,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 44
+     "fitness": 42
     },
     {
      "days_to_event": -158,
@@ -4586,7 +4611,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 43
+     "fitness": 41
     },
     {
      "days_to_event": -157,
@@ -4604,7 +4629,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": 1.33,
      "ef_rolling_28d": null,
-     "fitness": 43
+     "fitness": 41
     },
     {
      "days_to_event": -156,
@@ -4622,7 +4647,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 44
+     "fitness": 42
     },
     {
      "days_to_event": -155,
@@ -4640,7 +4665,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 43
+     "fitness": 41
     },
     {
      "days_to_event": -154,
@@ -4658,7 +4683,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 43
+     "fitness": 41
     },
     {
      "days_to_event": -153,
@@ -4676,7 +4701,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 44
+     "fitness": 42
     },
     {
      "days_to_event": -152,
@@ -4694,7 +4719,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 43
+     "fitness": 41
     },
     {
      "days_to_event": -151,
@@ -4712,7 +4737,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 46
+     "fitness": 43
     },
     {
      "days_to_event": -150,
@@ -4730,7 +4755,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 47
+     "fitness": 44
     },
     {
      "days_to_event": -149,
@@ -4748,7 +4773,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 47
+     "fitness": 44
     },
     {
      "days_to_event": -148,
@@ -4766,7 +4791,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 48
+     "fitness": 45
     },
     {
      "days_to_event": -147,
@@ -4784,7 +4809,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": 1.23,
      "ef_rolling_28d": 1.28,
-     "fitness": 48
+     "fitness": 45
     },
     {
      "days_to_event": -146,
@@ -4802,7 +4827,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 48
+     "fitness": 45
     },
     {
      "days_to_event": -145,
@@ -4820,7 +4845,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 47
+     "fitness": 45
     },
     {
      "days_to_event": -144,
@@ -4838,7 +4863,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": 1.35,
      "ef_rolling_28d": 1.29,
-     "fitness": 48
+     "fitness": 46
     },
     {
      "days_to_event": -143,
@@ -4856,7 +4881,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 50
+     "fitness": 47
     },
     {
      "days_to_event": -142,
@@ -4874,7 +4899,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": 1.29,
      "ef_rolling_28d": 1.29,
-     "fitness": 50
+     "fitness": 47
     },
     {
      "days_to_event": -141,
@@ -4892,7 +4917,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": 1.37,
      "ef_rolling_28d": 1.31,
-     "fitness": 50
+     "fitness": 47
     },
     {
      "days_to_event": -140,
@@ -4910,7 +4935,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 49
+     "fitness": 47
     },
     {
      "days_to_event": -139,
@@ -4928,7 +4953,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 48
+     "fitness": 46
     },
     {
      "days_to_event": -138,
@@ -4946,7 +4971,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 50
+     "fitness": 47
     },
     {
      "days_to_event": -137,
@@ -4964,7 +4989,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 50
+     "fitness": 48
     },
     {
      "days_to_event": -136,
@@ -4982,7 +5007,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 49
+     "fitness": 46
     },
     {
      "days_to_event": -135,
@@ -5000,7 +5025,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 49
+     "fitness": 47
     },
     {
      "days_to_event": -134,
@@ -5018,7 +5043,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 49
+     "fitness": 47
     },
     {
      "days_to_event": -133,
@@ -5036,7 +5061,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 48
+     "fitness": 46
     },
     {
      "days_to_event": -132,
@@ -5054,7 +5079,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 48
+     "fitness": 46
     },
     {
      "days_to_event": -131,
@@ -5072,7 +5097,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": 1.29,
      "ef_rolling_28d": 1.31,
-     "fitness": 49
+     "fitness": 47
     },
     {
      "days_to_event": -130,
@@ -5090,7 +5115,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 49
+     "fitness": 48
     },
     {
      "days_to_event": -129,
@@ -5108,7 +5133,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.3,
-     "fitness": 49
+     "fitness": 48
     },
     {
      "days_to_event": -128,
@@ -5126,7 +5151,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": 1.21,
      "ef_rolling_28d": 1.29,
-     "fitness": 50
+     "fitness": 48
     },
     {
      "days_to_event": -127,
@@ -5144,7 +5169,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 48
+     "fitness": 47
     },
     {
      "days_to_event": -126,
@@ -5162,7 +5187,7 @@
      "biggest_climb_day_m_so_far": 1314,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 47
+     "fitness": 46
     },
     {
      "days_to_event": -125,
@@ -5180,7 +5205,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 50
+     "fitness": 48
     },
     {
      "days_to_event": -124,
@@ -5198,7 +5223,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 51
+     "fitness": 49
     },
     {
      "days_to_event": -123,
@@ -5216,7 +5241,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 49
+     "fitness": 48
     },
     {
      "days_to_event": -122,
@@ -5234,7 +5259,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 48
+     "fitness": 47
     },
     {
      "days_to_event": -121,
@@ -5252,7 +5277,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 47
+     "fitness": 46
     },
     {
      "days_to_event": -120,
@@ -5270,7 +5295,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 46
+     "fitness": 45
     },
     {
      "days_to_event": -119,
@@ -5288,7 +5313,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.3,
-     "fitness": 45
+     "fitness": 44
     },
     {
      "days_to_event": -118,
@@ -5306,7 +5331,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.3,
-     "fitness": 44
+     "fitness": 43
     },
     {
      "days_to_event": -117,
@@ -5324,7 +5349,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": 1.28,
      "ef_rolling_28d": 1.3,
-     "fitness": 47
+     "fitness": 46
     },
     {
      "days_to_event": -116,
@@ -5342,7 +5367,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 46
+     "fitness": 45
     },
     {
      "days_to_event": -115,
@@ -5360,7 +5385,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 47
+     "fitness": 45
     },
     {
      "days_to_event": -114,
@@ -5378,7 +5403,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 47
+     "fitness": 46
     },
     {
      "days_to_event": -113,
@@ -5396,7 +5421,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": 1.24,
      "ef_rolling_28d": 1.26,
-     "fitness": 47
+     "fitness": 46
     },
     {
      "days_to_event": -112,
@@ -5414,7 +5439,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.26,
-     "fitness": 46
+     "fitness": 45
     },
     {
      "days_to_event": -111,
@@ -5432,7 +5457,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.26,
-     "fitness": 46
+     "fitness": 44
     },
     {
      "days_to_event": -110,
@@ -5450,7 +5475,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.26,
-     "fitness": 48
+     "fitness": 47
     },
     {
      "days_to_event": -109,
@@ -5468,7 +5493,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.26,
-     "fitness": 49
+     "fitness": 48
     },
     {
      "days_to_event": -108,
@@ -5486,7 +5511,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.26,
-     "fitness": 49
+     "fitness": 48
     },
     {
      "days_to_event": -107,
@@ -5504,7 +5529,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.26,
-     "fitness": 49
+     "fitness": 48
     },
     {
      "days_to_event": -106,
@@ -5522,7 +5547,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.26,
-     "fitness": 49
+     "fitness": 48
     },
     {
      "days_to_event": -105,
@@ -5540,7 +5565,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": 1.2,
      "ef_rolling_28d": 1.24,
-     "fitness": 50
+     "fitness": 49
     },
     {
      "days_to_event": -104,
@@ -5558,7 +5583,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.24,
-     "fitness": 51
+     "fitness": 50
     },
     {
      "days_to_event": -103,
@@ -5576,7 +5601,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.23,
-     "fitness": 53
+     "fitness": 52
     },
     {
      "days_to_event": -102,
@@ -5594,7 +5619,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": 1.21,
      "ef_rolling_28d": 1.23,
-     "fitness": 53
+     "fitness": 52
     },
     {
      "days_to_event": -101,
@@ -5612,7 +5637,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": 1.24,
      "ef_rolling_28d": 1.23,
-     "fitness": 53
+     "fitness": 52
     },
     {
      "days_to_event": -100,
@@ -5630,7 +5655,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.23,
-     "fitness": 53
+     "fitness": 52
     },
     {
      "days_to_event": -99,
@@ -5648,7 +5673,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": 1.22,
      "ef_rolling_28d": 1.23,
-     "fitness": 53
+     "fitness": 52
     },
     {
      "days_to_event": -98,
@@ -5666,7 +5691,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": 1.21,
      "ef_rolling_28d": 1.23,
-     "fitness": 53
+     "fitness": 52
     },
     {
      "days_to_event": -97,
@@ -5684,7 +5709,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.23,
-     "fitness": 55
+     "fitness": 54
     },
     {
      "days_to_event": -96,
@@ -5702,7 +5727,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.23,
-     "fitness": 57
+     "fitness": 56
     },
     {
      "days_to_event": -95,
@@ -5720,7 +5745,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": 1.25,
      "ef_rolling_28d": 1.23,
-     "fitness": 57
+     "fitness": 56
     },
     {
      "days_to_event": -94,
@@ -5738,7 +5763,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.23,
-     "fitness": 57
+     "fitness": 56
     },
     {
      "days_to_event": -93,
@@ -5774,7 +5799,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.23,
-     "fitness": 56
+     "fitness": 55
     },
     {
      "days_to_event": -91,
@@ -5792,7 +5817,7 @@
      "biggest_climb_day_m_so_far": 1628,
      "ef": null,
      "ef_rolling_28d": 1.23,
-     "fitness": 55
+     "fitness": 54
     },
     {
      "days_to_event": -90,
@@ -5864,7 +5889,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.23,
-     "fitness": 59
+     "fitness": 58
     },
     {
      "days_to_event": -86,
@@ -5882,7 +5907,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.23,
-     "fitness": 59
+     "fitness": 58
     },
     {
      "days_to_event": -85,
@@ -5900,7 +5925,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.23,
-     "fitness": 60
+     "fitness": 59
     },
     {
      "days_to_event": -84,
@@ -5936,7 +5961,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.23,
-     "fitness": 60
+     "fitness": 59
     },
     {
      "days_to_event": -82,
@@ -5954,7 +5979,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": 1.35,
      "ef_rolling_28d": 1.24,
-     "fitness": 63
+     "fitness": 62
     },
     {
      "days_to_event": -81,
@@ -5990,7 +6015,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.24,
-     "fitness": 60
+     "fitness": 59
     },
     {
      "days_to_event": -79,
@@ -6026,7 +6051,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.24,
-     "fitness": 57
+     "fitness": 56
     },
     {
      "days_to_event": -77,
@@ -6044,7 +6069,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": 1.24,
      "ef_rolling_28d": 1.25,
-     "fitness": 57
+     "fitness": 56
     },
     {
      "days_to_event": -76,
@@ -6062,7 +6087,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.25,
-     "fitness": 60
+     "fitness": 59
     },
     {
      "days_to_event": -75,
@@ -6080,7 +6105,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.25,
-     "fitness": 62
+     "fitness": 61
     },
     {
      "days_to_event": -74,
@@ -6116,7 +6141,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": 1.22,
      "ef_rolling_28d": 1.25,
-     "fitness": 62
+     "fitness": 61
     },
     {
      "days_to_event": -72,
@@ -6134,7 +6159,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": 1.28,
      "ef_rolling_28d": 1.26,
-     "fitness": 62
+     "fitness": 61
     },
     {
      "days_to_event": -71,
@@ -6152,7 +6177,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.26,
-     "fitness": 62
+     "fitness": 61
     },
     {
      "days_to_event": -70,
@@ -6224,7 +6249,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 65
+     "fitness": 64
     },
     {
      "days_to_event": -66,
@@ -6242,7 +6267,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 66
+     "fitness": 65
     },
     {
      "days_to_event": -65,
@@ -6278,7 +6303,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.27,
-     "fitness": 64
+     "fitness": 63
     },
     {
      "days_to_event": -63,
@@ -6296,7 +6321,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": 1.38,
      "ef_rolling_28d": 1.29,
-     "fitness": 67
+     "fitness": 63
     },
     {
      "days_to_event": -62,
@@ -6314,7 +6339,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 70
+     "fitness": 64
     },
     {
      "days_to_event": -61,
@@ -6332,7 +6357,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 75
+     "fitness": 70
     },
     {
      "days_to_event": -60,
@@ -6350,7 +6375,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 74
+     "fitness": 68
     },
     {
      "days_to_event": -59,
@@ -6368,7 +6393,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": 1.28,
      "ef_rolling_28d": 1.29,
-     "fitness": 74
+     "fitness": 68
     },
     {
      "days_to_event": -58,
@@ -6386,7 +6411,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 74
+     "fitness": 68
     },
     {
      "days_to_event": -57,
@@ -6404,7 +6429,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 72
+     "fitness": 67
     },
     {
      "days_to_event": -56,
@@ -6422,7 +6447,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 74
+     "fitness": 69
     },
     {
      "days_to_event": -55,
@@ -6440,7 +6465,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 76
+     "fitness": 71
     },
     {
      "days_to_event": -54,
@@ -6458,7 +6483,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 78
+     "fitness": 73
     },
     {
      "days_to_event": -53,
@@ -6476,7 +6501,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 78
+     "fitness": 73
     },
     {
      "days_to_event": -52,
@@ -6494,7 +6519,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 77
+     "fitness": 72
     },
     {
      "days_to_event": -51,
@@ -6512,7 +6537,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 75
+     "fitness": 70
     },
     {
      "days_to_event": -50,
@@ -6530,7 +6555,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 75
+     "fitness": 70
     },
     {
      "days_to_event": -49,
@@ -6548,7 +6573,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 75
+     "fitness": 71
     },
     {
      "days_to_event": -48,
@@ -6566,7 +6591,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 77
+     "fitness": 73
     },
     {
      "days_to_event": -47,
@@ -6584,7 +6609,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 78
+     "fitness": 73
     },
     {
      "days_to_event": -46,
@@ -6602,7 +6627,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.28,
-     "fitness": 76
+     "fitness": 72
     },
     {
      "days_to_event": -45,
@@ -6620,7 +6645,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": 1.26,
      "ef_rolling_28d": 1.29,
-     "fitness": 76
+     "fitness": 72
     },
     {
      "days_to_event": -44,
@@ -6638,7 +6663,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 77
+     "fitness": 73
     },
     {
      "days_to_event": -43,
@@ -6656,7 +6681,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 77
+     "fitness": 73
     },
     {
      "days_to_event": -42,
@@ -6674,7 +6699,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 75
+     "fitness": 71
     },
     {
      "days_to_event": -41,
@@ -6692,7 +6717,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 75
+     "fitness": 71
     },
     {
      "days_to_event": -40,
@@ -6710,7 +6735,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 75
+     "fitness": 71
     },
     {
      "days_to_event": -39,
@@ -6728,7 +6753,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 75
+     "fitness": 72
     },
     {
      "days_to_event": -38,
@@ -6746,7 +6771,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.29,
-     "fitness": 75
+     "fitness": 72
     },
     {
      "days_to_event": -37,
@@ -6764,7 +6789,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 74
+     "fitness": 70
     },
     {
      "days_to_event": -36,
@@ -6782,7 +6807,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": 1.31,
-     "fitness": 74
+     "fitness": 70
     },
     {
      "days_to_event": -35,
@@ -6800,7 +6825,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 73
+     "fitness": 70
     },
     {
      "days_to_event": -34,
@@ -6818,7 +6843,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 78
+     "fitness": 75
     },
     {
      "days_to_event": -33,
@@ -6836,7 +6861,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 80
+     "fitness": 77
     },
     {
      "days_to_event": -32,
@@ -6854,7 +6879,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 79
+     "fitness": 76
     },
     {
      "days_to_event": -31,
@@ -6872,7 +6897,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 79
+     "fitness": 76
     },
     {
      "days_to_event": -30,
@@ -6890,7 +6915,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 78
+     "fitness": 75
     },
     {
      "days_to_event": -29,
@@ -6908,7 +6933,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 77
+     "fitness": 74
     },
     {
      "days_to_event": -28,
@@ -6926,7 +6951,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 81
+     "fitness": 78
     },
     {
      "days_to_event": -27,
@@ -6944,7 +6969,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 80
+     "fitness": 77
     },
     {
      "days_to_event": -26,
@@ -6962,7 +6987,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 79
+     "fitness": 77
     },
     {
      "days_to_event": -25,
@@ -6980,7 +7005,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 80
+     "fitness": 77
     },
     {
      "days_to_event": -24,
@@ -6998,7 +7023,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 80
+     "fitness": 78
     },
     {
      "days_to_event": -23,
@@ -7016,7 +7041,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 80
+     "fitness": 77
     },
     {
      "days_to_event": -22,
@@ -7034,7 +7059,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 80
+     "fitness": 78
     },
     {
      "days_to_event": -21,
@@ -7052,7 +7077,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 80
+     "fitness": 78
     },
     {
      "days_to_event": -20,
@@ -7070,7 +7095,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 84
+     "fitness": 82
     },
     {
      "days_to_event": -19,
@@ -7088,7 +7113,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 86
+     "fitness": 84
     },
     {
      "days_to_event": -18,
@@ -7106,7 +7131,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 84
+     "fitness": 82
     },
     {
      "days_to_event": -17,
@@ -7124,7 +7149,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 84
+     "fitness": 82
     },
     {
      "days_to_event": -16,
@@ -7142,7 +7167,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 85
+     "fitness": 83
     },
     {
      "days_to_event": -15,
@@ -7160,7 +7185,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 86
+     "fitness": 84
     },
     {
      "days_to_event": -14,
@@ -7178,7 +7203,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": 1.22,
      "ef_rolling_28d": null,
-     "fitness": 84
+     "fitness": 82
     },
     {
      "days_to_event": -13,
@@ -7196,7 +7221,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 86
+     "fitness": 84
     },
     {
      "days_to_event": -12,
@@ -7214,7 +7239,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 85
+     "fitness": 83
     },
     {
      "days_to_event": -11,
@@ -7232,7 +7257,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 85
+     "fitness": 83
     },
     {
      "days_to_event": -10,
@@ -7250,7 +7275,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 85
+     "fitness": 83
     },
     {
      "days_to_event": -9,
@@ -7268,7 +7293,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 83
+     "fitness": 81
     },
     {
      "days_to_event": -8,
@@ -7286,7 +7311,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 81
+     "fitness": 79
     },
     {
      "days_to_event": -7,
@@ -7304,7 +7329,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 80
+     "fitness": 79
     },
     {
      "days_to_event": -6,
@@ -7322,7 +7347,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 82
+     "fitness": 80
     },
     {
      "days_to_event": -5,
@@ -7340,7 +7365,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 81
+     "fitness": 80
     },
     {
      "days_to_event": -4,
@@ -7358,7 +7383,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 80
+     "fitness": 79
     },
     {
      "days_to_event": -3,
@@ -7376,7 +7401,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 79
+     "fitness": 77
     },
     {
      "days_to_event": -2,
@@ -7394,7 +7419,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 77
+     "fitness": 75
     },
     {
      "days_to_event": -1,
@@ -7412,7 +7437,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 76
+     "fitness": 75
     },
     {
      "days_to_event": 0,
@@ -7430,7 +7455,7 @@
      "biggest_climb_day_m_so_far": 1630,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 80
+     "fitness": 79
     },
     {
      "days_to_event": 1,
@@ -7448,7 +7473,7 @@
      "biggest_climb_day_m_so_far": 2213,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 87
+     "fitness": 85
     },
     {
      "days_to_event": 2,
@@ -7466,7 +7491,7 @@
      "biggest_climb_day_m_so_far": 2213,
      "ef": null,
      "ef_rolling_28d": null,
-     "fitness": 91
+     "fitness": 90
     }
    ]
   }
