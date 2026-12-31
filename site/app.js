@@ -5,9 +5,15 @@
 
 const SVG_NS = document.getElementById("svg-ns").namespaceURI;
 const DAY_MS = 86400000;
-const X_MIN = -171;
-const X_MAX = 2;
 const ROLLING_GAP_DAYS = 14;
+// Data files without page.cadence_rolling_days were all built with this window.
+const LEGACY_CADENCE_DAYS = 28;
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six",
+  "seven", "eight", "nine", "ten", "eleven", "twelve"];
+
+// The days-to-event range of the data, set by render.
+let xMin = 0;
+let xMax = 0;
 
 function el(tag, attrs, ...children) {
   return fill(document.createElement(tag), attrs, children);
@@ -43,9 +49,37 @@ function niceDate(iso) {
   });
 }
 
+const isDays = (value) => Number.isInteger(value) && value > 0;
+
+// A length of time as words: whole weeks as weeks, anything else as days.
+function duration(days, spelled) {
+  const weeks = days % 7 === 0;
+  const count = weeks ? days / 7 : days;
+  const amount = spelled ? NUMBER_WORDS[count] || count : count;
+  return `${amount} ${weeks ? "week" : "day"}${count === 1 ? "" : "s"}`;
+}
+
 const list = (value) => (Array.isArray(value) ? value : []);
 const rowsOf = (season) => list(season && season.rows);
 const lastOf = (items) => (items.length ? items[items.length - 1] : null);
+
+// A trailing window: its length in days and the suffix of its fields. Without a
+// declared length (older files), both come from the keys in the data.
+function rollingWindow(declared, rows, prefix) {
+  const pattern = new RegExp(`^${prefix}_(\\d+)d$`);
+  const found = rows.flatMap((row) => Object.keys(row))
+    .map((key) => pattern.exec(key)).filter(Boolean).map((match) => Number(match[1]));
+  const days = isDays(declared) ? declared : found[0];
+  return { days, suffix: `${found.includes(days) || !found.length ? days : found[0]}d` };
+}
+
+// The notes from the data that belong to one panel; other ids are ignored.
+function withNotes(panel, notes, id) {
+  panel.append(...list(notes)
+    .filter((n) => n && n.panel === id && typeof n.text === "string" && n.text)
+    .map((n) => el("p", { class: "note" }, n.text)));
+  return panel;
+}
 
 // ---------------------------------------------------------------- charts
 
@@ -132,7 +166,7 @@ function drawLine(chart, series, maxGap) {
 function dayTicks(width) {
   const step = width < 420 ? 60 : 30;
   const ticks = [];
-  for (let day = -step; day >= X_MIN; day -= step) ticks.unshift([day, String(day)]);
+  for (let day = -step; day >= xMin; day -= step) ticks.unshift([day, String(day)]);
   ticks.push([0, "event"]);
   return ticks;
 }
@@ -143,7 +177,7 @@ function timeChart(width, { series, label, fromZero, today, dots = [], maxGap, h
     .filter(isNumber);
   if (!values.length) return el("p", { class: "note" }, "No data yet.");
   const chart = frame(width, height || Math.round(Math.min(280, Math.max(200, width * 0.55))), {
-    xDomain: [X_MIN, X_MAX], yValues: values, fromZero, xTicks: dayTicks(width),
+    xDomain: [xMin, xMax], yValues: values, fromZero, xTicks: dayTicks(width),
     xName: "days to event", label, yName, top: yName ? 24 : 12,
   });
   if (isNumber(today)) {
@@ -189,10 +223,15 @@ function densityChart(width, seasons, label) {
     .map((s) => {
       const cadence = s.cadence || {};
       const total = cadence.total_seconds;
+      const bins = list(cadence.bins);
+      // Bins are equally wide and in order; each point sits mid-bin.
+      const binWidth = bins.length > 1 ? bins[1].rpm - bins[0].rpm : 0;
       return {
         ...s,
         median: cadence.median_rpm,
-        points: total > 0 ? list(cadence.bins).map((b) => [b.rpm + 2.5, (100 * b.seconds) / total]) : [],
+        low: binWidth ? bins[0].rpm : 0,
+        high: binWidth ? bins[bins.length - 1].rpm + binWidth : 0,
+        points: total > 0 ? bins.map((b) => [b.rpm + binWidth / 2, (100 * b.seconds) / total]) : [],
       };
     })
     .filter((c) => c.points.length > 1);
@@ -200,12 +239,15 @@ function densityChart(width, seasons, label) {
   const shares = curves.flatMap((c) => c.points.map((p) => p[1]));
   // The median labels sit in rows above the plot, clear of its gridlines.
   const top = 12 + 16 * curves.length;
+  const low = Math.min(...curves.map((c) => c.low));
+  const high = Math.max(...curves.map((c) => c.high));
+  const { ticks, step } = niceTicks(low, high, 5);
   const chart = frame(width, Math.round(Math.min(300, Math.max(220, width * 0.4))), {
-    xDomain: [40, 130],
+    xDomain: [low, high],
     yValues: shares,
     top,
     fromZero: true,
-    xTicks: [40, 60, 80, 100, 120].map((v) => [v, String(v)]),
+    xTicks: ticks.filter((v) => v >= low && v <= high).map((v) => [v, format(v, decimalsFor(step))]),
     xName: "cadence, rpm (share of pedalling time, %)",
     label,
   });
@@ -249,10 +291,10 @@ function chartPanel(redraws, title, note, seasons, draw) {
 }
 
 const METRICS = [
-  { title: "Distance", key: "cum_km", total: "km", unit: "km", scale: 1 },
-  { title: "Hours", key: "cum_minutes", total: "minutes", unit: "hours", scale: 1 / 60 },
-  { title: "Energy", key: "cum_kj", total: "kj", unit: "kJ", scale: 1 },
-  { title: "Climbing", key: "cum_climb_m", total: "climb_m", unit: "m", scale: 1 },
+  { id: "distance", title: "Distance", key: "cum_km", total: "km", unit: "km", scale: 1 },
+  { id: "hours", title: "Hours", key: "cum_minutes", total: "minutes", unit: "hours", scale: 1 / 60 },
+  { id: "energy", title: "Energy", key: "cum_kj", total: "kj", unit: "kJ", scale: 1 },
+  { id: "climbing", title: "Climbing", key: "cum_climb_m", total: "climb_m", unit: "m", scale: 1 },
   { title: "Rides", key: null, total: "sessions", unit: "rides", scale: 1 },
 ];
 
@@ -333,7 +375,7 @@ function efDots(season) {
   }));
 }
 
-function cadencePanel(redraws, seasons, today) {
+function cadencePanel(redraws, seasons, today, days) {
   // Last season is compared up to the same point when the data has that.
   const shown = seasons.map((s) => {
     const samePoint = s.cls === "before" ? s.season.cadence_same_point : null;
@@ -361,21 +403,19 @@ function cadencePanel(redraws, seasons, today) {
   const compared = !before ? ""
     : `: this season so far against ${before.samePoint ? "last season up to the same point" : "the whole of last season"}`;
   return chartPanel(redraws, "Cadence",
-    `Share of pedalling time at each cadence${compared}. Then the 28-day median over time.`, seasons, (width) => {
+    `Share of pedalling time at each cadence${compared}. Then the ${days}-day median over time.`, seasons, (width) => {
       const density = densityChart(width, shown, `Cadence distribution. ${words}.`);
       if (!density) return el("p", { class: "note" }, "No cadence data.");
       return [
         ...missing,
         density,
         timeChart(width, {
-          series: trend, label: `28-day median cadence by days to event. Latest at this point, ${latest}.`,
+          series: trend, label: `${days}-day median cadence by days to event. Latest at this point, ${latest}.`,
           fromZero: false, today, maxGap: ROLLING_GAP_DAYS, height: 180, yName: "rpm",
         }),
       ];
     });
 }
-
-const POWER_TITLE = "Best 20-minute power (trailing 6 weeks)";
 
 const rollingOf = (season) => list(season.power_bests && season.power_bests.rolling);
 
@@ -406,11 +446,16 @@ function powerDots(season) {
     }));
 }
 
-function powerPanel(redraws, seasons, today) {
-  const keys = ["best_5min_42d", "best_20min_42d", "best_60min_42d"];
+function powerPanel(redraws, seasons, today, declaredDays) {
+  const { days, suffix } = rollingWindow(
+    declaredDays, seasons.flatMap((s) => rollingOf(s.season)), "best_20min");
+  const trailing = days ? ` (trailing ${duration(days)})` : "";
+  const powerTitle = `Best 20-minute power${trailing}`;
+  const keys = [`best_5min_${suffix}`, `best_20min_${suffix}`, `best_60min_${suffix}`];
+  const [key5, key20, key60] = keys;
   const hasPower = seasons.some((s) => rollingOf(s.season).some((r) => keys.some((k) => isNumber(r[k]))));
   if (!hasPower) {
-    return el("section", { class: "panel" }, el("h2", {}, POWER_TITLE),
+    return el("section", { class: "panel" }, el("h2", {}, powerTitle),
       el("p", { class: "note" }, "No power data available."));
   }
   const chart = (width, key, title, extra) => timeChart(width, {
@@ -418,12 +463,13 @@ function powerPanel(redraws, seasons, today) {
     label: `${title}. Latest at this point, ${powerWords(seasons, key, today)}.`,
     fromZero: false, today, yName: "W", ...extra,
   });
-  const panel = chartPanel(redraws, POWER_TITLE,
-    "The highest 20-minute average you actually held in the previous six weeks; "
+  const within = days ? ` in the previous ${duration(days, true)}` : "";
+  const panel = chartPanel(redraws, powerTitle,
+    `The highest 20-minute average you actually held${within}; `
       + "it rises with hard efforts and fades without them. Dots are this season's rides.",
-    seasons, (width) => chart(width, "best_20min_42d", POWER_TITLE, { dots: powerDots(seasons[0].season) }));
-  const small = [["best_5min_42d", "5-minute"], ["best_60min_42d", "60-minute"]].map(([key, name]) => {
-    const title = `Best ${name} power (trailing 6 weeks)`;
+    seasons, (width) => chart(width, key20, powerTitle, { dots: powerDots(seasons[0].season) }));
+  const small = [[key5, "5-minute"], [key60, "60-minute"]].map(([key, name]) => {
+    const title = `Best ${name} power${trailing}`;
     const holder = el("div");
     redraws.push(() => {
       const width = Math.max(260, Math.round(holder.clientWidth) || 400);
@@ -431,11 +477,7 @@ function powerPanel(redraws, seasons, today) {
     });
     return el("div", {}, el("h3", {}, title), holder);
   });
-  panel.append(
-    el("div", { class: "pair" }, ...small),
-    el("p", { class: "note" },
-      "Power meter changed in December 2025; earlier figures read high and are outside this window."),
-  );
+  panel.append(el("div", { class: "pair" }, ...small));
   return panel;
 }
 
@@ -478,7 +520,7 @@ function bestTiles(seasons, today) {
 function heatPanel(season, generated) {
   const byDate = new Map(rowsOf(season).map((r) => [r.date, r]));
   const first = dayNumber(season.first_date);
-  const end = dayNumber(season.event_date) + X_MAX;
+  const end = dayNumber(season.event_date) + xMax;
   const weekday = (n) => (new Date(n * DAY_MS).getUTCDay() + 6) % 7; // Monday is 0
   const start = first - weekday(first);
   const size = 13;
@@ -553,15 +595,27 @@ function render(data) {
   const [current, previous] = data.seasons;
   const seasons = [{ season: current, cls: "now" }];
   if (previous && rowsOf(previous).length) seasons.push({ season: previous, cls: "before" });
+  const page = data.page;
+  // Days to event covered by the data: from the earliest window start or row to
+  // the latest row, and never short of the event itself.
+  const covered = seasons.flatMap(({ season }) => [
+    dayNumber(season.first_date) - dayNumber(season.event_date),
+    ...rowsOf(season).map((r) => r.days_to_event),
+  ]).filter(isNumber);
+  xMin = Math.min(...covered);
+  xMax = Math.max(0, ...covered);
+  const efWindow = rollingWindow(
+    page.ef_rolling_days, seasons.flatMap((s) => rowsOf(s.season)), "ef_rolling");
+  const efAverages = efWindow.days ? `${efWindow.days}-day` : "rolling";
+  const cadenceDays = isDays(page.cadence_rolling_days) ? page.cadence_rolling_days : LEGACY_CADENCE_DAYS;
   const toGo = dayNumber(current.event_date) - dayNumber(data.generated_date);
   const latest = lastOf(rowsOf(current));
-  const today = latest ? latest.days_to_event : Math.max(X_MIN, Math.min(X_MAX, -toGo));
-  const page = data.page;
+  const today = latest ? latest.days_to_event : Math.max(xMin, Math.min(xMax, -toGo));
 
   document.title = page.title || document.title;
   document.getElementById("sample-banner").hidden = page.sample !== true;
   const countdown = toGo > 0 ? `${format(toGo)} ${toGo === 1 ? "day" : "days"} to go`
-    : toGo >= -X_MAX ? "Event under way" : "Event complete";
+    : toGo >= -xMax ? "Event under way" : "Event complete";
   document.getElementById("header").replaceChildren(...[
     el("div", {},
       el("h1", {}, page.title),
@@ -578,23 +632,24 @@ function render(data) {
     el("div", { class: "tiles" }, ...figures.map((f) => el("div", { class: "tile" },
       el("h2", {}, f.title), el("p", { class: "value" }, f.text), el("p", { class: "note" }, f.words)))),
     grid(...METRICS.map((metric, i) => metric.key
-      && cumulativePanel(redraws, seasons, metric, figures[i], today)).filter(Boolean)),
+      && withNotes(cumulativePanel(redraws, seasons, metric, figures[i], today), page.notes, metric.id))
+      .filter(Boolean)),
     grid(
-      trendPanel(redraws, seasons, today, {
+      withNotes(trendPanel(redraws, seasons, today, {
         title: "Efficiency factor",
         note: "Power per heartbeat on steady endurance rides; higher is fitter. "
-          + "Dots are this season's rides, lines are 28-day averages.",
-        key: "ef_rolling_28d", decimals: 2, unit: "", fromZero: false, dots: efDots(current),
-      }),
-      trendPanel(redraws, seasons, today, {
+          + `Dots are this season's rides, lines are ${efAverages} averages.`,
+        key: `ef_rolling_${efWindow.suffix}`, decimals: 2, unit: "", fromZero: false, dots: efDots(current),
+      }), page.notes, "efficiency"),
+      withNotes(trendPanel(redraws, seasons, today, {
         title: "Fitness", note: "Intervals.icu fitness: the longer-term average of training load.",
         key: "fitness", decimals: 0, unit: "", fromZero: true,
-      }),
+      }), page.notes, "fitness"),
     ),
-    powerPanel(redraws, seasons, today),
-    cadencePanel(redraws, seasons, today),
+    withNotes(powerPanel(redraws, seasons, today, page.power_rolling_days), page.notes, "power"),
+    withNotes(cadencePanel(redraws, seasons, today, cadenceDays), page.notes, "cadence"),
     bestTiles(seasons, today),
-    heatPanel(current, data.generated_date),
+    withNotes(heatPanel(current, data.generated_date), page.notes, "calendar"),
   );
 
   document.getElementById("footer").replaceChildren(...[
