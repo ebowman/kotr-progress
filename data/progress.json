@@ -5,7 +5,16 @@
   "title": "Eric Bowman · King of the Road 2027",
   "subtitle": "Raising funds for MCF / Doctors Without Borders",
   "fundraising_url": "https://donate.justgiving.com/page/eric-bowman-kotr27",
-  "repo_url": "https://github.com/ebowman/kotr-progress"
+  "repo_url": "https://github.com/ebowman/kotr-progress",
+  "ef_rolling_days": 28,
+  "power_rolling_days": 42,
+  "cadence_rolling_days": 28,
+  "notes": [
+   {
+    "panel": "power",
+    "text": "Power meter changed in December 2025; earlier figures read high and are outside this window."
+   }
+  ]
  },
  "seasons": [
   {
@@ -13,11 +22,11 @@
    "event_date": "2027-05-21",
    "first_date": "2026-12-01",
    "totals": {
-    "km": 665.3,
-    "minutes": 1435,
-    "kj": 13811,
+    "km": 699.0,
+    "minutes": 1495,
+    "kj": 14533,
     "climb_m": 2347,
-    "sessions": 25
+    "sessions": 26
    },
    "longest_ride": {
     "km": 55.0,
@@ -70,86 +79,86 @@
     "bins": [
      {
       "rpm": 40,
-      "seconds": 246
+      "seconds": 251
      },
      {
       "rpm": 45,
-      "seconds": 316
+      "seconds": 319
      },
      {
       "rpm": 50,
-      "seconds": 394
+      "seconds": 398
      },
      {
       "rpm": 55,
-      "seconds": 749
+      "seconds": 760
      },
      {
       "rpm": 60,
-      "seconds": 1389
+      "seconds": 1394
      },
      {
       "rpm": 65,
-      "seconds": 3458
+      "seconds": 3467
      },
      {
       "rpm": 70,
-      "seconds": 8166
+      "seconds": 8222
      },
      {
       "rpm": 75,
-      "seconds": 18275
+      "seconds": 19041
      },
      {
       "rpm": 80,
-      "seconds": 18030
+      "seconds": 18910
      },
      {
       "rpm": 85,
-      "seconds": 12847
+      "seconds": 14133
      },
      {
       "rpm": 90,
-      "seconds": 7927
+      "seconds": 8085
      },
      {
       "rpm": 95,
-      "seconds": 3991
+      "seconds": 4112
      },
      {
       "rpm": 100,
-      "seconds": 1772
+      "seconds": 1909
      },
      {
       "rpm": 105,
-      "seconds": 953
+      "seconds": 1015
      },
      {
       "rpm": 110,
-      "seconds": 465
+      "seconds": 513
      },
      {
       "rpm": 115,
-      "seconds": 201
+      "seconds": 243
      },
      {
       "rpm": 120,
-      "seconds": 38
+      "seconds": 57
      },
      {
       "rpm": 125,
-      "seconds": 13
+      "seconds": 14
      }
     ],
-    "median_rpm": 81.8,
-    "total_seconds": 79230,
+    "median_rpm": 82.0,
+    "total_seconds": 82843,
     "rides_without_cadence": 2,
     "rides_failed": 0,
     "monthly": [
      {
       "month": "2026-12",
-      "median_rpm": 81.8,
-      "seconds": 79230
+      "median_rpm": 82.0,
+      "seconds": 82843
      }
     ],
     "rolling": [
@@ -236,6 +245,10 @@
      {
       "date": "2026-12-30",
       "median_rpm": 81.6
+     },
+     {
+      "date": "2026-12-31",
+      "median_rpm": 81.7
      }
     ]
    },
@@ -379,6 +392,12 @@
       "best_5min": 213,
       "best_20min": 194,
       "best_60min": 178
+     },
+     {
+      "date": "2026-12-31",
+      "best_5min": 273,
+      "best_20min": 245,
+      "best_60min": 200
      }
     ],
     "rolling": [
@@ -596,8 +615,8 @@
       "days_to_event": -141,
       "date": "2026-12-31",
       "best_5min_42d": 283,
-      "best_20min_42d": 226,
-      "best_60min_42d": 196
+      "best_20min_42d": 245,
+      "best_60min_42d": 200
      }
     ]
    },
@@ -1145,20 +1164,20 @@
     {
      "days_to_event": -141,
      "date": "2026-12-31",
-     "km": 0.0,
-     "minutes": 0,
-     "kj": 0,
+     "km": 33.7,
+     "minutes": 60,
+     "kj": 722,
      "climb_m": 0,
-     "sessions": 0,
-     "cum_km": 665.3,
-     "cum_minutes": 1435,
-     "cum_kj": 13811,
+     "sessions": 1,
+     "cum_km": 699.0,
+     "cum_minutes": 1495,
+     "cum_kj": 14533,
      "cum_climb_m": 2347,
      "longest_ride_km_so_far": 55.0,
      "biggest_climb_day_m_so_far": 625,
      "ef": null,
      "ef_rolling_28d": 1.27,
-     "fitness": 34
+     "fitness": 36
     }
    ]
   },
