@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_date": "2026-12-31",
+ "generated_date": "2027-01-01",
  "page": {
   "title": "Eric Bowman · King of the Road 2027",
   "subtitle": "Raising funds for MCF / Doctors Without Borders",
@@ -617,6 +617,13 @@
       "best_5min_42d": 283,
       "best_20min_42d": 245,
       "best_60min_42d": 200
+     },
+     {
+      "days_to_event": -140,
+      "date": "2027-01-01",
+      "best_5min_42d": 283,
+      "best_20min_42d": 245,
+      "best_60min_42d": 200
      }
     ]
    },
@@ -1178,6 +1185,24 @@
      "ef": null,
      "ef_rolling_28d": 1.27,
      "fitness": 36
+    },
+    {
+     "days_to_event": -140,
+     "date": "2027-01-01",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 699.0,
+     "cum_minutes": 1495,
+     "cum_kj": 14533,
+     "cum_climb_m": 2347,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 625,
+     "ef": null,
+     "ef_rolling_28d": 1.27,
+     "fitness": 35
     }
    ]
   },
@@ -2117,7 +2142,7 @@
      },
      {
       "rpm": 50,
-      "seconds": 337
+      "seconds": 338
      },
      {
       "rpm": 55,
@@ -2125,11 +2150,11 @@
      },
      {
       "rpm": 60,
-      "seconds": 1056
+      "seconds": 1063
      },
      {
       "rpm": 65,
-      "seconds": 2800
+      "seconds": 2833
      },
      {
       "rpm": 70,
@@ -2137,19 +2162,19 @@
      },
      {
       "rpm": 75,
-      "seconds": 19022
+      "seconds": 19026
      },
      {
       "rpm": 80,
-      "seconds": 37201
+      "seconds": 38049
      },
      {
       "rpm": 85,
-      "seconds": 29862
+      "seconds": 31279
      },
      {
       "rpm": 90,
-      "seconds": 13985
+      "seconds": 14079
      },
      {
       "rpm": 95,
@@ -2180,8 +2205,8 @@
       "seconds": 102
      }
     ],
-    "median_rpm": 84.1,
-    "total_seconds": 121453
+    "median_rpm": 84.2,
+    "total_seconds": 123857
    },
    "power_bests": {
     "rides": [
