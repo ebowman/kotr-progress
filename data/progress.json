@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_date": "2027-01-01",
+ "generated_date": "2027-01-02",
  "page": {
   "title": "Eric Bowman · King of the Road 2027",
   "subtitle": "Raising funds for MCF / Doctors Without Borders",
@@ -624,6 +624,13 @@
       "best_5min_42d": 283,
       "best_20min_42d": 245,
       "best_60min_42d": 200
+     },
+     {
+      "days_to_event": -139,
+      "date": "2027-01-02",
+      "best_5min_42d": 283,
+      "best_20min_42d": 245,
+      "best_60min_42d": 200
      }
     ]
    },
@@ -1203,6 +1210,24 @@
      "ef": null,
      "ef_rolling_28d": 1.27,
      "fitness": 35
+    },
+    {
+     "days_to_event": -139,
+     "date": "2027-01-02",
+     "km": 0.0,
+     "minutes": 0,
+     "kj": 0,
+     "climb_m": 0,
+     "sessions": 0,
+     "cum_km": 699.0,
+     "cum_minutes": 1495,
+     "cum_kj": 14533,
+     "cum_climb_m": 2347,
+     "longest_ride_km_so_far": 55.0,
+     "biggest_climb_day_m_so_far": 625,
+     "ef": null,
+     "ef_rolling_28d": 1.27,
+     "fitness": 34
     }
    ]
   },
@@ -2150,43 +2175,43 @@
      },
      {
       "rpm": 60,
-      "seconds": 1063
+      "seconds": 1066
      },
      {
       "rpm": 65,
-      "seconds": 2833
+      "seconds": 2839
      },
      {
       "rpm": 70,
-      "seconds": 5986
+      "seconds": 5991
      },
      {
       "rpm": 75,
-      "seconds": 19026
+      "seconds": 19029
      },
      {
       "rpm": 80,
-      "seconds": 38049
+      "seconds": 38082
      },
      {
       "rpm": 85,
-      "seconds": 31279
+      "seconds": 31313
      },
      {
       "rpm": 90,
-      "seconds": 14079
+      "seconds": 14544
      },
      {
       "rpm": 95,
-      "seconds": 5900
+      "seconds": 7054
      },
      {
       "rpm": 100,
-      "seconds": 3329
+      "seconds": 4017
      },
      {
       "rpm": 105,
-      "seconds": 509
+      "seconds": 519
      },
      {
       "rpm": 110,
@@ -2205,8 +2230,8 @@
       "seconds": 102
      }
     ],
-    "median_rpm": 84.2,
-    "total_seconds": 123857
+    "median_rpm": 84.3,
+    "total_seconds": 126258
    },
    "power_bests": {
     "rides": [
